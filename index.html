@@ -34,11 +34,13 @@ nav a { display: inline-flex; align-items: center; min-height: 36px; padding: 6p
 nav a:hover, nav a:focus-visible { background: #f5f5f5; color: var(--ink); }
 body:has(#assessments:target, #assessment:target, #cyber:target) nav a[href="#assessments"],
 body:has(#watch:target) nav a[href="#watch"],
-body:has(#sources:target) nav a[href="#sources"] { background: #f5f5f5; color: var(--ink); }
+body:has(#sources:target, #alpha:target, #local:target, #online:target) nav a[href="#sources"] { background: #f5f5f5; color: var(--ink); }
 a:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
 main { padding-bottom: 48px; }
 section { scroll-margin-top: 14px; margin: 16px 0; padding: 20px; border: 1px solid var(--rule); border-radius: 10px; }
-h2 { margin: 0; color: var(--ink); font-size: 15px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+h2, .source-library h3 { margin: 0; color: var(--ink); font-size: 15px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.source-library { padding: 0; border: 0; }
+.source-library h3 { font-size: 14px; }
 .assessment-pair { scroll-margin-top: 14px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 16px 0; }
 .assessment { margin: 0; background: var(--wash); border-left: 3px solid var(--teal); }
 .assessment > div { margin-top: 12px; }
@@ -115,8 +117,8 @@ li::marker { color: var(--teal); font-family: var(--mono); }
       <p>A practical break could give the US or China an intelligence advantage or enable fraud and extortion. The public evidence reviewed has yet to establish a practical break or identify anyone with that capability. Autonomous AI control remains hypothetical.</p>
     </div>
     <div>
-      <h3>Market watch</h3>
-      <p>Watch for announced migration budgets and paid adoption of quantum-resistant products. Track how organisations are upgrading systems that support payments, custody and secure communications.</p>
+      <h3>Portfolio watch</h3>
+      <p>Across BUG holdings, watch for paid migration subscriptions and earlier equipment orders. For Cloudflare, look for enterprise wins or expansions tied to post-quantum readiness. Across the wider portfolio, watch exposure in payments, custody and secure communications.</p>
     </div>
   </section>
 
@@ -124,15 +126,15 @@ li::marker { color: var(--teal); font-family: var(--mono); }
     <h2 id="cyber-heading">PHP2Shell / AI-agent security</h2>
     <div>
       <h3>Evidence</h3>
-      <p>AI helped researchers discover critical flaws in PHP. AWS observed an exploitation attempt against a monitored decoy on 17 October. PHP released fixes on 21 October. Cloudflare says it enabled firewall protections for free and paid customers. <a href="https://openai.com/index/coordinated-disclosure-of-critical-vulnerabilities/">Discovery report</a> · <a href="https://aws.amazon.com/blogs/security/amazon-threat-intelligence-identifies-php2shell-exploitation-prior-to-public-disclosure-in-madpot/">AWS observations</a> · <a href="https://www.php.net/archive/2026.php#2026-10-21-5">PHP advisory</a> · <a href="https://blog.cloudflare.com/php-vulnerabilities-waf-protection/">Cloudflare response</a></p>
+      <p>Researchers used AI to help find two critical PHP flaws. AWS observed an exploitation attempt against a monitored decoy on 17 October. PHP released fixes on 21 October. Cloudflare says it enabled firewall protections for free and paid customers. <a href="https://aws.amazon.com/blogs/security/amazon-threat-intelligence-identifies-php2shell-exploitation-prior-to-public-disclosure-in-madpot/">AWS observations</a> · <a href="https://www.php.net/archive/2026.php#2026-10-21-5">PHP advisory</a> · <a href="https://blog.cloudflare.com/php-vulnerabilities-waf-protection/">Cloudflare response</a></p>
     </div>
     <div>
       <h3>Risk</h3>
       <p>Exposed systems can be targeted before fixes are deployed. As agents gain access to sensitive systems, organisations also need to limit what agents can do and monitor their activity.</p>
     </div>
     <div>
-      <h3>Market watch</h3>
-      <p>Watch for customer spending on web application protection, faster patching, and tools that manage AI-agent identities, permissions and activity.</p>
+      <h3>Portfolio watch</h3>
+      <p>Look for paid upgrades and renewals tied to Cloudflare’s application protection and for spending on agent identity, privileged access and detection at CrowdStrike and Palo Alto Networks.</p>
     </div>
   </section>
 </div>
@@ -143,30 +145,147 @@ li::marker { color: var(--teal); font-family: var(--mono); }
     <li><strong>Software and agent security.</strong> Are defenders shortening the time to contain and patch critical flaws? Are customers paying for application protection or controls on what AI agents can access and do?</li>
     <li><strong>Capability.</strong> Has an agency named an affected system or changed its threat assessment? Has an independent review confirmed a practical break in production?</li>
     <li><strong>Control.</strong> Has a credible source identified who can use the capability or documented its use for intelligence, coercion or crime?</li>
-    <li><strong>Migration and customer demand.</strong> Have deadlines, procurement requirements or vendor defaults changed? Look for reported customer spending or adoption tied to migration.</li>
+    <li><strong>Migration and portfolio.</strong> Have deadlines, procurement requirements or vendor defaults changed? Look for paid subscriptions, earlier equipment orders and enterprise wins tied to migration.</li>
   </ol>
 </section>
 
-<section id="sources" aria-labelledby="sources-heading">
+<section id="sources" class="source-library" aria-labelledby="sources-heading">
   <h2 id="sources-heading">Sources</h2>
-  <table aria-labelledby="sources-heading">
+
+<section id="alpha">
+  <h3 id="alpha-heading">AlphaSense research</h3>
+  <table aria-labelledby="alpha-heading">
+    <thead><tr><th scope="col">Source</th><th scope="col">Findings</th></tr></thead>
+    <tbody>
+      <tr data-published="2026-12-03">
+        <td><a href="https://research.alpha-sense.com/search?search_id=tmp-kbh9m3fsafjmv82qwlwn4&amp;sort=DATE&amp;order=DESC&amp;docid=ASR-DKI-92e64f7264bec22cec73f45a761ffba3">Cryptography</a><small>3 Dec 2026 · Deep Knowledge Investing, Gary Brode · Independent investment research</small></td>
+        <td>Direct reaction to the NSA, industry statement and Matthew Prince. Distinguishes the difficulty of coordinating a Bitcoin network upgrade from migration inside an organization. The spending outlook is the author’s inference; this is independent investment commentary indexed in Broker Research.</td>
+      </tr>
+      <tr data-published="2026-12-03">
+        <td><a href="https://research.alpha-sense.com/search?search_id=tmp-kbh9m3fsafjmv82qwlwn4&amp;sort=DATE&amp;order=DESC&amp;docid=ASR-JPMR-67917a40097c2d56293a56924d559b20">Telco Chatter: Dec 3: VOD exec committee, FCC nominee blocked, ORA QuantumShield</a><small>3 Dec 2026 · J.P. Morgan, Akhil Dattani</small></td>
+        <td>Includes the EU-funded Orange/Ekinops project to embed post-quantum protection in customer-premises networking equipment. The note gives no link between the project and the US warning.</td>
+      </tr>
+      <tr data-published="2026-12-02">
+        <td><a href="https://research.alpha-sense.com/search?search_id=tmp-kbh9m3fsafjmv82qwlwn4&amp;sort=DATE&amp;order=DESC&amp;docid=SSRFS-00-90984c30737efebbaf0707c8cc06f323">Mr. Put</a><small>2 Dec 2026 · RaboResearch, Bas van Geffen</small></td>
+        <td>Macro note flags the market rumor of a break of deployed encryption as unsubstantiated. No direct discussion of the NSA notice was verified.</td>
+      </tr>
+      <tr data-published="2026-12-01">
+        <td><a href="https://research.alpha-sense.com/search?search_id=tmp-syqsh3odgd8lkr3ozrzws&amp;sort=DATE&amp;order=DESC&amp;docid=ASR-JPMR-85328f1e51ba2b6e738786fe5ec345ff">Security Software: Could AI Crack Encryption Before Quantum?</a><small>1 Dec 2026 · J.P. Morgan, Brian Essex · Posted to AlphaSense 2 Dec 2026</small></td>
+        <td>Essex finds no evidence of a practical RSA-2048 break and argues for migration and the ability to replace cryptographic methods. Written before the US joint warning.</td>
+      </tr>
+      <tr data-published="2026-12-01">
+        <td><a href="https://research.alpha-sense.com/search?search_id=tmp-syqsh3odgd8lkr3ozrzws&amp;sort=DATE&amp;order=DESC&amp;docid=SSRFS-00-06823a3f23c8e832a593aef95af6eb1f">Software: Network Security More Important as Encryption Technologies Evolve</a><small>1 Dec 2026 · Morgan Stanley, Meta Marshall et al.</small></td>
+        <td>More demanding encryption can bring forward firewall upgrades where existing equipment lacks capacity. Test actual replacement orders versus software upgrades. Brokers mention Palo Alto, Cisco, Fortinet and Check Point. Cloudflare appears only in disclosures.</td>
+      </tr>
+      <tr data-published="2026-12-01">
+        <td><a href="https://research.alpha-sense.com/search?search_id=tmp-syqsh3odgd8lkr3ozrzws&amp;sort=DATE&amp;order=DESC&amp;docid=ASR-HSBC-18bfff3b123e58f416de78f97c44edb0">AI and cryptography: don’t panic but watch your pace: Digital Assets Pulse</a><small>1 Dec 2026 · HSBC, Daragh Maher et al.</small></td>
+        <td>The authors distinguish the ability to sign for a blockchain account from the privacy of an encrypted message. They discuss contingency planning without treating a break of deployed RSA or full AES as established.</td>
+      </tr>
+      <tr data-published="2026-11-07">
+        <td><a href="https://research.alpha-sense.com/search?search_id=tmp-yk4kaa9gb88uiiqqe836eb&amp;sort=DATE&amp;order=DESC&amp;docid=EC-1000000-239844">Current Founder at QuSecure, Inc Believes Transition to Post-Quantum Cryptography Is Urgent Amid Emerging Quantum Computing Risks</a><small>7 Nov 2026 · AlphaSense · Expert interview (conducted 9 Aug 2026)</small></td>
+        <td>The founder discusses finding where devices, code and third parties use cryptography, and how to protect long-lived data. The interviewee sells migration solutions. Its demonstration used a toy example.</td>
+      </tr>
+      <tr data-published="2026-11-04">
+        <td><a href="https://research.alpha-sense.com/search?search_id=tmp-8kk5am949z2ix1m9tdjk1&amp;sort=DATE&amp;order=DESC&amp;docid=EC-1000000-268108">Chief Information Security Officer at Mastech Digital Inc. Sees Elisity Well-Positioned in Micro-Segmentation but Views IonQ Deal as Execution-Dependent</a><small>4 Nov 2026 · AlphaSense · Expert interview (conducted 2 Nov 2026)</small></td>
+        <td>The security officer sees active budgets for network segmentation while quantum-security work is still at the inventory and planning stage.</td>
+      </tr>
+      <tr data-published="2026-09-09">
+        <td><a href="https://research.alpha-sense.com/search?search_id=tmp-yk4kaa9gb88uiiqqe836eb&amp;sort=DATE&amp;order=DESC&amp;docid=EC-1000000-221284">Chief Operations Officer at State Bank of India Believes Proactive Investment in Quantum Security Is Essential for Banking Sector Resilience</a><small>9 Sep 2026 · AlphaSense · Expert interview (conducted 11 Jun 2026)</small></td>
+        <td>The interviewee reports a dedicated budget, a hybrid rollout and operational constraints involving latency, key storage and recovery. One buyer’s account, given months before the December statement.</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="local">
+  <h3 id="local-heading">Saved reports</h3>
+  <table aria-labelledby="local-heading">
+    <thead><tr><th scope="col">Source</th><th scope="col">Findings</th></tr></thead>
+    <tbody>
+      <tr data-published="2026-11-30">
+        <td><a href="2026%2011%2030%20-%20AlphaSense%20-%20CrowdStrike%20-%20Dragos%20PM%20Sees%20Regulation%20Boosting%20OT%20Spend%2C%20AI%20Helping%20Attackers.pdf#page=8">Dragos PM Sees Regulation Boosting OT Spend, AI Helping Attackers</a><small>30 Nov 2026 · AlphaSense · Expert interview · pp. 4, 8</small></td>
+        <td>Operational-technology practitioner describes AI making established tactics easier to scale, with Ukraine as a geopolitical example.</td>
+      </tr>
+      <tr data-published="2026-11-16">
+        <td><a href="2026%2011%2016%20-%20MS%20-%20Software%20-%20Slow%20Drip%20Cyber%20Attacks%2C%20Endpoint%20Agents%20and%20The%20US-China%20Model%20Gap.pdf#page=1">Slow Drip Cyber Attacks, Endpoint Agents and The US-China Model Gap</a><small>16 Nov 2026 · Morgan Stanley · pp. 1–5</small></td>
+        <td>Expert discussion with Vinh Nguyen. Covers how the US–China model gap varies by task and how AI may broaden the attacker base.</td>
+      </tr>
+      <tr data-published="2026-11-11">
+        <td><a href="2026%2011%2011%20-%20AlphaSense%20-%20Palo%20Alto%20Networks%20-%20Zscaler%20VP%2C%20AI%20Widens%20Attacker-Defender%20Gap%2C%20Platform%20Risk.pdf#page=2">Zscaler VP, AI Widens Attacker-Defender Gap, Platform Risk</a><small>11 Nov 2026 · AlphaSense · Expert interview · pp. 2–4</small></td>
+        <td>Interviewee describes an imbalance between faster discovery of weaknesses and the time defenders need to fix them.</td>
+      </tr>
+      <tr data-published="2026-10-23">
+        <td><a href="https://stcsg-my.sharepoint.com/shared?listurl=https%3A%2F%2Fstcsg%2Dmy%2Esharepoint%2Ecom%2Fpersonal%2Fbloomberg%5Ftecity%5Fcom%5Fsg%2FDocuments&amp;id=%2Fpersonal%2Fbloomberg%5Ftecity%5Fcom%5Fsg%2FDocuments%2FTIMR%20Vault%2F2026%2010%2023%20%2D%20AlphaSense%20%2D%20Security%20Incident%20Tracker%2Exlsx&amp;parent=%2Fpersonal%2Fbloomberg%5Ftecity%5Fcom%5Fsg%2FDocuments%2FTIMR%20Vault">Security Incident Tracker</a><small>23 Oct 2026 · AlphaSense · Excel</small></td>
+        <td>Reference workbook with incident, summary and source tabs. Treat it as the 23 October snapshot.</td>
+      </tr>
+      <tr data-published="2026-10-22">
+        <td><a href="2026%2010%2022%20-%20MS%20-%20Cyber%20Thoughts%20on%20PHP2Shell%20Incident.pdf#page=1">Cyber Thoughts on PHP2Shell Incident</a><small>22 Oct 2026 · Morgan Stanley · pp. 1–2</small></td>
+        <td>Web application firewalls could protect applications during the patching window, supporting a different spending mechanism from encryption migration.</td>
+      </tr>
+      <tr data-published="2026-10-15">
+        <td><a href="2026%2010%2015%20-%20MS%20-%20Semiconductors%20-%20Quantum%20Pure%20Plays%2C%20Who%20Leads%20the%20Race.pdf#page=73">Semiconductors – Quantum Pure Plays, Who Leads the Race</a><small>15 Oct 2026 · Morgan Stanley · pp. 73, 77</small></td>
+        <td>Background on federal preparation and quantum-safe demand. Separate hardware development timelines from advances made by AI in mathematics.</td>
+      </tr>
+      <tr data-published="2026-10-09">
+        <td><a href="2026%2010%2009%20-%20Jefferies%20-%20Cyber%20Download%2C%20Identity%20Leads%20AI%20Cyber%20Spend.pdf#page=1">Cyber Download: Identity Leads AI Cyber Spend</a><small>9 Oct 2026 · Jefferies · p. 1</small></td>
+        <td>A reseller reported that some customers were already buying security for AI agents and others were budgeting for 2027. Identity and privileged access were priorities.</td>
+      </tr>
+      <tr data-published="2026-09-28">
+        <td><a href="2026%2009%2028%20-%20MS%20-%20The%20DC%20Download%2C%20Cybersecurity%20Implications%20From%20Our%20AI%20and%20National%20Security%20Conference.pdf#page=1">The DC Download, Cybersecurity Implications From Our AI and National Security Conference</a><small>28 Sep 2026 · Morgan Stanley · pp. 1–3</small></td>
+        <td>Discusses demand for identity controls, visibility into AI agents and replacement of legacy technology.</td>
+      </tr>
+      <tr data-published="2026-09-20">
+        <td><a href="2026%2009%2020%20-%20MS%20-%20Palo%20Alto%20Networks%20-%20More%20Menlo%20or%20Atherton%2C%20What%27s%20Built%20Into%20the%20Price.pdf#page=8">Palo Alto Networks – More Menlo or Atherton, What’s Built Into the Price</a><small>20 Sep 2026 · Morgan Stanley · p. 8</small></td>
+        <td>Connects hybrid encryption to potential firewall replacement, discovery tools and CyberArk/Venafi certificate management.</td>
+      </tr>
+      <tr data-published="2026-09-08">
+        <td><a href="2026%2009%2008%20-%20MS%20-%20Digital%20Assets%20-%20From%20Disruption%20to%20Convergence.pdf#page=32">Digital Assets – From Disruption to Convergence</a><small>8 Sep 2026 · Morgan Stanley · p. 32</small></td>
+        <td>Relates migration schedules to the exposure of digital-asset networks.</td>
+      </tr>
+      <tr data-published="2026-07-22">
+        <td><a href="2026%2007%2022%20-%20JPM%20-%20Patchmageddon.pdf#page=4">Patchmageddon</a><small>22 Jul 2026 · J.P. Morgan · p. 4</small></td>
+        <td>Background on how AI changes the pace of finding and fixing vulnerabilities and the work involved in updating deployed software.</td>
+      </tr>
+      <tr data-published="2025-12-18">
+        <td><a href="2025%2012%2018%20-%20JPM%20-%20Security%20%26%20DevSecOps%20-%202026%20Year%20Ahead%20Outlook.pdf#page=34">Security &amp; DevSecOps: 2026 Year Ahead Outlook</a><small>18 Dec 2025 · J.P. Morgan · pp. 34–35</small></td>
+        <td>Explains why an adversary might store encrypted data for years and which public-key protections are exposed.</td>
+      </tr>
+      <tr data-published="2025-11-18">
+        <td><a href="2025%2011%2018%20-%20JPM%20-%20Digital%20Future%20Under%20Threat.pdf#page=18">Digital Future Under Threat: AI, Quantum and Geopolitical Cybersecurity Risks</a><small>18 Nov 2025 · J.P. Morgan Perspectives · pp. 3–4, 18–21</small></td>
+        <td>Connects geopolitical fragmentation, national migration programmes and AI-assisted cyber risk. Dates for future cryptographic capabilities are scenarios.</td>
+      </tr>
+      <tr data-published="2025-10-30">
+        <td><a href="2025%2010%2030%20-%20Cloudflare%20-%203Q%202025%20Earnings%20Call%20Transcript.pdf#page=14">Cloudflare Q3 2025 earnings call transcript</a><small>30 Oct 2025 · Cloudflare · p. 14</small></td>
+        <td>Matthew Prince discusses deployment, work on standards and sensitive information held by a US cabinet agency. First-hand evidence that long-lived secrets and migration were customer issues a year before this warning.</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="online">
+  <h3 id="online-heading">Public sources</h3>
+  <table aria-labelledby="online-heading">
     <thead><tr><th scope="col">Source</th><th scope="col">Findings</th></tr></thead>
     <tbody>
       <tr data-published="2026-12-04">
-        <td><a href="https://decrypt.co/384535/code-red-coinbase-ceo-orders-employees-accelerate-post-quantum">Coinbase accelerates post-quantum work</a><small>4 Dec 2026 · Decrypt · CEO commentary</small></td>
-        <td>Coinbase CEO Brian Armstrong said the company would prioritise post-quantum work. The size of the budget and any third-party orders remain unknown.</td>
+        <td><a href="https://x.com/brian_armstrong/status/2128548577576104301">Brian Armstrong accelerates Coinbase’s migration</a><small>4 Dec 2026 · Brian Armstrong (Coinbase CEO) · X</small></td>
+        <td>Armstrong shared a “Code Red” directing Coinbase to accelerate post-quantum work. This shows a change in company priorities. The size of the budget and any third-party orders remain unknown. <a href="https://decrypt.co/384535/code-red-coinbase-ceo-orders-employees-accelerate-post-quantum">Decrypt coverage</a></td>
       </tr>
       <tr data-published="2026-12-03">
         <td><a href="https://www.linkedin.com/posts/rob-joyce-b43445116_people-are-reading-too-much-into-the-government-share-7534248929639444480-xmuw/">Rob Joyce on the government advisories</a><small>3 Dec 2026 · Rob Joyce (former NSA cybersecurity director) · LinkedIn</small></td>
         <td>Joyce says RSA and modern elliptic-curve cryptography remain sound and urges organisations to start migration now. He points to the UK’s 1 January 2031 priority deadline. The US joint statement leaves the affected systems unspecified.</td>
       </tr>
       <tr data-published="2026-12-03">
-        <td><a href="https://www.axios.com/2026/12/03/tech-giants-join-us-in-urgent-encryption-warning">Matthew Prince urges faster migration</a><small>3 Dec 2026 · Axios · CEO commentary</small></td>
-        <td>Cloudflare’s CEO said the company had been briefed and urged quicker migration. The official US statement leaves the affected systems unspecified.</td>
+        <td><a href="https://x.com/eastdakota/status/2128329678633287903">Matthew Prince urges faster migration</a><small>3 Dec 2026 · Matthew Prince (Cloudflare CEO) · X</small></td>
+        <td>Prince says Cloudflare was briefed and urges organisations to migrate. He singles out RSA and elliptic-curve cryptography in a follow-up. <a href="https://www.axios.com/2026/12/03/tech-giants-join-us-in-urgent-encryption-warning">Axios coverage</a></td>
       </tr>
       <tr data-published="2026-12-03">
-        <td><a href="https://www.paloaltonetworks.com/blog/2026/12/mythos-moment-coming-for-cryptography/">Palo Alto Networks outlines migration tools</a><small>3 Dec 2026 · Palo Alto Networks · Updated product commentary</small></td>
-        <td>Palo Alto Networks describes tools for identifying cryptographic exposure and providing hybrid protection during migration. It plans to add CryptoAnalyze to that offering.</td>
+        <td><a href="https://x.com/nikesharora/status/2128372961598226908">Nikesh Arora outlines Palo Alto’s migration tools</a><small>3 Dec 2026 · Nikesh Arora (Palo Alto Networks CEO) · X</small></td>
+        <td>Arora says existing perimeter-security customers can inventory encryption across their enterprise and enable post-quantum tunnels on compatible deployments. Palo Alto also plans to add CryptoAnalyze to identify cryptographic exposure. <a href="https://www.paloaltonetworks.com/blog/2026/12/mythos-moment-coming-for-cryptography/">Palo Alto product update</a></td>
+      </tr>
+      <tr data-published="2026-12-03">
+        <td><a href="https://www.bloomberg.com/news/articles/2026-12-03/anthropic-apple-join-call-for-encryption-overhaul-on-ai-threat">Anthropic, Apple Join Call for Encryption Overhaul on AI Threat</a><small>3 Dec 2026 · Bloomberg</small></td>
+        <td>Industry call to accelerate migration. Headline only.</td>
       </tr>
       <tr data-published="2026-12-02">
         <td><a href="https://www.whitehouse.gov/wp-content/uploads/2026/12/Encryption-Statement.pdf">Joint statement on AI and cryptography</a><small>2 Dec 2026 · CISA, NSA and ONCD · Joint statement</small></td>
@@ -184,6 +303,10 @@ li::marker { color: var(--teal); font-family: var(--mono); }
         <td><a href="https://www.anthropic.com/news/joint-statement-post-quantum-cryptography">Nine companies back accelerated adoption of NIST standards</a><small>2 Dec 2026 · Industry joint statement</small></td>
         <td>The published list comprises Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI and Oracle. The commitment supports migration and provides no public demonstration of decryption.</td>
       </tr>
+      <tr data-published="2026-12-02">
+        <td><a href="https://www.akamai.com/blog/security/dont-panic-post-quantum-cryptography-pqc-edition">Practitioner response from another network operator</a><small>2 Dec 2026 · Akamai</small></td>
+        <td>Akamai observed more customer requests for 4096-bit RSA certificates and considered a link to the rumors possible. Its hybrid post-quantum key exchange was already enabled by default.</td>
+      </tr>
       <tr data-published="2026-12-01">
         <td><a href="https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research">NCSC on the published research</a><small>1 Dec 2026 · UK NCSC</small></td>
         <td>On 1 December the NCSC judged the published work impractical against deployed standards. The next day it emphasized urgent preparation for critical systems and retained its January 2031 priority milestone.</td>
@@ -198,7 +321,7 @@ li::marker { color: var(--teal); font-family: var(--mono); }
       </tr>
       <tr data-published="2026-11-23">
         <td><a href="https://www.sec.gov/Archives/edgar/data/1713683/000110465926130801/tm2630454d2_ex99-1.htm">Definitive agreement for CrowdStrike to acquire Zscaler</a><small>23 Nov 2026 · CrowdStrike and Zscaler · SEC filing</small></td>
-        <td>The proposed acquisition would add Zscaler’s network security and zero-trust products to CrowdStrike if it closes.</td>
+        <td>CrowdStrike’s potential network-security exposure includes Zscaler if the deal closes. Model it as contingent and avoid counting the two as independent post-deal bets.</td>
       </tr>
       <tr data-published="2026-11-06">
         <td><a href="https://www.mas.gov.sg/-/media/mas-media-library/publications/consultations/trpd/2026/p019-2026-november-2026-consultation-paper-on-quantumsafe-migration-guidance-and-timelines-for-the-f.pdf#page=6">Proposed financial-sector migration milestones</a><small>6 Nov 2026 · MAS · Consultation paper · p. 6</small></td>
@@ -206,11 +329,7 @@ li::marker { color: var(--teal); font-family: var(--mono); }
       </tr>
       <tr data-published="2026-10-27">
         <td><a href="https://www.nist.gov/news-events/news/2026/10/nist-report-provides-guidelines-transition-post-quantum-cryptography">Transition to post-quantum cryptography standards</a><small>27 Oct 2026 · NIST</small></td>
-        <td>The 2030, 2031 and 2035 dates refer to different US federal migration milestones. The December guidance adds urgency to an existing transition.</td>
-      </tr>
-      <tr data-published="2026-10-21">
-        <td><a href="https://openai.com/index/coordinated-disclosure-of-critical-vulnerabilities/">AI-assisted discovery and coordinated disclosure</a><small>21 Oct 2026 · OpenAI</small></td>
-        <td>OpenAI reports AI-assisted discovery and coordinated work with PHP maintainers and security providers on the response.</td>
+        <td>The 2030, 2031 and 2035 dates refer to different US federal migration milestones. The new standards already exist. The December news increases urgency around a transition that was already budgetable.</td>
       </tr>
       <tr data-published="2026-10-21">
         <td><a href="https://aws.amazon.com/blogs/security/amazon-threat-intelligence-identifies-php2shell-exploitation-prior-to-public-disclosure-in-madpot/">PHP2Shell activity before public disclosure</a><small>21 Oct 2026 · AWS</small></td>
@@ -238,6 +357,7 @@ li::marker { color: var(--teal); font-family: var(--mono); }
       </tr>
     </tbody>
   </table>
+</section>
 </section>
 </main>
 </body>
