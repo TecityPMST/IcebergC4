@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C4 Watch | AI, Cybersecurity and Encryption Risk</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #171717;
+  --text: #262626;
+  --muted: #57615d;
+  --rule: #e5e5e5;
+  --wash: #fafafa;
+  --teal: #176c61;
+  --mono: "IBM Plex Mono", Consolas, monospace;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; color: var(--text); background: #fff;
+  font: 15px/1.55 "Instrument Sans", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased;
+}
+.masthead { border-bottom: 1px solid var(--rule); }
+.bar, main { max-width: 1440px; margin: auto; padding-inline: 24px; }
+.bar { min-height: 66px; display: flex; align-items: center; flex-wrap: wrap; gap: 8px 18px; padding-block: 10px; }
+.bar-title { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 18px; min-width: 0; }
+h1 { margin: 0; font-size: 17px; font-weight: 600; letter-spacing: -.018em; color: var(--ink); }
+time, small, th { color: var(--muted); }
+time, small { font-family: var(--mono); }
+time { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; }
+nav { display: flex; flex-wrap: wrap; gap: 4px; margin-inline-start: auto; }
+nav a { display: inline-flex; align-items: center; min-height: 36px; padding: 6px 12px; border-radius: 6px; color: #525252; font-size: 13px; font-weight: 500; text-decoration: none; }
+nav a:hover, nav a:focus-visible { background: #f5f5f5; color: var(--ink); }
+body:has(#assessments:target, #assessment:target, #cyber:target) nav a[href="#assessments"],
+body:has(#watch:target) nav a[href="#watch"],
+body:has(#sources:target) nav a[href="#sources"] { background: #f5f5f5; color: var(--ink); }
+a:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+main { padding-bottom: 48px; }
+section { scroll-margin-top: 14px; margin: 16px 0; padding: 20px; border: 1px solid var(--rule); border-radius: 10px; }
+h2 { margin: 0; color: var(--ink); font-size: 15px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.assessment-pair { scroll-margin-top: 14px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 16px 0; }
+.assessment { margin: 0; background: var(--wash); border-left: 3px solid var(--teal); }
+.assessment > div { margin-top: 12px; }
+.assessment h3 { margin: 0; color: var(--ink); font-size: 14px; font-weight: 600; }
+.assessment p { margin: 4px 0 0; font-size: 14px; }
+.assessment a { color: var(--teal); text-underline-offset: 3px; }
+@supports (grid-template-rows: subgrid) {
+  @media (width > 780px) {
+    .assessment-pair { row-gap: 12px; }
+    .assessment-pair > .assessment { display: grid; grid-template-rows: subgrid; grid-row: span 4; }
+    .assessment-pair > .assessment > div { margin-top: 0; }
+  }
+}
+@media (max-width: 780px) { .assessment-pair { grid-template-columns: minmax(0, 1fr); } }
+table { width: 100%; table-layout: fixed; border-collapse: collapse; margin-top: 14px; }
+th, td { padding: 12px 14px; text-align: left; vertical-align: top; overflow-wrap: anywhere; border-bottom: 1px solid var(--rule); }
+th { background: var(--wash); border-top: 1px solid var(--rule); font-size: 11px; text-transform: uppercase; letter-spacing: .09em; font-weight: 600; }
+th:first-child { width: 38%; }
+td { font-size: 14px; }
+td small { display: block; font-size: 12px; margin-top: 4px; }
+td a { color: var(--teal); font-weight: 600; text-decoration: underline; text-decoration-color: #aad0c8; text-underline-offset: 3px; }
+td a:hover { color: #00483d; text-decoration-color: currentColor; }
+tbody tr:hover { background: #fafcfb; }
+tbody tr:last-child td { border-bottom: 0; }
+ol { margin: 12px 0 0; padding-left: 22px; max-width: 105ch; }
+li + li { margin-top: 8px; }
+li::marker { color: var(--teal); font-family: var(--mono); }
+@media (max-width: 1000px) { nav { margin-inline-start: 0; width: 100%; } }
+@media (max-width: 640px) {
+  .bar, main { padding-inline: 14px; }
+  .bar { gap: 4px 12px; }
+  time { font-size: 10px; }
+  nav a { min-height: 44px; padding-inline: 8px; }
+  section { padding: 14px; }
+  table, tbody, tr, td { display: block; width: 100%; }
+  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  tbody tr { border-top: 1px solid var(--rule); padding: 12px 0; }
+  td { padding: 0; border: 0; }
+  td + td { margin-top: 6px; }
+}
+@media print {
+  .bar, main { max-width: none; padding: 0; }
+  nav { display: none; }
+  section { padding: 8px 0; border: 0; }
+  tr { break-inside: avoid; }
+  h2 { break-after: avoid; }
+}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="bar">
+    <div class="bar-title">
+      <h1>C4 Watch | AI, Cybersecurity and Encryption Risk</h1>
+      <time datetime="2026-12-04">4 December 2026</time>
+    </div>
+    <nav aria-label="Sections">
+      <a href="#assessments">Assessments</a>
+      <a href="#watch">Watch questions</a>
+      <a href="#sources">Sources</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div id="assessments" class="assessment-pair">
+  <section id="assessment" class="assessment" aria-labelledby="assessment-heading">
+    <h2 id="assessment-heading">Encryption risk</h2>
+    <div>
+      <h3>Evidence</h3>
+      <p>US agencies say private AI discoveries affect some cryptography in use. They have yet to identify the systems and assess no immediate, widespread threat. Independent reviewers found Anthropic’s published result impractical against current US post-quantum standards. Its link to the private findings remains unknown. <a href="https://www.whitehouse.gov/wp-content/uploads/2026/12/Encryption-Statement.pdf#page=1">US statement</a> · <a href="https://cirg.org/statements/1/">Independent review</a></p>
+    </div>
+    <div>
+      <h3>Risk</h3>
+      <p>A practical break could give the US or China an intelligence advantage or enable fraud and extortion. The public evidence reviewed has yet to establish a practical break or identify anyone with that capability. Autonomous AI control remains hypothetical.</p>
+    </div>
+    <div>
+      <h3>Market watch</h3>
+      <p>Watch for announced migration budgets and paid adoption of quantum-resistant products. Track how organisations are upgrading systems that support payments, custody and secure communications.</p>
+    </div>
+  </section>
+
+  <section id="cyber" class="assessment" aria-labelledby="cyber-heading">
+    <h2 id="cyber-heading">PHP2Shell / AI-agent security</h2>
+    <div>
+      <h3>Evidence</h3>
+      <p>AI helped researchers discover critical flaws in PHP. AWS observed an exploitation attempt against a monitored decoy on 17 October. PHP released fixes on 21 October. Cloudflare says it enabled firewall protections for free and paid customers. <a href="https://openai.com/index/coordinated-disclosure-of-critical-vulnerabilities/">Discovery report</a> · <a href="https://aws.amazon.com/blogs/security/amazon-threat-intelligence-identifies-php2shell-exploitation-prior-to-public-disclosure-in-madpot/">AWS observations</a> · <a href="https://www.php.net/archive/2026.php#2026-10-21-5">PHP advisory</a> · <a href="https://blog.cloudflare.com/php-vulnerabilities-waf-protection/">Cloudflare response</a></p>
+    </div>
+    <div>
+      <h3>Risk</h3>
+      <p>Exposed systems can be targeted before fixes are deployed. As agents gain access to sensitive systems, organisations also need to limit what agents can do and monitor their activity.</p>
+    </div>
+    <div>
+      <h3>Market watch</h3>
+      <p>Watch for customer spending on web application protection, faster patching, and tools that manage AI-agent identities, permissions and activity.</p>
+    </div>
+  </section>
+</div>
+
+<section id="watch">
+  <h2>Watch questions</h2>
+  <ol>
+    <li><strong>Software and agent security.</strong> Are defenders shortening the time to contain and patch critical flaws? Are customers paying for application protection or controls on what AI agents can access and do?</li>
+    <li><strong>Capability.</strong> Has an agency named an affected system or changed its threat assessment? Has an independent review confirmed a practical break in production?</li>
+    <li><strong>Control.</strong> Has a credible source identified who can use the capability or documented its use for intelligence, coercion or crime?</li>
+    <li><strong>Migration and customer demand.</strong> Have deadlines, procurement requirements or vendor defaults changed? Look for reported customer spending or adoption tied to migration.</li>
+  </ol>
+</section>
+
+<section id="sources" aria-labelledby="sources-heading">
+  <h2 id="sources-heading">Sources</h2>
+  <table aria-labelledby="sources-heading">
+    <thead><tr><th scope="col">Source</th><th scope="col">Findings</th></tr></thead>
+    <tbody>
+      <tr data-published="2026-12-04">
+        <td><a href="https://decrypt.co/384535/code-red-coinbase-ceo-orders-employees-accelerate-post-quantum">Coinbase accelerates post-quantum work</a><small>4 Dec 2026 · Decrypt · CEO commentary</small></td>
+        <td>Coinbase CEO Brian Armstrong said the company would prioritise post-quantum work. The size of the budget and any third-party orders remain unknown.</td>
+      </tr>
+      <tr data-published="2026-12-03">
+        <td><a href="https://www.linkedin.com/posts/rob-joyce-b43445116_people-are-reading-too-much-into-the-government-share-7534248929639444480-xmuw/">Rob Joyce on the government advisories</a><small>3 Dec 2026 · Rob Joyce (former NSA cybersecurity director) · LinkedIn</small></td>
+        <td>Joyce says RSA and modern elliptic-curve cryptography remain sound and urges organisations to start migration now. He points to the UK’s 1 January 2031 priority deadline. The US joint statement leaves the affected systems unspecified.</td>
+      </tr>
+      <tr data-published="2026-12-03">
+        <td><a href="https://www.axios.com/2026/12/03/tech-giants-join-us-in-urgent-encryption-warning">Matthew Prince urges faster migration</a><small>3 Dec 2026 · Axios · CEO commentary</small></td>
+        <td>Cloudflare’s CEO said the company had been briefed and urged quicker migration. The official US statement leaves the affected systems unspecified.</td>
+      </tr>
+      <tr data-published="2026-12-03">
+        <td><a href="https://www.paloaltonetworks.com/blog/2026/12/mythos-moment-coming-for-cryptography/">Palo Alto Networks outlines migration tools</a><small>3 Dec 2026 · Palo Alto Networks · Updated product commentary</small></td>
+        <td>Palo Alto Networks describes tools for identifying cryptographic exposure and providing hybrid protection during migration. It plans to add CryptoAnalyze to that offering.</td>
+      </tr>
+      <tr data-published="2026-12-02">
+        <td><a href="https://www.whitehouse.gov/wp-content/uploads/2026/12/Encryption-Statement.pdf">Joint statement on AI and cryptography</a><small>2 Dec 2026 · CISA, NSA and ONCD · Joint statement</small></td>
+        <td>AI labs privately disclosed findings affecting some cryptography already in use. The agencies assess no immediate, widespread threat. They give no algorithm, key size, demonstration or attribution to a foreign actor.</td>
+      </tr>
+      <tr data-published="2026-12-02">
+        <td><a href="https://www.ncsc.gov.uk/news/ncsc-advises-urgent-action-on-migration-to-post-quantum-cryptography">NCSC response to the separate US advisory</a><small>2 Dec 2026 · UK NCSC</small></td>
+        <td>The NCSC urged operators of critical systems to prepare immediately under its existing migration timetable.</td>
+      </tr>
+      <tr data-published="2026-12-02">
+        <td><a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/">Immediate transition for US National Security Systems</a><small>2 Dec 2026 · NSA</small></td>
+        <td>NSA says adversaries already collect encrypted information for later decryption. Procurement, software-signing systems and difficult-to-update hardware create identifiable migration work. The operational direction is specifically addressed to National Security Systems.</td>
+      </tr>
+      <tr data-published="2026-12-02">
+        <td><a href="https://www.anthropic.com/news/joint-statement-post-quantum-cryptography">Nine companies back accelerated adoption of NIST standards</a><small>2 Dec 2026 · Industry joint statement</small></td>
+        <td>The published list comprises Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI and Oracle. The commitment supports migration and provides no public demonstration of decryption.</td>
+      </tr>
+      <tr data-published="2026-12-01">
+        <td><a href="https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research">NCSC on the published research</a><small>1 Dec 2026 · UK NCSC</small></td>
+        <td>On 1 December the NCSC judged the published work impractical against deployed standards. The next day it emphasized urgent preparation for critical systems and retained its January 2031 priority milestone.</td>
+      </tr>
+      <tr data-published="2026-12-01">
+        <td><a href="https://blog.cloudflare.com/pq-is-still-safe/">Post-quantum cryptography is still safe</a><small>1 Dec 2026 · Cloudflare</small></td>
+        <td>Cloudflare reports that 73% of human traffic reaching its network used post-quantum encryption. This establishes deployment on that connection. Additional paid traffic, enterprise wins or faster renewals would be needed to establish a financial benefit.</td>
+      </tr>
+      <tr data-published="2026-11-30">
+        <td><a href="https://cirg.org/statements/1/">CIRG assessment of Anthropic’s published research</a><small>30 Nov 2026 · Cryptography Incident Review Group (CIRG) · Independent technical review</small></td>
+        <td>The mathematical result concerns a hypothetical quantum attack. At settings used in today’s standards it would take more computation than earlier, already impractical approaches. The reviewers support continued migration. This assessment covers the published result only.</td>
+      </tr>
+      <tr data-published="2026-11-23">
+        <td><a href="https://www.sec.gov/Archives/edgar/data/1713683/000110465926130801/tm2630454d2_ex99-1.htm">Definitive agreement for CrowdStrike to acquire Zscaler</a><small>23 Nov 2026 · CrowdStrike and Zscaler · SEC filing</small></td>
+        <td>The proposed acquisition would add Zscaler’s network security and zero-trust products to CrowdStrike if it closes.</td>
+      </tr>
+      <tr data-published="2026-11-06">
+        <td><a href="https://www.mas.gov.sg/-/media/mas-media-library/publications/consultations/trpd/2026/p019-2026-november-2026-consultation-paper-on-quantumsafe-migration-guidance-and-timelines-for-the-f.pdf#page=6">Proposed financial-sector migration milestones</a><small>6 Nov 2026 · MAS · Consultation paper · p. 6</small></td>
+        <td>MAS proposes migration plans by end-2027, critical-system migration by end-2030 and completion by end-2034. Critical information infrastructure owners, domestic systemically important banks and NETS would submit plans by 30 June 2027. Critical information infrastructure owners would migrate their designated systems by end-2029.</td>
+      </tr>
+      <tr data-published="2026-10-27">
+        <td><a href="https://www.nist.gov/news-events/news/2026/10/nist-report-provides-guidelines-transition-post-quantum-cryptography">Transition to post-quantum cryptography standards</a><small>27 Oct 2026 · NIST</small></td>
+        <td>The 2030, 2031 and 2035 dates refer to different US federal migration milestones. The December guidance adds urgency to an existing transition.</td>
+      </tr>
+      <tr data-published="2026-10-21">
+        <td><a href="https://openai.com/index/coordinated-disclosure-of-critical-vulnerabilities/">AI-assisted discovery and coordinated disclosure</a><small>21 Oct 2026 · OpenAI</small></td>
+        <td>OpenAI reports AI-assisted discovery and coordinated work with PHP maintainers and security providers on the response.</td>
+      </tr>
+      <tr data-published="2026-10-21">
+        <td><a href="https://aws.amazon.com/blogs/security/amazon-threat-intelligence-identifies-php2shell-exploitation-prior-to-public-disclosure-in-madpot/">PHP2Shell activity before public disclosure</a><small>21 Oct 2026 · AWS</small></td>
+        <td>AWS observed an attempted exploit against its monitored infrastructure on 17 October. Its observations do not establish successful compromise of a production system.</td>
+      </tr>
+      <tr data-published="2026-10-21">
+        <td><a href="https://www.php.net/archive/2026.php#2026-10-21-5">PHP releases security fixes</a><small>21 Oct 2026 · PHP project</small></td>
+        <td>PHP released fixes for two critical vulnerabilities and urged users to update.</td>
+      </tr>
+      <tr data-published="2026-10-21">
+        <td><a href="https://blog.cloudflare.com/php-vulnerabilities-waf-protection/">Cloudflare deploys PHP2Shell protections</a><small>21 Oct 2026 · Cloudflare</small></td>
+        <td>Cloudflare reports automatic protection for free and paid web application firewall customers and recommends patching. Deployment alone does not establish incremental revenue.</td>
+      </tr>
+      <tr data-published="2026-09-28">
+        <td><a href="https://www.zscaler.com/blogs/product-insights/what-s-new-zscaler-sse">Post-quantum inventory and encrypted connections</a><small>28 Sep 2026 · Zscaler</small></td>
+        <td>Zscaler says customers can already see which cryptography their traffic uses. The same update describes its IPsec post-quantum pre-shared-key feature as planned for early next year.</td>
+      </tr>
+      <tr data-published="2026-07-21">
+        <td><a href="https://www.paloaltonetworks.com/resources/guides/using-quantum-safe-security-ent-data-deployment-guide">Quantum-Safe Security subscription and deployment guide</a><small>21 Jul 2026 · Palo Alto Networks</small></td>
+        <td>Palo Alto Networks sells a subscription to help companies find and upgrade the encryption they use. The guide does not quantify subscription uptake or revenue.</td>
+      </tr>
+      <tr data-published="2026-01-30">
+        <td><a href="https://oscca.gov.cn/sca/xwdt/2026-01/30/content_1061322.shtml">State Cryptography Science Fund, second project call (Chinese)</a><small>30 Jan 2026 · China State Cryptography Administration</small></td>
+        <td>The research call includes AI-assisted and quantum security evaluation of encryption. It evidences Chinese research priorities. It establishes neither an operational decryption capability nor which country leads. No reviewed source establishes independent control by an AI system.</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+</main>
+</body>
+</html>
