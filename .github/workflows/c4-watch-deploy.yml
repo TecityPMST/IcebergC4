@@ -41,7 +41,6 @@ concurrency:
 env:
   # Fixed source: TIMR Vault/index.html in the drive held in secret GRAPH_DRIVE_ID
   GRAPH_SOURCE_PATH: TIMR%20Vault/index.html
-  C4_APPROVED_SENDER: ${{ secrets.C4_APPROVED_SENDER }}
   # Fixed destination: index.html on main, served by GitHub Pages
   SITE_URL: https://tecitypmst.github.io/IcebergC4/
   C4_RELEASE_ID: ${{ github.event.client_payload.release_id || inputs.release_id }}
@@ -56,9 +55,12 @@ jobs:
     runs-on: ubuntu-latest
     environment: c4-watch-production
     timeout-minutes: 20
+    env:
+      # Environment secrets are only visible at job level and below.
+      C4_APPROVED_SENDER: ${{ secrets.C4_APPROVED_SENDER }}
     steps:
       - name: Check out main
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           ref: main
 
