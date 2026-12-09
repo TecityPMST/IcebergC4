@@ -57,7 +57,7 @@ jobs:
     timeout-minutes: 20
     env:
       # Environment secrets are only visible at job level and below.
-      C4_APPROVED_SENDER: ${{ secrets.C4_APPROVED_SENDER }}
+      C4_APPROVED_SENDER: ${{ secrets.C4_APPROVED_SENDER || vars.C4_APPROVED_SENDER }}
     steps:
       - name: Check out main
         uses: actions/checkout@v5
@@ -67,9 +67,9 @@ jobs:
       - name: Check configuration
         id: config
         env:
-          S1: ${{ secrets.C4_APPROVED_SENDER }}
-          S2: ${{ secrets.GRAPH_DRIVE_ID }}
-          S3: ${{ secrets.GRAPH_TENANT_ID }}
+          S1: ${{ secrets.C4_APPROVED_SENDER || vars.C4_APPROVED_SENDER }}
+          S2: ${{ secrets.GRAPH_DRIVE_ID || vars.GRAPH_DRIVE_ID }}
+          S3: ${{ secrets.GRAPH_TENANT_ID || vars.GRAPH_TENANT_ID }}
           S4: ${{ secrets.GRAPH_CLIENT_ID }}
           S5: ${{ secrets.GRAPH_CLIENT_SECRET }}
         run: |
@@ -106,10 +106,10 @@ jobs:
         id: fetch
         if: steps.duplicate.outputs.skip != 'true'
         env:
-          GRAPH_TENANT_ID: ${{ secrets.GRAPH_TENANT_ID }}
+          GRAPH_TENANT_ID: ${{ secrets.GRAPH_TENANT_ID || vars.GRAPH_TENANT_ID }}
           GRAPH_CLIENT_ID: ${{ secrets.GRAPH_CLIENT_ID }}
           GRAPH_CLIENT_SECRET: ${{ secrets.GRAPH_CLIENT_SECRET }}
-          GRAPH_DRIVE_ID: ${{ secrets.GRAPH_DRIVE_ID }}
+          GRAPH_DRIVE_ID: ${{ secrets.GRAPH_DRIVE_ID || vars.GRAPH_DRIVE_ID }}
         run: |
           set -euo pipefail
           path="$GRAPH_SOURCE_PATH"
