@@ -64,6 +64,24 @@ jobs:
         with:
           ref: main
 
+      - name: Check configuration
+        id: config
+        env:
+          S1: ${{ secrets.C4_APPROVED_SENDER }}
+          S2: ${{ secrets.GRAPH_DRIVE_ID }}
+          S3: ${{ secrets.GRAPH_TENANT_ID }}
+          S4: ${{ secrets.GRAPH_CLIENT_ID }}
+          S5: ${{ secrets.GRAPH_CLIENT_SECRET }}
+        run: |
+          missing=""
+          echo "### Configuration (environment c4-watch-production)" >> "$GITHUB_STEP_SUMMARY"
+          for pair in C4_APPROVED_SENDER:S1 GRAPH_DRIVE_ID:S2 GRAPH_TENANT_ID:S3 GRAPH_CLIENT_ID:S4 GRAPH_CLIENT_SECRET:S5; do
+            name=${pair%%:*}; var=${pair##*:}
+            if [ -n "${!var}" ]; then echo "- $name: set" >> "$GITHUB_STEP_SUMMARY"; echo "$name: set"
+            else echo "- $name: MISSING" >> "$GITHUB_STEP_SUMMARY"; echo "$name: MISSING"; missing="$missing $name"; fi
+          done
+          [ -z "$missing" ] || { echo "- STOPPED (config): missing$missing"; exit 1; }
+
       - name: Validate release request
         id: validate
         run: |
