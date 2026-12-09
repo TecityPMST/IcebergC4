@@ -1,0 +1,2 @@
+# Publish index.html exactly as approved: no line-ending conversion.
+index.html -text

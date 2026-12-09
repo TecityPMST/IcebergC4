@@ -1,0 +1,178 @@
+name: C4 Watch deploy
+
+# Triggered by the Power Automate flow (repository_dispatch: c4_watch_ready)
+# or manually for dry runs. Source and destination are fixed below; the
+# payload only carries the release metadata to be checked.
+
+on:
+  repository_dispatch:
+    types: [c4_watch_ready]
+  workflow_dispatch:
+    inputs:
+      release_id:
+        description: Release-ID from the release email
+        required: true
+      sha256:
+        description: SHA-256 from the release email
+        required: true
+      sender:
+        description: Sender address (tests the sender check)
+        required: true
+      subject:
+        description: Email subject (tests the subject check)
+        default: "C4 Watch ready for deployment | 2026-12-11"
+      dry_run:
+        description: Verify only; do not publish
+        type: boolean
+        default: true
+      simulate_access_failure:
+        description: Point the SharePoint fetch at a missing file to test the failure path
+        type: boolean
+        default: false
+
+permissions:
+  contents: write   # commit the approved index.html and ledger
+  pages: write      # request a Pages build on the existing branch deployment
+
+concurrency:
+  group: c4-watch-deploy
+  cancel-in-progress: false
+
+env:
+  # Fixed source: TIMR Vault/index.html in the drive held in secret GRAPH_DRIVE_ID
+  GRAPH_SOURCE_PATH: TIMR%20Vault/index.html
+  C4_APPROVED_SENDER: ${{ secrets.C4_APPROVED_SENDER }}
+  # Fixed destination: index.html on main, served by GitHub Pages
+  SITE_URL: https://tecitypmst.github.io/IcebergC4/
+  C4_RELEASE_ID: ${{ github.event.client_payload.release_id || inputs.release_id }}
+  C4_SHA256: ${{ github.event.client_payload.sha256 || inputs.sha256 }}
+  C4_SENDER: ${{ github.event.client_payload.sender || inputs.sender }}
+  C4_SUBJECT: ${{ github.event.client_payload.subject || inputs.subject }}
+  DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || github.event.client_payload.dry_run == true }}
+  SIMULATE_ACCESS_FAILURE: ${{ github.event_name == 'workflow_dispatch' && inputs.simulate_access_failure || github.event.client_payload.simulate_access_failure == true }}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: c4-watch-production
+    timeout-minutes: 20
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Validate release request
+        id: validate
+        run: |
+          {
+            echo "## C4 Watch release \`$C4_RELEASE_ID\`"
+            echo "- Mode: $([ "$DRY_RUN" = "true" ] && echo 'dry run (no publish)' || echo 'live')"
+          } >> "$GITHUB_STEP_SUMMARY"
+          python3 .github/c4watch/gate.py validate
+
+      - name: Skip a hash already deployed
+        id: duplicate
+        run: |
+          set +e
+          python3 .github/c4watch/gate.py duplicate
+          code=$?
+          set -e
+          if [ "$code" = "10" ]; then echo "skip=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          echo "skip=false" >> "$GITHUB_OUTPUT"
+          exit $code
+
+      - name: Fetch index.html from SharePoint
+        id: fetch
+        if: steps.duplicate.outputs.skip != 'true'
+        env:
+          GRAPH_TENANT_ID: ${{ secrets.GRAPH_TENANT_ID }}
+          GRAPH_CLIENT_ID: ${{ secrets.GRAPH_CLIENT_ID }}
+          GRAPH_CLIENT_SECRET: ${{ secrets.GRAPH_CLIENT_SECRET }}
+          GRAPH_DRIVE_ID: ${{ secrets.GRAPH_DRIVE_ID }}
+        run: |
+          set -euo pipefail
+          path="$GRAPH_SOURCE_PATH"
+          [ "$SIMULATE_ACCESS_FAILURE" = "true" ] && path="TIMR%20Vault/__c4_access_test_missing__.html"
+          token=$(curl -sS --fail-with-body -X POST \
+            "https://login.microsoftonline.com/$GRAPH_TENANT_ID/oauth2/v2.0/token" \
+            --data-urlencode "client_id=$GRAPH_CLIENT_ID" \
+            --data-urlencode "client_secret=$GRAPH_CLIENT_SECRET" \
+            --data-urlencode "scope=https://graph.microsoft.com/.default" \
+            --data-urlencode "grant_type=client_credentials" | jq -r .access_token) \
+            || { echo "- STOPPED (fetch): could not get a Microsoft Graph token" >> "$GITHUB_STEP_SUMMARY"; exit 1; }
+          mkdir -p "$RUNNER_TEMP/release"
+          status=$(curl -sS -L -o "$RUNNER_TEMP/release/index.html" -w '%{http_code}' \
+            -H "Authorization: Bearer $token" \
+            "https://graph.microsoft.com/v1.0/drives/$GRAPH_DRIVE_ID/root:/$path:/content")
+          if [ "$status" != "200" ]; then
+            echo "- STOPPED (fetch): SharePoint returned HTTP $status for the fixed source file" >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          echo "- Fetched TIMR Vault/index.html from SharePoint" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Verify hash and content
+        id: verify
+        if: steps.duplicate.outputs.skip != 'true'
+        run: python3 .github/c4watch/gate.py verify "$RUNNER_TEMP/release/index.html"
+
+      - name: Publish index.html byte for byte
+        id: publish
+        if: steps.duplicate.outputs.skip != 'true' && env.DRY_RUN != 'true'
+        run: |
+          set -euo pipefail
+          cp "$RUNNER_TEMP/release/index.html" index.html
+          git config user.name "c4-watch-deploy[bot]"
+          git config user.email "c4-watch-deploy@users.noreply.github.com"
+          git add index.html
+          git commit -m "C4 Watch release $C4_RELEASE_ID" -m "SHA-256 $C4_SHA256" -m "Run $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          git push origin HEAD:main
+          # The site deploys from the main branch; ask Pages to rebuild now.
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent || true
+          echo "- Published commit $(git rev-parse --short HEAD) to main" >> "$GITHUB_STEP_SUMMARY"
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Verify live site
+        id: live
+        if: steps.publish.outcome == 'success'
+        run: python3 .github/c4watch/gate.py verify-live "$SITE_URL"
+
+      - name: Record verified release
+        if: steps.live.outcome == 'success'
+        env:
+          C4_COMMIT: ${{ steps.publish.outputs.commit }}
+          C4_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          python3 .github/c4watch/gate.py record
+          git add .github/c4watch/deployed.json
+          git commit -m "Record C4 Watch release $C4_RELEASE_ID as verified"
+          git push origin HEAD:main
+          {
+            echo "### Result: deployed and verified"
+            echo "- Release: \`$C4_RELEASE_ID\`"
+            echo "- Live URL: $SITE_URL"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Dry-run result
+        if: env.DRY_RUN == 'true' && steps.verify.outcome == 'success'
+        run: |
+          echo "### Result: dry run passed; live site unchanged" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Report failure and rollback point
+        if: failure()
+        env:
+          STEPS: ${{ toJSON(steps) }}
+        run: |
+          failed=$(echo "$STEPS" | jq -r 'to_entries[] | select(.value.outcome=="failure") | .key' | head -1)
+          {
+            echo "### Result: FAILED at step \`${failed:-unknown}\`"
+            echo "- Last verified version (rollback point): $(python3 .github/c4watch/gate.py last-verified)"
+            if [ "$failed" = "live" ]; then
+              echo "- The new file was pushed but the live check failed. Revert with: \`git revert ${{ steps.publish.outputs.commit }}\`"
+            else
+              echo "- Nothing was published; the live site is unchanged."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
