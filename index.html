@@ -36,11 +36,21 @@ nav a { display: inline-flex; align-items: center; min-height: 36px; padding: 6p
 nav a:hover, nav a:focus-visible { background: #f5f5f5; color: var(--ink); }
 body:has(#assessments:target, #assessment:target, #cyber:target) nav a[href="#assessments"],
 body:has(#watch:target) nav a[href="#watch"],
-body:has(#sources:target) nav a[href="#sources"] { background: #f5f5f5; color: var(--ink); }
+body:has(#sources:target, #online:target, #alpha:target, #local:target) nav a[href="#sources"] { background: #f5f5f5; color: var(--ink); }
 a:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
 main { padding-bottom: 48px; }
 section { scroll-margin-top: 14px; margin: 16px 0; padding: 20px; border: 1px solid var(--rule); border-radius: 10px; }
 h2 { margin: 0; color: var(--ink); font-size: 15px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.source-library { padding: 0; border: 0; }
+.source-library h3 { margin: 0; color: var(--ink); font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.source-jumps { margin: 4px 0 0; width: auto; }
+.source-jumps a, .report-links a { color: var(--teal); }
+.source-access { margin: 0; color: var(--muted); font-size: 13px; }
+.report-links { margin: 12px 0 0; padding: 0; list-style: none; }
+.report-links li { padding: 10px 0; border-top: 1px solid var(--rule); }
+.report-links li + li { margin-top: 0; }
+.report-links a { font-size: 14px; font-weight: 600; text-underline-offset: 3px; }
+.report-links small { display: block; margin-top: 2px; font-size: 12px; }
 .assessment-pair { scroll-margin-top: 14px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 16px 0; }
 .assessment { margin: 0; background: var(--wash); border-left: 3px solid var(--teal); }
 .assessment > div { margin-top: 12px; }
@@ -154,9 +164,17 @@ li::marker { color: var(--teal); font-family: var(--mono); }
   </ol>
 </section>
 
-<section id="sources" aria-labelledby="sources-heading">
+<section id="sources" class="source-library" aria-labelledby="sources-heading">
   <h2 id="sources-heading">Sources</h2>
-  <table aria-labelledby="sources-heading">
+  <nav class="source-jumps" aria-label="Source library">
+    <a href="#online">Public sources</a>
+    <a href="#alpha">AlphaSense research</a>
+    <a href="#local">Saved reports</a>
+  </nav>
+  <p class="source-access">AlphaSense and TIMR Vault links require the relevant account and document permissions.</p>
+  <section id="online" aria-labelledby="online-heading">
+    <h3 id="online-heading">Public sources</h3>
+  <table aria-labelledby="online-heading">
     <thead><tr><th scope="col">Source</th><th scope="col">Findings</th></tr></thead>
     <tbody>
       <tr data-published="2026-12-08">
@@ -285,6 +303,50 @@ li::marker { color: var(--teal); font-family: var(--mono); }
       </tr>
     </tbody>
   </table>
+  </section>
+  <section id="alpha" aria-labelledby="alpha-heading">
+    <h3 id="alpha-heading">AlphaSense research</h3>
+    <ul class="report-links">
+      <li><a href="https://research.alpha-sense.com/search?search_id=tmp-s69hpp0btmbm0mxncf3hj&amp;sort=DATE&amp;order=DESC&amp;docid=SSRFS-00-3e731d4da43775a5e99988eef81f27bf">Greater China Semiconductors: Quantum Security: Potential Faster Adoption</a><small>7 Dec 2026 · Morgan Stanley, Daniel Yen</small></li>
+      <li><a href="https://research.alpha-sense.com/search?search_id=tmp-ezua0gkv7zdker3h5m2by9&amp;sort=DATE&amp;order=DESC&amp;docid=ASR-JPMR-2a7f9ef062bca785a3cad27d47d46bd7">Netskope: ICYMI: Post Earnings Call Recap With NTSK Management</a><small>7 Dec 2026 · J.P. Morgan, Brian Essex</small></li>
+      <li><a href="https://research.alpha-sense.com/search?search_id=tmp-s69hpp0btmbm0mxncf3hj&amp;sort=DATE&amp;order=DESC&amp;docid=SSRFS-00-015d792dcc405fe909dac98c9d13cf07">Technology — No Publicly Verified Break of RSA-2048</a><small>5 Dec 2026 · Huatai Research, Purdy Ho</small></li>
+      <li><a href="https://research.alpha-sense.com/search?search_id=tmp-5c6lv4dwuv4pbj4iizmkn&amp;sort=DATE&amp;order=DESC&amp;docid=EC-1000000-0342065">NRI SecureTechnologies expert on AI and demand for security consulting</a><small>5 Dec 2026 · AlphaSense · Expert interview (conducted 15 Oct 2026)</small></li>
+      <li><a href="https://research.alpha-sense.com/search?search_id=tmp-40rrin2gcsiio5bjbx9cwo&amp;sort=DATE&amp;order=DESC&amp;docid=ASR-GSR-306bf140e12d30ca07801bc5f2647b3a">Software: Post-Quantum Cryptography Moves Up the IT Priority List</a><small>4 Dec 2026 · Goldman Sachs, Gabriela Borges et al. · p. 3</small></li>
+      <li><a href="https://research.alpha-sense.com/search?search_id=tmp-kbh9m3fsafjmv82qwlwn4&amp;sort=DATE&amp;order=DESC&amp;docid=ASR-DKI-92e64f7264bec22cec73f45a761ffba3">Cryptography</a><small>3 Dec 2026 · Deep Knowledge Investing, Gary Brode · Independent investment research</small></li>
+      <li><a href="https://research.alpha-sense.com/search?search_id=tmp-kbh9m3fsafjmv82qwlwn4&amp;sort=DATE&amp;order=DESC&amp;docid=ASR-JPMR-67917a40097c2d56293a56924d559b20">Telco Chatter: Dec 3: VOD exec committee, FCC nominee blocked, ORA QuantumShield</a><small>3 Dec 2026 · J.P. Morgan, Akhil Dattani</small></li>
+      <li><a href="https://research.alpha-sense.com/search?search_id=tmp-kbh9m3fsafjmv82qwlwn4&amp;sort=DATE&amp;order=DESC&amp;docid=SSRFS-00-90984c30737efebbaf0707c8cc06f323">Mr. Put</a><small>2 Dec 2026 · RaboResearch, Bas van Geffen</small></li>
+      <li><a href="https://research.alpha-sense.com/search?search_id=tmp-syqsh3odgd8lkr3ozrzws&amp;sort=DATE&amp;order=DESC&amp;docid=ASR-JPMR-85328f1e51ba2b6e738786fe5ec345ff">Security Software: Could AI Crack Encryption Before Quantum?</a><small>1 Dec 2026 · J.P. Morgan, Brian Essex · Posted to AlphaSense 2 Dec 2026</small></li>
+      <li><a href="https://research.alpha-sense.com/search?search_id=tmp-syqsh3odgd8lkr3ozrzws&amp;sort=DATE&amp;order=DESC&amp;docid=SSRFS-00-06823a3f23c8e832a593aef95af6eb1f">Software: Network Security More Important as Encryption Technologies Evolve</a><small>1 Dec 2026 · Morgan Stanley, Meta Marshall et al.</small></li>
+      <li><a href="https://research.alpha-sense.com/search?search_id=tmp-syqsh3odgd8lkr3ozrzws&amp;sort=DATE&amp;order=DESC&amp;docid=ASR-HSBC-18bfff3b123e58f416de78f97c44edb0">AI and cryptography: don’t panic but watch your pace: Digital Assets Pulse</a><small>1 Dec 2026 · HSBC, Daragh Maher et al.</small></li>
+      <li><a href="https://research.alpha-sense.com/search?search_id=tmp-y1svk9yxbiasqoouj9s7a&amp;sort=DATE&amp;order=DESC&amp;docid=EC-1000000-273150">Verizon security executive on cybersecurity spending</a><small>1 Dec 2026 · AlphaSense · Expert interview (conducted 17 Nov 2026)</small></li>
+      <li><a href="https://research.alpha-sense.com/search?search_id=tmp-yk4kaa9gb88uiiqqe836eb&amp;sort=DATE&amp;order=DESC&amp;docid=EC-1000000-239844">QuSecure founder on post-quantum migration</a><small>7 Nov 2026 · AlphaSense · Expert interview (conducted 9 Aug 2026)</small></li>
+      <li><a href="https://research.alpha-sense.com/search?search_id=tmp-8kk5am949z2ix1m9tdjk1&amp;sort=DATE&amp;order=DESC&amp;docid=EC-1000000-268108">Mastech Digital security executive on network segmentation</a><small>4 Nov 2026 · AlphaSense · Expert interview (conducted 2 Nov 2026)</small></li>
+      <li><a href="https://research.alpha-sense.com/search?search_id=tmp-yk4kaa9gb88uiiqqe836eb&amp;sort=DATE&amp;order=DESC&amp;docid=EC-1000000-221284">State Bank of India executive on quantum security</a><small>9 Sep 2026 · AlphaSense · Expert interview (conducted 11 Jun 2026)</small></li>
+    </ul>
+  </section>
+  <section id="local" aria-labelledby="local-heading">
+    <h3 id="local-heading">Saved reports</h3>
+    <ul class="report-links">
+      <li><a href="https://stcsg-my.sharepoint.com/personal/bloomberg_tecity_com_sg/Documents/TIMR%20Vault/2026%2012%2004%20-%20GS%20-%20CrowdStrike%20-%20C-Suite%20Meeting%20Highlights%20Sustained%20Growth%20Drivers%2C%20New%20Detail%20on%20PQC%20Impacts.pdf#page=3">CrowdStrike: C-Suite Meeting Highlights Sustained Growth Drivers, New Detail on PQC Impacts</a><small>4 Dec 2026 · Goldman Sachs · pp. 3–4</small></li>
+      <li><a href="https://stcsg-my.sharepoint.com/personal/bloomberg_tecity_com_sg/Documents/TIMR%20Vault/2026%2012%2004%20-%20MS%20-%20Cybersecurity%20Technology%20-%20Post-Quantum%20Readiness%20Comes%20Into%20Focus.pdf#page=1">Post-Quantum Readiness Comes Into Focus</a><small>4 Dec 2026 · Morgan Stanley · pp. 1–2</small></li>
+      <li><a href="https://stcsg-my.sharepoint.com/personal/bloomberg_tecity_com_sg/Documents/TIMR%20Vault/2026%2012%2003%20-%20MS%20-%20Digital%20Assets%20-%20Trust%2C%20but%20Upgrade%20-%20What%20the%20NSA%20Warning%20Means%20for%20Bitcoin.pdf#page=4">Trust, but Upgrade: What the NSA Warning Means for Bitcoin</a><small>3 Dec 2026 · Morgan Stanley · pp. 1, 3–5</small></li>
+      <li><a href="https://stcsg-my.sharepoint.com/personal/bloomberg_tecity_com_sg/Documents/TIMR%20Vault/2026%2012%2002%20-%20MS%20-%20Software%20-%20US%20Enterprise%20AI%20Survey%2C%20Early%20Adoption%20Favors%20Infrastructure%20%26%20Cybersecurity.pdf#page=3">US Enterprise AI Survey: Early Adoption Favors Infrastructure &amp; Cybersecurity</a><small>2 Dec 2026 · Morgan Stanley · pp. 1, 3</small></li>
+      <li><a href="https://stcsg-my.sharepoint.com/personal/bloomberg_tecity_com_sg/Documents/TIMR%20Vault/2026%2011%2030%20-%20AlphaSense%20-%20CrowdStrike%20-%20Dragos%20PM%20Sees%20Regulation%20Boosting%20OT%20Spend%2C%20AI%20Helping%20Attackers.pdf#page=8">Dragos expert on operational technology security</a><small>30 Nov 2026 · AlphaSense · Expert interview · pp. 4, 8</small></li>
+      <li><a href="https://stcsg-my.sharepoint.com/personal/bloomberg_tecity_com_sg/Documents/TIMR%20Vault/2026%2011%2016%20-%20MS%20-%20Software%20-%20Slow%20Drip%20Cyber%20Attacks%2C%20Endpoint%20Agents%20and%20The%20US-China%20Model%20Gap.pdf#page=1">Slow Drip Cyber Attacks, Endpoint Agents and The US-China Model Gap</a><small>16 Nov 2026 · Morgan Stanley · pp. 1–5</small></li>
+      <li><a href="https://stcsg-my.sharepoint.com/personal/bloomberg_tecity_com_sg/Documents/TIMR%20Vault/2026%2011%2011%20-%20AlphaSense%20-%20Palo%20Alto%20Networks%20-%20Zscaler%20VP%2C%20AI%20Widens%20Attacker-Defender%20Gap%2C%20Platform%20Risk.pdf#page=2">Zscaler executive on AI and cybersecurity</a><small>11 Nov 2026 · AlphaSense · Expert interview · pp. 2–4</small></li>
+      <li><a href="https://stcsg-my.sharepoint.com/shared?listurl=https%3A%2F%2Fstcsg%2Dmy%2Esharepoint%2Ecom%2Fpersonal%2Fbloomberg%5Ftecity%5Fcom%5Fsg%2FDocuments&amp;id=%2Fpersonal%2Fbloomberg%5Ftecity%5Fcom%5Fsg%2FDocuments%2FTIMR%20Vault%2F2026%2010%2023%20%2D%20AlphaSense%20%2D%20Security%20Incident%20Tracker%2Exlsx&amp;parent=%2Fpersonal%2Fbloomberg%5Ftecity%5Fcom%5Fsg%2FDocuments%2FTIMR%20Vault">Security Incident Tracker</a><small>23 Oct 2026 · AlphaSense · Excel</small></li>
+      <li><a href="https://stcsg-my.sharepoint.com/personal/bloomberg_tecity_com_sg/Documents/TIMR%20Vault/2026%2010%2022%20-%20MS%20-%20Cyber%20Thoughts%20on%20PHP2Shell%20Incident.pdf#page=1">Cyber Thoughts on PHP2Shell Incident</a><small>22 Oct 2026 · Morgan Stanley · pp. 1–2</small></li>
+      <li><a href="https://stcsg-my.sharepoint.com/personal/bloomberg_tecity_com_sg/Documents/TIMR%20Vault/2026%2010%2015%20-%20MS%20-%20Semiconductors%20-%20Quantum%20Pure%20Plays%2C%20Who%20Leads%20the%20Race.pdf#page=73">Semiconductors – Quantum Pure Plays, Who Leads the Race</a><small>15 Oct 2026 · Morgan Stanley · pp. 73, 77</small></li>
+      <li><a href="https://stcsg-my.sharepoint.com/personal/bloomberg_tecity_com_sg/Documents/TIMR%20Vault/2026%2010%2009%20-%20Jefferies%20-%20Cyber%20Download%2C%20Identity%20Leads%20AI%20Cyber%20Spend.pdf#page=1">Cyber Download: Identity Leads AI Cyber Spend</a><small>9 Oct 2026 · Jefferies · p. 1</small></li>
+      <li><a href="https://stcsg-my.sharepoint.com/personal/bloomberg_tecity_com_sg/Documents/TIMR%20Vault/2026%2009%2028%20-%20MS%20-%20The%20DC%20Download%2C%20Cybersecurity%20Implications%20From%20Our%20AI%20and%20National%20Security%20Conference.pdf#page=1">The DC Download, Cybersecurity Implications From Our AI and National Security Conference</a><small>28 Sep 2026 · Morgan Stanley · pp. 1–3</small></li>
+      <li><a href="https://stcsg-my.sharepoint.com/personal/bloomberg_tecity_com_sg/Documents/TIMR%20Vault/2026%2009%2020%20-%20MS%20-%20Palo%20Alto%20Networks%20-%20More%20Menlo%20or%20Atherton%2C%20What%27s%20Built%20Into%20the%20Price.pdf#page=8">Palo Alto Networks – More Menlo or Atherton, What’s Built Into the Price</a><small>20 Sep 2026 · Morgan Stanley · p. 8</small></li>
+      <li><a href="https://stcsg-my.sharepoint.com/personal/bloomberg_tecity_com_sg/Documents/TIMR%20Vault/2026%2009%2008%20-%20MS%20-%20Digital%20Assets%20-%20From%20Disruption%20to%20Convergence.pdf#page=32">Digital Assets – From Disruption to Convergence</a><small>8 Sep 2026 · Morgan Stanley · p. 32</small></li>
+      <li><a href="https://stcsg-my.sharepoint.com/personal/bloomberg_tecity_com_sg/Documents/TIMR%20Vault/2026%2007%2022%20-%20JPM%20-%20Patchmageddon.pdf#page=4">Patchmageddon</a><small>22 Jul 2026 · J.P. Morgan · p. 4</small></li>
+      <li><a href="https://stcsg-my.sharepoint.com/personal/bloomberg_tecity_com_sg/Documents/TIMR%20Vault/2025%2012%2018%20-%20JPM%20-%20Security%20%26%20DevSecOps%20-%202026%20Year%20Ahead%20Outlook.pdf#page=34">Security &amp; DevSecOps: 2026 Year Ahead Outlook</a><small>18 Dec 2025 · J.P. Morgan · pp. 34–35</small></li>
+      <li><a href="https://stcsg-my.sharepoint.com/personal/bloomberg_tecity_com_sg/Documents/TIMR%20Vault/2025%2011%2018%20-%20JPM%20-%20Digital%20Future%20Under%20Threat.pdf#page=18">Digital Future Under Threat: AI, Quantum and Geopolitical Cybersecurity Risks</a><small>18 Nov 2025 · J.P. Morgan Perspectives · pp. 3–4, 18–21</small></li>
+      <li><a href="https://stcsg-my.sharepoint.com/personal/bloomberg_tecity_com_sg/Documents/TIMR%20Vault/2025%2010%2030%20-%20Cloudflare%20-%203Q%202025%20Earnings%20Call%20Transcript.pdf#page=14">Cloudflare Q3 2025 earnings call transcript</a><small>30 Oct 2025 · Cloudflare · p. 14</small></li>
+    </ul>
+  </section>
 </section>
 </main>
 </body>
