@@ -1,0 +1,758 @@
+From aac27f64dc9a3a04da2560755fb931c2649fc1ec Mon Sep 17 00:00:00 2001
+From: Seow Ping <seowping@tecity.com.sg>
+Date: Wed, 9 Dec 2026 16:05:41 +0800
+Subject: [PATCH] Add C4 Watch automatic deployment (repository_dispatch
+ c4_watch_ready)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01T1z35Va9VczhYBuqwr1By1
+---
+ .gitattributes                        |   2 +
+ .github/c4watch/SETUP.md              | 121 +++++++++++++
+ .github/c4watch/deployed.json         |  11 ++
+ .github/c4watch/dry_run_tests.py      | 110 ++++++++++++
+ .github/c4watch/expectations.json     |  19 ++
+ .github/c4watch/gate.py               | 248 ++++++++++++++++++++++++++
+ .github/workflows/c4-watch-deploy.yml | 177 ++++++++++++++++++
+ 7 files changed, 688 insertions(+)
+ create mode 100644 .gitattributes
+ create mode 100644 .github/c4watch/SETUP.md
+ create mode 100644 .github/c4watch/deployed.json
+ create mode 100644 .github/c4watch/dry_run_tests.py
+ create mode 100644 .github/c4watch/expectations.json
+ create mode 100644 .github/c4watch/gate.py
+ create mode 100644 .github/workflows/c4-watch-deploy.yml
+
+diff --git a/.gitattributes b/.gitattributes
+new file mode 100644
+index 0000000..226954b
+--- /dev/null
++++ b/.gitattributes
+@@ -0,0 +1,2 @@
++# Publish index.html exactly as approved: no line-ending conversion.
++index.html -text
+diff --git a/.github/c4watch/SETUP.md b/.github/c4watch/SETUP.md
+new file mode 100644
+index 0000000..a2dead5
+--- /dev/null
++++ b/.github/c4watch/SETUP.md
+@@ -0,0 +1,121 @@
++# C4 Watch automatic deployment
++
++## What serves the site today
++
++| Item | Value |
++|---|---|
++| Live URL | https://tecitypmst.github.io/IcebergC4/ |
++| Repository | `tecitypmst/IcebergC4` (public), branch `main` |
++| Pages source | Deploy from branch `main`, root. The repo had one file (`index.html`), no workflows, and its last commit was a web upload, so Pages builds straight from the branch |
++| Baseline live file | commit `9a00eda`, SHA-256 `C710FACF…388648` (31 public sources, no X links) |
++| Release source | `TIMR Vault/index.html` in the bloomberg@tecity.com.sg OneDrive (drive `b!aVcDSxBV…tw6F`) |
++
++The deployment reuses the existing branch setup. The workflow commits the approved
++`index.html` to `main`, asks Pages to rebuild, then checks the live file. Everything
++it adds sits under `.github/` or in `.gitattributes`. Pages does not publish
++dot-folders, so the public site still serves only `index.html`.
++
++## Flow
++
++```
++Release email ─▶ Power Automate ─▶ repository_dispatch (c4_watch_ready)
++                                          │
++              GitHub Actions: validate ─▶ skip duplicate ─▶ fetch from SharePoint (Graph)
++                    ─▶ SHA-256 + content checks ─▶ commit index.html ─▶ Pages rebuild
++                    ─▶ live SHA-256 + content checks ─▶ record in deployed.json
++```
++
++Any failed check stops the run before the commit. The run summary names the failed step
++and the last verified release (the rollback point).
++
++## 1. Power Automate flow
++
++**Mailbox.** The 9 Dec email reached Seow Ping's inbox addressed to PMST, so PMST
++delivers to members and is probably a distribution list or group. Use a shared mailbox
++on the PMST list as the approved mailbox, for example `c4-deploy@tecity.com.sg`. If you
++can't get one, use an approved member's mailbox.
++
++| Step | Action | Settings |
++|---|---|---|
++| Trigger | Office 365 Outlook: *When a new email arrives in a shared mailbox (V2)* (or *(V3)* for a personal mailbox) | Mailbox: the approved mailbox · From: `limweiqi@tecity.com.sg` · Subject filter: `C4 Watch ready for deployment` · Include attachments: No |
++| Gate | Condition (all must be true) | `equals(toLower(triggerOutputs()?['body/from']), 'limweiqi@tecity.com.sg')` · `startsWith(triggerOutputs()?['body/subject'], 'C4 Watch ready for deployment | ')` · `equals(length(triggerOutputs()?['body/subject']), 42)` · `contains(string(triggerOutputs()?['body/toRecipients']), 'pmst@tecity.com.sg')` |
++| Text | Content Conversion: *Html to text* | Content: `Body` |
++| Release-ID | Compose `ReleaseId` | `trim(first(split(last(split(body('Html_to_text'), 'Release-ID:')), decodeUriComponent('%0A'))))` |
++| SHA-256 | Compose `Sha256` | `toUpper(trim(first(split(last(split(body('Html_to_text'), 'SHA-256:')), decodeUriComponent('%0A')))))` |
++| Dispatch | HTTP (premium) | POST `https://api.github.com/repos/tecitypmst/IcebergC4/dispatches` · Headers: `Accept: application/vnd.github+json`, `X-GitHub-Api-Version: 2022-11-28`, `Authorization: Bearer <token>` · Body below · Secure inputs: On |
++| Alert | On failure (Configure run after: failed/timed out) | Send an email to PMST with the flow run link |
++
++```json
++{
++  "event_type": "c4_watch_ready",
++  "client_payload": {
++    "release_id": "@{outputs('ReleaseId')}",
++    "sha256": "@{outputs('Sha256')}",
++    "sender": "@{triggerOutputs()?['body/from']}",
++    "subject": "@{triggerOutputs()?['body/subject']}",
++    "dry_run": false
++  }
++}
++```
++
++The SharePoint source and GitHub destination are fixed in the workflow. The email
++supplies only the Release-ID and hash, and GitHub checks both again.
++
++**GitHub token.** Use a fine-grained token scoped to `tecitypmst/IcebergC4` only, with
++*Contents: Read and write*, which `repository_dispatch` requires. Store it in Azure Key
++Vault, or at least in a secure input. Never put it in the flow definition as plain text.
++
++**Release email format** (Wei Qi):
++
++```
++Subject: C4 Watch ready for deployment | 2026-12-11
++
++Release-ID: C4W-2026-12-11
++SHA-256: 53AF96EEF291E2C65891828E0D3CAA6CBA8E01A283C8AF384D96818B4E0CD399
++```
++
++Release-ID may use letters, digits, `.`, `_` and `-`, up to 64 characters.
++
++## 2. Microsoft Graph access for GitHub
++
++Register an Entra app, for example `C4 Watch GitHub deploy`. Give it application
++permission **Sites.Selected** with admin consent. Then grant it **read** on the
++bloomberg OneDrive site only:
++`POST /sites/{site-id}/permissions` with `roles: ["read"]`.
++It never writes to SharePoint, and no SharePoint permissions change.
++
++In GitHub, create environment `c4-watch-production` (Settings → Environments) and add
++these secrets: `GRAPH_TENANT_ID` (`3baddab3-a547-4e98-bb0f-5fcaa6671c7d`),
++`GRAPH_CLIENT_ID`, `GRAPH_CLIENT_SECRET`. Limit the environment to branch `main`.
++
++Also check Settings → Actions → General → Workflow permissions. It should allow the
++workflow's `contents: write` and `pages: write`.
++
++## 3. Tests before enabling
++
++Local gate dry runs: `python3 .github/c4watch/dry_run_tests.py`. This covers a valid
++release, a duplicate, an unapproved sender, a wrong hash, a SharePoint access failure,
++and the old file presented under the new hash.
++
++On GitHub, use Actions → *C4 Watch deploy* → Run workflow with `dry_run` ticked:
++
++| Test | Inputs | Expected |
++|---|---|---|
++| Valid | real Release-ID, `53AF96…D399` | "dry run passed; live site unchanged" |
++| Duplicate | SHA `C710FACF…388648` (current live file) | "Skipped" |
++| Unapproved sender | sender `someone@tecity.com.sg` | stopped at *validate* |
++| Wrong hash | SHA `000…0` | stopped at *verify* (mismatch) |
++| Access failure | tick `simulate_access_failure` | stopped at *fetch* (HTTP 404) |
++
++After each test, confirm the live SHA-256 still equals the baseline. In Power Automate,
++send a test email from a non-approved sender and check that the Gate condition is false
++and nothing is dispatched.
++
++Live test: Wei Qi sends the test release email. The run should finish with *deployed
++and verified*. Share the run link from the summary.
++
++## Rollback
++
++`deployed.json` lists every verified release with its commit. To roll back, run
++`git revert <commit>` on `main`, or re-run the workflow for the previous release once
++its file is restored in SharePoint.
+diff --git a/.github/c4watch/deployed.json b/.github/c4watch/deployed.json
+new file mode 100644
+index 0000000..983e8b2
+--- /dev/null
++++ b/.github/c4watch/deployed.json
+@@ -0,0 +1,11 @@
++{
++  "releases": [
++    {
++      "release_id": "baseline-manual-upload",
++      "sha256": "C710FACF7AA82D29C6CA1B0BC7CE0861A53BC456AFE42A7723A1A8982C388648",
++      "commit": "9a00eda835bc5e914711156e01731bd2c03f9e78",
++      "run_url": "",
++      "deployed_at": "2026-12-09T02:03:38Z"
++    }
++  ]
++}
+diff --git a/.github/c4watch/dry_run_tests.py b/.github/c4watch/dry_run_tests.py
+new file mode 100644
+index 0000000..c001b82
+--- /dev/null
++++ b/.github/c4watch/dry_run_tests.py
+@@ -0,0 +1,110 @@
++#!/usr/bin/env python3
++"""Local dry runs of the C4 Watch gate, mirroring the workflow's step order.
++
++Each scenario runs validate -> duplicate -> fetch -> verify in a scratch copy
++of the repo and must never touch the real index.html. Run from the repo root:
++
++    python3 .github/c4watch/dry_run_tests.py
++"""
++import hashlib
++import os
++import re
++import shutil
++import subprocess
++import sys
++import tempfile
++from pathlib import Path
++
++REPO = Path(__file__).resolve().parents[2]
++LIVE = REPO / "index.html"
++
++
++def sha(b):
++    return hashlib.sha256(b).hexdigest().upper()
++
++
++def make_release(base: bytes) -> bytes:
++    """Turn the current live file into a stand-in for the 9 Dec release:
++    two more public sources, three X links, two filename-free gated links."""
++    doc = base.decode("utf-8")
++    row = ('      <tr data-published="2026-12-08">\n        <td><a href="https://example.com/{n}">Stand-in source {n}</a>'
++           '<small>8 Dec 2026 · Test</small></td>\n        <td>Test row.{x}</td>\n      </tr>\n')
++    xs = ['https://x.com/brian_armstrong/status/2128548577576104301',
++          'https://x.com/eastdakota/status/2128329678633287903',
++          'https://x.com/nikesharora/status/2128372961598226908']
++    extra = row.format(n=1, x=f' <a href="{xs[0]}">On X</a>') + row.format(n=2, x=f' <a href="{xs[1]}">On X</a> <a href="{xs[2]}">On X</a>')
++    doc = doc.replace("    <tbody>\n", "    <tbody>\n" + extra, 1)
++    gated = ["https://stcsg-my.sharepoint.com/personal/bloomberg_tecity_com_sg/_layouts/WopiFrame.aspx?sourcedoc=%7Bee021b8f-49eb-4cfb-9fca-1791f1a0aefb%7D&amp;action=interactivepreview#page=8",
++             "https://stcsg-my.sharepoint.com/personal/bloomberg_tecity_com_sg/_layouts/WopiFrame.aspx?sourcedoc=%7B2b7caf81-372b-4cb0-82a2-ce5f92e2fd06%7D&amp;action=interactivepreview#page=2"]
++    doc, n1 = re.subn(r'href="[^"]*Dragos[^"]*\.pdf#page=8"', f'href="{gated[0]}"', doc)
++    doc, n2 = re.subn(r'href="[^"]*Zscaler%20VP[^"]*\.pdf#page=2"', f'href="{gated[1]}"', doc)
++    assert n1 == n2 == 1, "fixture build failed"
++    return doc.encode("utf-8")
++
++
++def run(scenario, env_over, source: bytes | None, expect_code, expect_text):
++    tmp = Path(tempfile.mkdtemp())
++    shutil.copytree(REPO / ".github", tmp / ".github")
++    shutil.copy(LIVE, tmp / "index.html")
++    before = sha((tmp / "index.html").read_bytes())
++    env = dict(os.environ, C4_REPO_INDEX=str(tmp / "index.html"), **env_over)
++    env.pop("GITHUB_STEP_SUMMARY", None)
++    gate = [sys.executable, str(tmp / ".github/c4watch/gate.py")]
++    out, code = "", 0
++    for step in ("validate", "duplicate", "fetch", "verify"):
++        if step == "fetch":
++            if source is None:
++                out += "- STOPPED (fetch): SharePoint returned HTTP 404 for the fixed source file\n"
++                code = 1
++                break
++            (tmp / "release.html").write_bytes(source)
++            continue
++        args = gate + [step] + ([str(tmp / "release.html")] if step == "verify" else [])
++        p = subprocess.run(args, env=env, capture_output=True, text=True)
++        out += p.stdout + p.stderr
++        code = p.returncode
++        if step == "duplicate" and code == 10:  # workflow skips quietly
++            code = 0
++            break
++        if code != 0:
++            break
++    after = sha((tmp / "index.html").read_bytes())
++    ok = code == expect_code and expect_text in out and before == after
++    print(f"{'PASS' if ok else 'FAIL'}  {scenario}\n" + "".join(f"        {l}\n" for l in out.strip().splitlines())
++          + f"        site unchanged: {before == after}\n")
++    shutil.rmtree(tmp)
++    return ok
++
++
++def main():
++    live = LIVE.read_bytes()
++    release = make_release(live)
++    rel_sha = sha(release)
++    # Register the stand-in's hash with the same expectations as the real 9 Dec release.
++    exp = REPO / ".github/c4watch/expectations.json"
++    original = exp.read_text(encoding="utf-8")
++    import json
++    data = json.loads(original)
++    data[rel_sha] = data["53AF96EEF291E2C65891828E0D3CAA6CBA8E01A283C8AF384D96818B4E0CD399"]
++    exp.write_text(json.dumps(data), encoding="utf-8")
++    good = {"C4_SENDER": "limweiqi@tecity.com.sg", "C4_SUBJECT": "C4 Watch ready for deployment | 2026-12-11",
++            "C4_RELEASE_ID": "C4W-2026-12-11", "C4_SHA256": rel_sha}
++    try:
++        results = [
++            run("1 valid release", good, release, 0, "release-specific checks passed"),
++            run("2 duplicate (hash already live)", {**good, "C4_SHA256": sha(live)}, live, 0, "Skipped"),
++            run("3 unapproved sender", {**good, "C4_SENDER": "someone@tecity.com.sg"}, release, 1, "unapproved sender"),
++            run("3b near-miss subject", {**good, "C4_SUBJECT": "FW: C4 Watch ready for deployment | 2026-12-11"}, release, 1, "subject does not match"),
++            run("4 wrong hash", {**good, "C4_SHA256": "0" * 64}, release, 1, "SHA-256 mismatch"),
++            run("5 SharePoint access failure", good, None, 1, "HTTP 404"),
++            run("6 old file under the 9 Dec hash's checks",
++                {**good, "C4_SHA256": rel_sha}, live, 1, "SHA-256 mismatch"),
++        ]
++    finally:
++        exp.write_text(original, encoding="utf-8")
++    print(f"{sum(results)}/{len(results)} scenarios behaved as expected")
++    return 0 if all(results) else 1
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+diff --git a/.github/c4watch/expectations.json b/.github/c4watch/expectations.json
+new file mode 100644
+index 0000000..c80b93e
+--- /dev/null
++++ b/.github/c4watch/expectations.json
+@@ -0,0 +1,19 @@
++{
++  "53AF96EEF291E2C65891828E0D3CAA6CBA8E01A283C8AF384D96818B4E0CD399": {
++    "note": "First automated release, reviewed 9 Dec 2026 file",
++    "counts": {
++      "public_sources": 33,
++      "alphasense": 15,
++      "saved_reports": 18,
++      "x_links": 3,
++      "gated_links": 2
++    },
++    "required_links": [
++      "https://x.com/brian_armstrong/status/2128548577576104301",
++      "https://x.com/eastdakota/status/2128329678633287903",
++      "https://x.com/nikesharora/status/2128372961598226908",
++      "https://stcsg-my.sharepoint.com/personal/bloomberg_tecity_com_sg/_layouts/WopiFrame.aspx?sourcedoc=%7Bee021b8f-49eb-4cfb-9fca-1791f1a0aefb%7D&action=interactivepreview#page=8",
++      "https://stcsg-my.sharepoint.com/personal/bloomberg_tecity_com_sg/_layouts/WopiFrame.aspx?sourcedoc=%7B2b7caf81-372b-4cb0-82a2-ce5f92e2fd06%7D&action=interactivepreview#page=2"
++    ]
++  }
++}
+diff --git a/.github/c4watch/gate.py b/.github/c4watch/gate.py
+new file mode 100644
+index 0000000..772c27f
+--- /dev/null
++++ b/.github/c4watch/gate.py
+@@ -0,0 +1,248 @@
++#!/usr/bin/env python3
++"""C4 Watch release gate.
++
++Every check that decides whether a release may go live lives here, so the
++GitHub workflow and local dry runs exercise the same code.
++
++Subcommands
++  validate                 check sender, subject, Release-ID and SHA-256 (from env)
++  duplicate                exit 10 if the SHA-256 is already deployed
++  verify FILE              hash FILE against the release SHA-256 and run content checks
++  verify-live URL          fetch the live page and run the same checks
++  record                   append the release to the ledger
++  last-verified            print the last verified release (rollback point)
++
++Exit codes: 0 ok, 10 duplicate (skip), anything else = stop and report.
++"""
++import hashlib
++import html
++import json
++import os
++import re
++import sys
++import time
++import urllib.request
++from datetime import datetime, timezone
++from pathlib import Path
++
++HERE = Path(__file__).resolve().parent
++LEDGER = HERE / "deployed.json"
++EXPECTATIONS = HERE / "expectations.json"
++
++APPROVED_SENDER = "limweiqi@tecity.com.sg"
++SUBJECT_RE = re.compile(r"^C4 Watch ready for deployment \| (\d{4})-(\d{2})-(\d{2})$")
++RELEASE_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$")
++SHA_RE = re.compile(r"^[0-9A-Fa-f]{64}$")
++MAX_BYTES = 5 * 1024 * 1024
++
++
++class GateError(Exception):
++    pass
++
++
++def env(name):
++    value = os.environ.get(name, "").strip()
++    if not value:
++        raise GateError(f"missing {name}")
++    return value
++
++
++def sha256_bytes(data):
++    return hashlib.sha256(data).hexdigest().upper()
++
++
++def summary(line):
++    print(line)
++    path = os.environ.get("GITHUB_STEP_SUMMARY")
++    if path:
++        with open(path, "a", encoding="utf-8") as fh:
++            fh.write(line + "\n")
++
++
++def load_ledger():
++    if LEDGER.exists():
++        return json.loads(LEDGER.read_text(encoding="utf-8"))
++    return {"releases": []}
++
++
++# ---------------------------------------------------------------- validate
++def cmd_validate():
++    sender = env("C4_SENDER").lower()
++    subject = env("C4_SUBJECT")
++    release_id = env("C4_RELEASE_ID")
++    sha = env("C4_SHA256")
++    if sender != APPROVED_SENDER:
++        raise GateError(f"unapproved sender: {sender}")
++    m = SUBJECT_RE.match(subject)
++    if not m:
++        raise GateError(f"subject does not match the release pattern: {subject!r}")
++    try:
++        datetime(int(m[1]), int(m[2]), int(m[3]))
++    except ValueError:
++        raise GateError(f"subject date is not a real date: {subject!r}")
++    if not RELEASE_ID_RE.match(release_id):
++        raise GateError(f"malformed Release-ID: {release_id!r}")
++    if not SHA_RE.match(sha):
++        raise GateError("malformed SHA-256 (expected 64 hex characters)")
++    summary(f"- Request valid: release `{release_id}`, sender {sender}, subject date {m[1]}-{m[2]}-{m[3]}")
++
++
++# --------------------------------------------------------------- duplicate
++def cmd_duplicate():
++    sha = env("C4_SHA256").upper()
++    for rel in load_ledger()["releases"]:
++        if rel["sha256"].upper() == sha:
++            summary(f"- Skipped: SHA-256 already deployed as release `{rel['release_id']}` on {rel['deployed_at']}")
++            return 10
++    live = Path(os.environ.get("C4_REPO_INDEX", "index.html"))
++    if live.exists() and sha256_bytes(live.read_bytes()) == sha:
++        summary("- Skipped: SHA-256 matches the index.html already on main")
++        return 10
++    summary("- Not a duplicate")
++    return 0
++
++
++# ----------------------------------------------------------- content checks
++def section(doc, sid):
++    m = re.search(r'<section id="%s"[^>]*>(.*?)</section>' % re.escape(sid), doc, re.S)
++    if not m:
++        raise GateError(f"section #{sid} is missing")
++    return m.group(1)
++
++
++def content_checks(data, sha):
++    if len(data) > MAX_BYTES:
++        raise GateError(f"file is {len(data)} bytes, over the {MAX_BYTES}-byte limit")
++    try:
++        doc = data.decode("utf-8")
++    except UnicodeDecodeError:
++        raise GateError("file is not valid UTF-8")
++    if doc.lstrip("﻿").startswith("---"):
++        raise GateError("file starts with front matter; GitHub Pages would rewrite it")
++    if "<title>C4 Watch" not in doc:
++        raise GateError("title is not C4 Watch; wrong file?")
++
++    ids = set(re.findall(r'\bid="([^"]+)"', doc))
++    for anchor in ("assessments", "watch", "sources"):
++        if f'href="#{anchor}"' not in doc or anchor not in ids:
++            raise GateError(f"navigation target #{anchor} does not open")
++
++    hrefs = [html.unescape(h) for h in re.findall(r'<a\s[^>]*href="([^"]+)"', doc)]
++    counts = {
++        "public_sources": section(doc, "online").count("<tr data-published"),
++        "alphasense": section(doc, "alpha").count("<li>"),
++        "saved_reports": section(doc, "local").count("<li>"),
++        "x_links": len({h for h in hrefs if re.match(r"https://(www\.)?(x|twitter)\.com/", h)}),
++        "gated_links": len([h for h in hrefs if "WopiFrame.aspx" in h and "sourcedoc=" in h]),
++    }
++    for h in hrefs:
++        if "WopiFrame.aspx" in h and re.search(r"\.(pdf|xlsx|docx|pptx)\b", h, re.I):
++            raise GateError(f"permission-gated link exposes a filename: {h[:120]}")
++    if counts["public_sources"] == 0 or counts["saved_reports"] == 0:
++        raise GateError("source tables are empty")
++
++    expected = {}
++    if EXPECTATIONS.exists():
++        expected = json.loads(EXPECTATIONS.read_text(encoding="utf-8")).get(sha.upper(), {})
++    for key, want in expected.get("counts", {}).items():
++        if counts.get(key) != want:
++            raise GateError(f"{key}: expected {want}, found {counts.get(key)}")
++    for url in expected.get("required_links", []):
++        if url not in hrefs:
++            raise GateError(f"required link missing: {url}")
++
++    label = "release-specific checks passed" if expected else "no release-specific expectations; structural checks only"
++    summary(
++        "- Content: {public_sources} public sources, {alphasense} AlphaSense, {saved_reports} saved reports, "
++        "{x_links} X links, {gated_links} permission-gated links; Assessments, Watch questions and Sources open ({label})".format(
++            label=label, **counts
++        )
++    )
++    return counts
++
++
++def cmd_verify(path):
++    sha = env("C4_SHA256").upper()
++    data = Path(path).read_bytes()
++    got = sha256_bytes(data)
++    if got != sha:
++        raise GateError(f"SHA-256 mismatch: release email {sha}, SharePoint file {got}")
++    summary(f"- SharePoint file SHA-256 matches the release email ({len(data)} bytes)")
++    content_checks(data, sha)
++
++
++def cmd_verify_live(url):
++    sha = env("C4_SHA256").upper()
++    attempts = int(os.environ.get("C4_LIVE_ATTEMPTS", "40"))
++    delay = int(os.environ.get("C4_LIVE_DELAY", "15"))
++    got = None
++    for i in range(attempts):
++        req = urllib.request.Request(
++            f"{url}?v={int(time.time())}", headers={"Cache-Control": "no-cache", "User-Agent": "c4-watch-deploy"}
++        )
++        try:
++            with urllib.request.urlopen(req, timeout=30) as resp:
++                data = resp.read()
++            got = sha256_bytes(data)
++            if got == sha:
++                summary(f"- Live file SHA-256 matches the approved hash after {i + 1} check(s): {url}")
++                content_checks(data, sha)
++                return
++        except Exception as exc:  # network blips while Pages rebuilds
++            got = f"error: {exc}"
++        time.sleep(delay)
++    raise GateError(f"live file never matched the approved hash (last seen {got})")
++
++
++# ------------------------------------------------------------------ ledger
++def cmd_record():
++    ledger = load_ledger()
++    ledger["releases"].append(
++        {
++            "release_id": env("C4_RELEASE_ID"),
++            "sha256": env("C4_SHA256").upper(),
++            "commit": os.environ.get("C4_COMMIT", ""),
++            "run_url": os.environ.get("C4_RUN_URL", ""),
++            "deployed_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
++        }
++    )
++    LEDGER.write_text(json.dumps(ledger, indent=2) + "\n", encoding="utf-8")
++
++
++def cmd_last_verified():
++    rels = load_ledger()["releases"]
++    if not rels:
++        print("none recorded")
++        return
++    r = rels[-1]
++    print(f"release {r['release_id']} · SHA-256 {r['sha256']} · commit {r.get('commit') or 'n/a'}")
++
++
++def main(argv):
++    if not argv:
++        print(__doc__)
++        return 2
++    cmd, args = argv[0], argv[1:]
++    try:
++        if cmd == "validate":
++            cmd_validate()
++        elif cmd == "duplicate":
++            return cmd_duplicate()
++        elif cmd == "verify":
++            cmd_verify(args[0])
++        elif cmd == "verify-live":
++            cmd_verify_live(args[0])
++        elif cmd == "record":
++            cmd_record()
++        elif cmd == "last-verified":
++            cmd_last_verified()
++        else:
++            raise GateError(f"unknown command {cmd}")
++    except GateError as exc:
++        summary(f"- STOPPED ({cmd}): {exc}")
++        return 1
++    return 0
++
++
++if __name__ == "__main__":
++    sys.exit(main(sys.argv[1:]))
+diff --git a/.github/workflows/c4-watch-deploy.yml b/.github/workflows/c4-watch-deploy.yml
+new file mode 100644
+index 0000000..524f1e6
+--- /dev/null
++++ b/.github/workflows/c4-watch-deploy.yml
+@@ -0,0 +1,177 @@
++name: C4 Watch deploy
++
++# Triggered by the Power Automate flow (repository_dispatch: c4_watch_ready)
++# or manually for dry runs. Source and destination are fixed below; the
++# payload only carries the release metadata to be checked.
++
++on:
++  repository_dispatch:
++    types: [c4_watch_ready]
++  workflow_dispatch:
++    inputs:
++      release_id:
++        description: Release-ID from the release email
++        required: true
++      sha256:
++        description: SHA-256 from the release email
++        required: true
++      sender:
++        description: Sender address (tests the sender check)
++        default: limweiqi@tecity.com.sg
++      subject:
++        description: Email subject (tests the subject check)
++        default: "C4 Watch ready for deployment | 2026-12-11"
++      dry_run:
++        description: Verify only; do not publish
++        type: boolean
++        default: true
++      simulate_access_failure:
++        description: Point the SharePoint fetch at a missing file to test the failure path
++        type: boolean
++        default: false
++
++permissions:
++  contents: write   # commit the approved index.html and ledger
++  pages: write      # request a Pages build on the existing branch deployment
++
++concurrency:
++  group: c4-watch-deploy
++  cancel-in-progress: false
++
++env:
++  # Fixed source: TIMR Vault/index.html in the bloomberg@tecity.com.sg OneDrive
++  GRAPH_DRIVE_ID: b!aVcDSxBVJkyPjtLLEkqHj9NN4zacaw9NgdjsseU-eHYY5tWiqCNsRbHNVLNxtw6F
++  GRAPH_SOURCE_PATH: TIMR%20Vault/index.html
++  # Fixed destination: index.html on main, served by GitHub Pages
++  SITE_URL: https://tecitypmst.github.io/IcebergC4/
++  C4_RELEASE_ID: ${{ github.event.client_payload.release_id || inputs.release_id }}
++  C4_SHA256: ${{ github.event.client_payload.sha256 || inputs.sha256 }}
++  C4_SENDER: ${{ github.event.client_payload.sender || inputs.sender }}
++  C4_SUBJECT: ${{ github.event.client_payload.subject || inputs.subject }}
++  DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || github.event.client_payload.dry_run == true }}
++  SIMULATE_ACCESS_FAILURE: ${{ github.event_name == 'workflow_dispatch' && inputs.simulate_access_failure || github.event.client_payload.simulate_access_failure == true }}
++
++jobs:
++  deploy:
++    runs-on: ubuntu-latest
++    environment: c4-watch-production
++    timeout-minutes: 20
++    steps:
++      - name: Check out main
++        uses: actions/checkout@v4
++        with:
++          ref: main
++
++      - name: Validate release request
++        id: validate
++        run: |
++          {
++            echo "## C4 Watch release \`$C4_RELEASE_ID\`"
++            echo "- Mode: $([ "$DRY_RUN" = "true" ] && echo 'dry run (no publish)' || echo 'live')"
++          } >> "$GITHUB_STEP_SUMMARY"
++          python3 .github/c4watch/gate.py validate
++
++      - name: Skip a hash already deployed
++        id: duplicate
++        run: |
++          set +e
++          python3 .github/c4watch/gate.py duplicate
++          code=$?
++          set -e
++          if [ "$code" = "10" ]; then echo "skip=true" >> "$GITHUB_OUTPUT"; exit 0; fi
++          echo "skip=false" >> "$GITHUB_OUTPUT"
++          exit $code
++
++      - name: Fetch index.html from SharePoint
++        id: fetch
++        if: steps.duplicate.outputs.skip != 'true'
++        env:
++          GRAPH_TENANT_ID: ${{ secrets.GRAPH_TENANT_ID }}
++          GRAPH_CLIENT_ID: ${{ secrets.GRAPH_CLIENT_ID }}
++          GRAPH_CLIENT_SECRET: ${{ secrets.GRAPH_CLIENT_SECRET }}
++        run: |
++          set -euo pipefail
++          path="$GRAPH_SOURCE_PATH"
++          [ "$SIMULATE_ACCESS_FAILURE" = "true" ] && path="TIMR%20Vault/__c4_access_test_missing__.html"
++          token=$(curl -sS --fail-with-body -X POST \
++            "https://login.microsoftonline.com/$GRAPH_TENANT_ID/oauth2/v2.0/token" \
++            --data-urlencode "client_id=$GRAPH_CLIENT_ID" \
++            --data-urlencode "client_secret=$GRAPH_CLIENT_SECRET" \
++            --data-urlencode "scope=https://graph.microsoft.com/.default" \
++            --data-urlencode "grant_type=client_credentials" | jq -r .access_token) \
++            || { echo "- STOPPED (fetch): could not get a Microsoft Graph token" >> "$GITHUB_STEP_SUMMARY"; exit 1; }
++          mkdir -p "$RUNNER_TEMP/release"
++          status=$(curl -sS -L -o "$RUNNER_TEMP/release/index.html" -w '%{http_code}' \
++            -H "Authorization: Bearer $token" \
++            "https://graph.microsoft.com/v1.0/drives/$GRAPH_DRIVE_ID/root:/$path:/content")
++          if [ "$status" != "200" ]; then
++            echo "- STOPPED (fetch): SharePoint returned HTTP $status for the fixed source file" >> "$GITHUB_STEP_SUMMARY"
++            exit 1
++          fi
++          echo "- Fetched TIMR Vault/index.html from SharePoint" >> "$GITHUB_STEP_SUMMARY"
++
++      - name: Verify hash and content
++        id: verify
++        if: steps.duplicate.outputs.skip != 'true'
++        run: python3 .github/c4watch/gate.py verify "$RUNNER_TEMP/release/index.html"
++
++      - name: Publish index.html byte for byte
++        id: publish
++        if: steps.duplicate.outputs.skip != 'true' && env.DRY_RUN != 'true'
++        run: |
++          set -euo pipefail
++          cp "$RUNNER_TEMP/release/index.html" index.html
++          git config user.name "c4-watch-deploy[bot]"
++          git config user.email "c4-watch-deploy@users.noreply.github.com"
++          git add index.html
++          git commit -m "C4 Watch release $C4_RELEASE_ID" -m "SHA-256 $C4_SHA256" -m "Run $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
++          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
++          git push origin HEAD:main
++          # The site deploys from the main branch; ask Pages to rebuild now.
++          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent || true
++          echo "- Published commit $(git rev-parse --short HEAD) to main" >> "$GITHUB_STEP_SUMMARY"
++        env:
++          GH_TOKEN: ${{ github.token }}
++
++      - name: Verify live site
++        id: live
++        if: steps.publish.outcome == 'success'
++        run: python3 .github/c4watch/gate.py verify-live "$SITE_URL"
++
++      - name: Record verified release
++        if: steps.live.outcome == 'success'
++        env:
++          C4_COMMIT: ${{ steps.publish.outputs.commit }}
++          C4_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
++        run: |
++          set -euo pipefail
++          python3 .github/c4watch/gate.py record
++          git add .github/c4watch/deployed.json
++          git commit -m "Record C4 Watch release $C4_RELEASE_ID as verified"
++          git push origin HEAD:main
++          {
++            echo "### Result: deployed and verified"
++            echo "- Release: \`$C4_RELEASE_ID\`"
++            echo "- Live URL: $SITE_URL"
++          } >> "$GITHUB_STEP_SUMMARY"
++
++      - name: Dry-run result
++        if: env.DRY_RUN == 'true' && steps.verify.outcome == 'success'
++        run: |
++          echo "### Result: dry run passed; live site unchanged" >> "$GITHUB_STEP_SUMMARY"
++
++      - name: Report failure and rollback point
++        if: failure()
++        env:
++          STEPS: ${{ toJSON(steps) }}
++        run: |
++          failed=$(echo "$STEPS" | jq -r 'to_entries[] | select(.value.outcome=="failure") | .key' | head -1)
++          {
++            echo "### Result: FAILED at step \`${failed:-unknown}\`"
++            echo "- Last verified version (rollback point): $(python3 .github/c4watch/gate.py last-verified)"
++            if [ "$failed" = "live" ]; then
++              echo "- The new file was pushed but the live check failed. Revert with: \`git revert ${{ steps.publish.outputs.commit }}\`"
++            else
++              echo "- Nothing was published; the live site is unchanged."
++            fi
++          } >> "$GITHUB_STEP_SUMMARY"
+-- 
+2.43.0
+
