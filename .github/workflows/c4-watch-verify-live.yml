@@ -1,0 +1,32 @@
+name: C4 Watch verify live
+
+# After "Deploy static content to Pages" finishes, confirm the live page is
+# byte-for-byte the index.html that was deployed from main.
+
+on:
+  workflow_run:
+    workflows: ["Deploy static content to Pages"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || 'main' }}
+      - name: Compare live file with main
+        env:
+          C4_LIVE_ATTEMPTS: "20"
+          C4_LIVE_DELAY: "15"
+        run: |
+          export C4_SHA256=$(sha256sum index.html | cut -c1-64 | tr a-f A-F)
+          echo "## C4 Watch live check" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Expected SHA-256 (index.html at ${GITHUB_SHA::7}): \`$C4_SHA256\`" >> "$GITHUB_STEP_SUMMARY"
+          python3 .github/c4watch/gate.py verify-live "https://tecitypmst.github.io/IcebergC4/"

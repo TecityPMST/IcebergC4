@@ -1,0 +1,200 @@
+name: C4 Watch release PR
+
+# Started by the Power Automate flow "C4 Watch release to GitHub" when Wei Qi's
+# release email arrives (repository_dispatch: c4_watch_ready), or manually for
+# a dry run. It checks the release and pushes it to a release branch.
+#
+# Mode is set by the repository variable C4_OPEN_PR:
+#   unset / false  (current)  push the branch and open an issue with a one-click
+#                             "Create pull request" link; a person opens the PR.
+#   true           (later)    also open the pull request automatically. Needs
+#                             Settings > Actions > General > "Allow GitHub Actions
+#                             to create and approve pull requests".
+# Either way a person reviews and merges; "Deploy static content to Pages"
+# publishes, and "C4 Watch verify live" confirms the live file.
+
+on:
+  repository_dispatch:
+    types: [c4_watch_ready]
+  workflow_dispatch:
+    inputs:
+      release_id:
+        description: Release-ID from the release email
+        required: true
+      sha256:
+        description: SHA-256 from the release email
+        required: true
+      sender:
+        description: Sender address (tests the sender check)
+        required: true
+      subject:
+        description: Email subject (tests the subject check)
+        default: "C4 Watch ready for deployment | 2026-12-18"
+      dry_run:
+        description: Check only; push nothing
+        type: boolean
+        default: true
+      simulate_access_failure:
+        description: Break the SharePoint relay call to test the failure path
+        type: boolean
+        default: false
+
+permissions:
+  contents: write        # push the release branch
+  issues: write          # announce the release branch
+  pull-requests: write   # open the pull request (only when C4_OPEN_PR is true)
+
+concurrency:
+  group: c4-watch-release
+  cancel-in-progress: false
+
+env:
+  C4_RELEASE_ID: ${{ github.event.client_payload.release_id || inputs.release_id }}
+  C4_SHA256: ${{ github.event.client_payload.sha256 || inputs.sha256 }}
+  C4_SENDER: ${{ github.event.client_payload.sender || inputs.sender }}
+  C4_SUBJECT: ${{ github.event.client_payload.subject || inputs.subject }}
+  DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || github.event.client_payload.dry_run == true }}
+  SIMULATE_ACCESS_FAILURE: ${{ github.event_name == 'workflow_dispatch' && inputs.simulate_access_failure || github.event.client_payload.simulate_access_failure == true }}
+
+jobs:
+  release-pr:
+    runs-on: ubuntu-latest
+    environment: c4-watch-production
+    timeout-minutes: 10
+    env:
+      # Environment secrets are only visible at job level and below.
+      C4_APPROVED_SENDER: ${{ secrets.C4_APPROVED_SENDER || vars.C4_APPROVED_SENDER }}
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v5
+        with:
+          ref: main
+
+      - name: Check configuration
+        id: config
+        env:
+          S1: ${{ secrets.C4_APPROVED_SENDER || vars.C4_APPROVED_SENDER }}
+          S2: ${{ secrets.C4_FILE_RELAY_URL }}
+        run: |
+          {
+            echo "## C4 Watch release \`$C4_RELEASE_ID\`"
+            echo "- Mode: $([ "$DRY_RUN" = "true" ] && echo 'dry run (nothing pushed)' || echo 'prepare release')"
+          } >> "$GITHUB_STEP_SUMMARY"
+          missing=""
+          for pair in C4_APPROVED_SENDER:S1 C4_FILE_RELAY_URL:S2; do
+            name=${pair%%:*}; var=${pair##*:}
+            if [ -n "${!var}" ]; then echo "- $name: set" >> "$GITHUB_STEP_SUMMARY"
+            else echo "- $name: MISSING" >> "$GITHUB_STEP_SUMMARY"; missing="$missing $name"; fi
+          done
+          [ -z "$missing" ] || { echo "- STOPPED (config): missing$missing" >> "$GITHUB_STEP_SUMMARY"; exit 1; }
+
+      - name: Validate release request
+        id: validate
+        run: python3 .github/c4watch/gate.py validate
+
+      - name: Skip a release already live or already proposed
+        id: duplicate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          python3 .github/c4watch/gate.py duplicate
+          code=$?
+          set -e
+          if [ "$code" = "10" ]; then echo "skip=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          [ "$code" = "0" ] || exit $code
+          branch="c4-watch-release/${C4_SHA256:0:12}"
+          branch="${branch,,}"
+          echo "branch=$branch" >> "$GITHUB_OUTPUT"
+          if git ls-remote --exit-code --heads origin "$branch" >/dev/null 2>&1; then
+            echo "- Skipped: release branch \`$branch\` already exists for this SHA-256" >> "$GITHUB_STEP_SUMMARY"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Fetch index.html from SharePoint
+        id: fetch
+        if: steps.duplicate.outputs.skip != 'true'
+        env:
+          # Private URL of the Power Automate flow "C4 Watch file relay", which
+          # returns the fixed file TIMR Vault/index.html and takes no inputs.
+          C4_FILE_RELAY_URL: ${{ secrets.C4_FILE_RELAY_URL }}
+        run: |
+          set -euo pipefail
+          url="$C4_FILE_RELAY_URL"
+          [ "$SIMULATE_ACCESS_FAILURE" = "true" ] && url="${url/sig=/sig=invalid}"
+          mkdir -p "$RUNNER_TEMP/release"
+          status=$(curl -sS -X POST --max-time 120 -o "$RUNNER_TEMP/release/index.html" -w '%{http_code}' "$url" || echo "000")
+          if [ "$status" != "200" ]; then
+            echo "- STOPPED (fetch): SharePoint relay returned HTTP $status for the fixed source file" >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          echo "- Fetched TIMR Vault/index.html from SharePoint" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Verify hash and content
+        id: verify
+        if: steps.duplicate.outputs.skip != 'true'
+        run: python3 .github/c4watch/gate.py verify "$RUNNER_TEMP/release/index.html"
+
+      - name: Push the release branch and announce it
+        id: pr
+        if: steps.duplicate.outputs.skip != 'true' && env.DRY_RUN != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ steps.duplicate.outputs.branch }}
+          OPEN_PR: ${{ vars.C4_OPEN_PR }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+        run: |
+          set -euo pipefail
+          git config user.name "c4-watch-release[bot]"
+          git config user.email "c4-watch-release@users.noreply.github.com"
+          git switch -c "$BRANCH"
+          cp "$RUNNER_TEMP/release/index.html" index.html
+          git add index.html
+          git commit -m "C4 Watch release $C4_RELEASE_ID" -m "SHA-256 $C4_SHA256"
+          git push origin "$BRANCH"
+          day=$(echo "$C4_SUBJECT" | grep -oE '[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+          title="C4 Watch - Release $day ($C4_RELEASE_ID)"
+          checks=$(printf '%s\n' \
+            "**Release ID:** \`$C4_RELEASE_ID\`" \
+            "**SHA-256:** \`$C4_SHA256\`" \
+            "**Source:** TIMR Vault / index.html (SharePoint)" "" \
+            "**Automated checks** ([run]($RUN_URL))" \
+            "- Release email sender and subject match the approved pattern" \
+            "- SharePoint file SHA-256 matches the release email" \
+            "- Content checks passed (see the run summary for counts)" \
+            "- Only index.html changes; nothing else on the site is touched")
+          if [ "$OPEN_PR" = "true" ]; then
+            body=$(printf '%s\n\n%s\n' "$checks" "**To publish:** review and merge.")
+            url=$(gh pr create --base main --head "$BRANCH" --title "$title" --body "$body")
+            echo "- Opened pull request: $url" >> "$GITHUB_STEP_SUMMARY"
+            echo "### Result: pull request opened; waiting for review and merge" >> "$GITHUB_STEP_SUMMARY"
+          else
+            compare="$REPO_URL/compare/main...$BRANCH?expand=1&title=$(jq -rn --arg t "$title" '$t|@uri')"
+            body=$(printf '%s\n\n%s\n%s\n' "$checks" \
+              "**To publish:** [create the pull request]($compare), review it and merge." \
+              "Close this issue once the release is live.")
+            url=$(gh issue create --title "Ready to publish: $title" --body "$body")
+            echo "- Release branch: \`$BRANCH\`" >> "$GITHUB_STEP_SUMMARY"
+            echo "- Announced in issue: $url" >> "$GITHUB_STEP_SUMMARY"
+            echo "### Result: release branch ready; open the pull request from the issue" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Dry-run result
+        if: env.DRY_RUN == 'true' && steps.verify.outcome == 'success'
+        run: |
+          echo "### Result: dry run passed; nothing pushed" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Report failure
+        if: failure()
+        env:
+          STEPS: ${{ toJSON(steps) }}
+        run: |
+          failed=$(echo "$STEPS" | jq -r 'to_entries[] | select(.value.outcome=="failure") | .key' | head -1)
+          {
+            echo "### Result: FAILED at step \`${failed:-unknown}\`"
+            echo "- Nothing was pushed; main and the live site are unchanged."
+            echo "- Current live version (rollback point): index.html on main, SHA-256 $(sha256sum index.html | cut -c1-64 | tr a-f A-F)"
+          } >> "$GITHUB_STEP_SUMMARY"
