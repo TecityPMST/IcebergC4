@@ -47,10 +47,10 @@ h2 { margin: 0; color: var(--ink); font-size: 15px; font-weight: 600; letter-spa
 .source-jumps a, .report-links a { color: var(--teal); }
 .source-access { margin: 0; color: var(--muted); font-size: 13px; }
 .report-links { margin: 12px 0 0; padding: 0; list-style: none; }
-.report-links li { padding: 10px 0; border-top: 1px solid var(--rule); }
+.report-links li, #online.compact tr { padding: 10px 0; border-top: 1px solid var(--rule); }
 .report-links li + li { margin-top: 0; }
-.report-links a { font-size: 14px; font-weight: 600; text-underline-offset: 3px; }
-.report-links small { display: block; margin-top: 2px; font-size: 12px; }
+.report-links a, #online.compact td:first-child a { display: block; width: fit-content; font-size: 14px; font-weight: 600; line-height: 1.5; text-underline-offset: 3px; text-decoration-color: currentColor; }
+.report-links small, #online.compact small { display: block; margin-top: 2px; font-size: 12px; line-height: 1.5; }
 .assessment-pair { scroll-margin-top: 14px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 16px 0; }
 .assessment { margin: 0; background: var(--wash); border-left: 3px solid var(--teal); }
 .assessment > div { margin-top: 12px; }
@@ -60,7 +60,7 @@ h2 { margin: 0; color: var(--ink); font-size: 15px; font-weight: 600; letter-spa
 @supports (grid-template-rows: subgrid) {
   @media (width > 780px) {
     .assessment-pair { row-gap: 12px; }
-    .assessment-pair > .assessment { display: grid; grid-template-rows: subgrid; grid-row: span 4; }
+    .assessment-pair > .assessment { display: grid; grid-template-rows: subgrid; grid-row: span 5; }
     .assessment-pair > .assessment > div { margin-top: 0; }
   }
 }
@@ -98,6 +98,155 @@ li::marker { color: var(--teal); font-family: var(--mono); }
   tr { break-inside: avoid; }
   h2 { break-after: avoid; }
 }
+[hidden]{display:none!important}
+:root{--tint:#edf6f3;--edge:#d4e6df}
+body{overflow-wrap:anywhere}
+.bar-title{flex-direction:column;gap:3px}
+.bar{padding-block:14px}
+.masthead{background:white}
+.masthead nav a{font-weight:600}
+body:has(#incidents:target) nav a[href="#incidents"],
+body:not(:has(:target)) nav a[href="#assessments"]{background:var(--tint);color:var(--teal)}
+.row,.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.row{justify-content:space-between}
+.brief{background:#f3f9f7;border-color:var(--edge);padding-block:16px}
+.brief h2,.brief time,.brief li::marker{color:var(--teal)}
+.brief ul{margin:9px 0 0;padding-left:18px;font-size:14px}
+.brief li+li{margin-top:5px}
+.brief a,.spend a,.facts a{color:var(--teal);text-underline-offset:3px}
+button,select,input{color:var(--ink);font:500 14px/1.3 "Instrument Sans",system-ui,sans-serif;border:1px solid #c9d3cf;background:white;border-radius:6px;padding:8px 12px;min-height:38px;max-width:100%}
+button,select,summary{cursor:pointer}
+button:hover,button:focus-visible{background:var(--tint)}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.switch{display:flex;border:1px solid var(--edge);border-radius:7px}
+.switch button{border:0;font-size:13px;min-height:36px}
+button[aria-pressed=true]{background:var(--teal);color:white}
+.case-head,summary{display:grid;grid-template-columns:1.2fr 2.8fr 5.2fr 2.5fr 16px;align-items:center;gap:14px;padding:12px 14px}
+.case-head{margin-top:14px;background:var(--wash);text-transform:uppercase;font-size:11px;letter-spacing:.08em;font-weight:600;color:var(--muted);border-top:1px solid var(--rule)}
+.case{border-top:1px solid var(--rule);font-size:14px}
+summary{list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:20px var(--mono);color:var(--teal)}
+summary:hover,.case[open]{background:#f6faf9}
+.case[open] summary::after{content:"−"}
+summary small{display:block;margin-top:2px;font:13px/1.4 system-ui,sans-serif}
+.status{font-size:13px;font-weight:600;color:#405653}
+.facts{border-left:2px solid var(--teal);margin:0 14px 16px;padding:0 12px;max-width:100ch}
+.facts p{margin:4px 0}
+.facts p:last-child{font-size:13px;color:var(--muted)}
+#more{margin-top:12px;color:var(--teal)}
+.questions th:first-child{width:24%}
+.spend-title{font-size:15px;margin:20px 0 10px}
+.spend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.spend>div{border-top:2px solid var(--edge);padding-top:10px;font-size:14px}
+.spend strong{color:var(--teal)}
+.spend p{margin:3px 0}
+.next{background:var(--tint);padding:10px 14px;font-size:14px;border-radius:6px;margin:12px 0 0}
+#sources{padding-top:6px}
+.search{margin:12px 0 4px}
+#query{flex:0 1 24rem;min-width:0}
+output{font-size:13px;color:var(--muted)}
+.source-jumps a{gap:6px;padding-inline:8px;font-size:14px}
+.source-jumps span{font:12px var(--mono);color:var(--muted)}
+.source-jumps a[aria-disabled=true]{color:var(--muted);cursor:default}
+@media(min-width:1001px){
+.masthead{position:sticky;top:0;z-index:2}
+section,.assessment-pair{scroll-margin-top:86px}
+}
+@media(max-width:1000px){
+.bar{gap:6px}.masthead nav{justify-content:flex-start}
+.case-head,summary{grid-template-columns:1.2fr 2.6fr 4fr 2fr 14px;gap:9px;padding-inline:6px}
+}
+@media(max-width:780px){
+.case-head{display:none}
+.case:first-of-type{margin-top:10px}
+summary{grid-template-columns:minmax(0,1fr) auto;gap:5px 8px;padding:12px 0}
+summary time{grid-column:1;grid-row:1}
+summary span{grid-column:1 / -1}
+summary::after{grid-column:2;grid-row:1}
+summary small{display:block;margin-top:1px}
+.status::before{content:"At report date · ";font-weight:400}
+.facts{margin-left:3px}
+.spend{grid-template-columns:1fr;gap:10px}
+.controls{gap:6px}
+}
+@media(max-width:640px){
+.bar{padding-block:10px}
+h1{font-size:16px}
+.watch-dates,.watch-dates time{font-size:10px;letter-spacing:.02em}
+.masthead nav{justify-content:space-between;gap:0}
+.masthead nav a{font-size:12px;padding-inline:3px}
+.source-jumps{gap:0}
+.source-jumps a{padding:4px 7px;font-size:13px}
+.questions td:nth-child(3)::before{content:"Watch for · ";font-weight:600;color:var(--teal)}
+.questions td:nth-child(3){color:#365149}
+button,.switch button,select,input{min-height:42px}
+.switch{flex:1}#incidents .row{margin-bottom:12px}
+.switch button{flex:1;padding-inline:8px}
+#period{width:100%}
+#query{flex:1 1 100%}
+#topic{flex:1}
+.search output{flex-basis:100%}
+}
+@media(max-width:355px){.masthead nav a{font-size:11px;padding-inline:2px}}
+@media print{.masthead{position:static}.controls,#more{display:none}.case,.spend>div{break-inside:avoid}}
+
+h1{font-size:21px}
+h2,.source-library h3{font-size:18px;text-transform:none;letter-spacing:-.015em}
+.watch-dates,.watch-dates time,time{font-size:12px;letter-spacing:.025em}
+.masthead nav a{font-size:14px}
+body .masthead nav a[href][aria-current]{background:var(--tint);color:var(--teal)}
+body .masthead nav a[href][data-inactive]:not(:hover){background:transparent;color:#454c4b}
+.brief h2,.assessment h2{font-size:14px;color:var(--teal);letter-spacing:.05em;text-transform:uppercase}
+.brief .lead{font-size:22px;line-height:1.3;letter-spacing:-.02em;font-weight:600;margin:6px 0 14px;text-wrap:balance}
+.brief ul{list-style:none;padding:0}
+.brief li{display:grid;grid-template-columns:130px 1fr}
+.assessment p,.brief ul,.questions td,.spend>div,.next,.case{font-size:15px;line-height:1.48}
+.assessment .verdict{font-size:19px;font-weight:600;line-height:1.3;margin:0;letter-spacing:-.015em;text-wrap:balance}
+.assessment h3{font-size:15px}
+.assessment p{margin-top:2px}
+.maplink{color:var(--teal);font-size:14px;text-underline-offset:3px}
+.global-stats{display:flex;align-items:center;gap:6%;padding:14px 0 18px;border-bottom:1px solid var(--rule);margin-bottom:16px;font-size:14px}
+.global-stats strong{display:block;font-size:28px;color:var(--teal);line-height:1.25;font-weight:600}
+.global-stats time{margin-left:auto;text-transform:none}
+#incidents h3{margin:0;font-size:16px}
+.questions td:nth-child(2) strong{color:var(--teal)}
+.library-more{margin-top:10px;color:var(--teal)}
+#online.compact table,#online.compact tbody{display:block;width:100%}
+#online.compact thead{display:none}
+#online.compact table{margin-top:12px}
+#online.compact tr{display:block}
+#online.compact td{display:block;width:100%;border:0;padding:0}
+#online.compact td:first-child{position:relative;padding-right:48px}
+#online.compact button.peek{position:absolute;right:0;top:50%;transform:translateY(-50%);padding:0;width:44px;height:44px;color:var(--teal);border:0;background:transparent;font-size:19px}
+#online.compact .peek:hover{background:var(--tint)}
+#online.compact td+td{margin:5px 0;max-width:90ch}
+@media(max-width:1000px){
+.global-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-items:start}
+.global-stats time{grid-column:1/-1;margin:0}
+h1{font-size:18px}
+}
+@media(max-width:780px){
+.assessment .verdict{margin-top:7px}
+.brief li{display:block}
+.brief li strong{margin-right:6px}
+.brief .lead{font-size:19px}
+}
+@media(max-width:640px){
+h1{font-size:16px}
+.masthead nav a{font-size:12px}
+.watch-dates,.watch-dates time{font-size:11px}
+.global-stats{font-size:13px;line-height:1.3}
+.global-stats strong{font-size:24px}
+.global-stats time{font-size:11px}
+.switch{width:100%;flex-basis:100%}
+.switch button{padding-inline:3px;font-size:12px}
+#incidents .controls{width:100%}
+.status::before{content:""}
+#query,select{font-size:16px}
+}
+@media(max-width:355px){.masthead nav a{font-size:11px}}
+@media print{.library-more,.peek{display:none}#sources [data-topics][hidden],#online.compact td[hidden]{display:block!important}}
 </style>
 </head>
 <body>
@@ -107,69 +256,163 @@ li::marker { color: var(--teal); font-family: var(--mono); }
       <h1>C4 Watch | AI, Cybersecurity and Encryption Risk</h1>
       <div class="watch-dates">
         <span>Assessment <time datetime="2026-12-07">7 Dec 2026</time></span>
-        <span>Sources updated <time datetime="2026-12-11">11 Dec 2026</time></span>
+        <span>Sources updated <time datetime="2026-12-14">14 Dec 2026</time></span>
       </div>
     </div>
     <nav aria-label="Sections">
       <a href="#assessments">Assessments</a>
+      <a href="#incidents">Incidents</a>
       <a href="#watch">Watch questions</a>
       <a href="#sources">Sources</a>
     </nav>
   </div>
 </header>
 <main>
-<div id="assessments" class="assessment-pair">
+<section id="assessments" class="brief" aria-labelledby="highlights">
+  <div class="row"><h2 id="highlights">This week</h2><time datetime="2026-12-14">8–14 Dec 2026</time></div>
+  <p class="lead">US and UK officials reported cyber disruptions to public services. Our assessment of encryption risk is unchanged.</p>
+  <ul>
+    <li><strong>Singapore</strong><span><a href="https://www.changiairport.com/en/corporate/our-media-hub/newsroom/2026/cybersecurity-incident.html">Changi Airport</a> reported the theft of data on about 1.7 million passengers. Flights continued normally.</span></li>
+    <li><strong>Global</strong><span><a href="https://governor.maryland.gov/news/press-releases/governor-moore-declares-state-emergency-protect-marylanders-against-recent-ai-driven-cyber-inc">Maryland</a> declared a cyber emergency. The <a href="https://www.gov.uk/government/news/temporary-disruption-to-some-dwp-online-services">UK</a> confirmed AI use in November’s welfare portal attack. Regular payments continued.</span></li>
+    <li><strong>Cyber spending</strong><span><a href="https://www.sec.gov/Archives/edgar/data/2030781/000162828026077803/sailpointinc-20261031x991x.htm">SailPoint</a> reported over US$120m in AI-driven annual recurring revenue across several products.</span></li>
+  </ul>
+</section>
+<div class="assessment-pair">
   <section id="assessment" class="assessment" aria-labelledby="assessment-heading">
     <h2 id="assessment-heading">Encryption risk</h2>
-    <div>
-      <h3>Evidence</h3>
-      <p>On 5 December, Anthropic and OpenAI said their separate discoveries prompted the US warning. The labs said the weaknesses leave NIST’s post-quantum standards unaffected and are separate from Anthropic’s published lattice research. The specific weaknesses remain undisclosed. US agencies assessed no immediate, widespread threat. <a href="https://openai.com/index/joint-statement-recent-advances-cryptography/">5 Dec joint statement</a> · <a href="https://www.whitehouse.gov/wp-content/uploads/2026/12/Encryption-Statement.pdf#page=1">US statement</a> · <a href="https://cirg.org/statements/1/">Independent review</a></p>
-    </div>
-    <div>
-      <h3>Risk</h3>
-      <p>A practical break could give the US or China an intelligence advantage or enable fraud and extortion. The public evidence reviewed has yet to establish a practical break or identify anyone with that capability. Autonomous AI control remains hypothetical.</p>
-    </div>
-    <div>
-      <h3>Market watch</h3>
-      <p>Anthropic and OpenAI target the first half of 2027 for their own migration. Cloudflare brought its full rollout forward from 2029 to 2027, including authentication. Watch for paid adoption and migration in payments, custody and secure communications. <a href="https://blog.cloudflare.com/project-quantum-leap/">Cloudflare roadmap</a></p>
-    </div>
+    <p class="verdict">We found no public evidence of a practical break.</p>
+    <div><h3>Evidence</h3><p><a href="https://openai.com/index/joint-statement-recent-advances-cryptography/">Anthropic and OpenAI</a> said the undisclosed weaknesses leave US post-quantum standards unaffected. <a href="https://www.whitehouse.gov/wp-content/uploads/2026/12/Encryption-Statement.pdf#page=1">US agencies</a> assessed no immediate, widespread threat.</p></div>
+    <div><h3>Risk</h3><p>A practical break could give the US or China an intelligence advantage or enable fraud. Public evidence identifies no one with that capability. Autonomous AI control remains hypothetical.</p></div>
+    <div><h3>Market implications</h3><p><a href="https://blog.cloudflare.com/project-quantum-leap/">Cloudflare</a> moved its rollout target from 2029 to 2027. Watch for paid upgrades in payments, custody and communications.</p></div>
   </section>
-
   <section id="cyber" class="assessment" aria-labelledby="cyber-heading">
-    <h2 id="cyber-heading">PHP2Shell / AI-agent security</h2>
-    <div>
-      <h3>Evidence</h3>
-      <p>AI helped researchers discover critical flaws in PHP. AWS observed an exploitation attempt against a monitored decoy on 17 October. PHP released fixes on 21 October. Cloudflare says it enabled firewall protections for free and paid customers. <a href="https://openai.com/index/coordinated-disclosure-of-critical-vulnerabilities/">Discovery report</a> · <a href="https://aws.amazon.com/blogs/security/amazon-threat-intelligence-identifies-php2shell-exploitation-prior-to-public-disclosure-in-madpot/">AWS observations</a> · <a href="https://www.php.net/archive/2026.php#2026-10-21-5">PHP advisory</a> · <a href="https://blog.cloudflare.com/php-vulnerabilities-waf-protection/">Cloudflare response</a></p>
-    </div>
-    <div>
-      <h3>Risk</h3>
-      <p>Exposed systems can be targeted before fixes are deployed. As agents gain access to sensitive systems, organisations also need to limit what agents can do and monitor their activity.</p>
-    </div>
-    <div>
-      <h3>Market watch</h3>
-      <p>F5 agreed to buy AI-agent security provider Zenity for about US$700 million, subject to closing. Watch for customer spending on application protection and tools that govern AI-agent identities, permissions and activity. <a href="https://www.sec.gov/Archives/edgar/data/1048695/000104869526000080/ffiv-20261203.htm">F5 filing</a></p>
-    </div>
+    <h2 id="cyber-heading">Software &amp; AI-agent security</h2>
+    <p class="verdict">Attackers can target software before fixes are available.</p>
+    <div><h3>Evidence</h3><p>Researchers used AI to find <a href="https://openai.com/index/coordinated-disclosure-of-critical-vulnerabilities/">PHP2Shell</a> flaws. <a href="https://aws.amazon.com/blogs/security/amazon-threat-intelligence-identifies-php2shell-exploitation-prior-to-public-disclosure-in-madpot/">AWS</a> separately saw an attempt against a decoy four days before <a href="https://www.php.net/archive/2026.php#2026-10-21-5">fixes arrived</a>. How the attacker learned of the flaws remains unknown.</p></div>
+    <div><h3>Risk</h3><p>Companies need protection while they patch. Separately, AI agents with broad permissions can expose data or act beyond users’ instructions.</p></div>
+    <div><h3>Market implications</h3><p>Watch for customers paying to protect applications and to control and audit what AI agents can do.</p></div>
   </section>
 </div>
 
-<section id="watch">
-  <h2>Watch questions</h2>
-  <ol>
-    <li><strong>Software and agent security.</strong> Are defenders shortening the time to contain and patch critical flaws? Are customers paying for application protection or controls on what AI agents can access and do?</li>
-    <li><strong>Capability.</strong> Has an agency named an affected system or changed its threat assessment? Has an independent team demonstrated a practical break under conditions that match deployed systems?</li>
-    <li><strong>Control.</strong> Has a credible source identified who can use the capability or documented its use for intelligence, coercion or crime?</li>
-    <li><strong>Policy and US–China competition.</strong> Has any government proposed or imposed binding restrictions on AI-assisted cryptography research or access to relevant models? Who would the rules cover, and how could they affect US–China competition?</li>
-    <li><strong>Migration and customer demand.</strong> Have deadlines, procurement requirements or vendor defaults changed? Are upgrades bundled into existing contracts, or are buyers paying for new deployments or expansions? Are customers citing post-quantum readiness when choosing, renewing or expanding with a vendor?</li>
-    <li><strong>Bitcoin and custody.</strong> Has a migration plan been tested, and which wallet providers, exchanges, custodians or ETF issuers support it? How would they handle a disputed upgrade? <a href="https://github.com/bitcoin/bips/blob/master/README.mediawiki">Bitcoin proposals</a></li>
-  </ol>
+<section id="incidents" aria-labelledby="incident-head" data-as-of="2026-12-14">
+  <div class="row"><h2 id="incident-head">Cybersecurity incidents</h2><a class="maplink" href="https://wasithacked.com/map">Was It Hacked? · Global map ↗</a></div>
+  <div class="global-stats">
+    <span><strong>595</strong>Mapped incidents</span><span><strong>119</strong>Rated high or critical</span><span><strong>48</strong>Countries</span>
+    <time datetime="2026-12-14">Global · 30 days to 14 Dec 2026</time>
+  </div>
+  <div class="row"><h3>Selected incidents</h3>
+  <div class="controls" hidden>
+    <div class="switch" role="group" aria-label="Incident coverage"><button type="button" aria-pressed="true">Singapore</button><button type="button" aria-pressed="false">Global</button><button type="button" aria-pressed="false">All</button></div>
+    <select id="period" aria-label="Incident period"><option value="30">Last 30 days</option><option value="90">Last 90 days</option><option value="0">All dates</option></select>
+  </div></div>
+  <div class="case-head" aria-hidden="true"><span>Report date</span><span>Organisation</span><span>Reported impact</span><span>Status at report date</span></div>
+  <details class="case" data-region="Global" data-date="2026-12-14">
+  <summary><time datetime="2026-12-14">14 Dec 2026</time><span><strong>Woolworths Group</strong><small>Retail · Online orders</small></span><span>Online shopping was unavailable. Woolworths cancelled orders after a further attack on 8 December.</span><span class="status">Online orders suspended</span></summary>
+  <div class="facts"><p>The disruption followed the separate 4 December loyalty data disclosure. Woolworths said it shut down systems to protect customers.</p><p><strong>Implications</strong> · Watch for lost holiday sales, refunds and the time needed to resume deliveries.</p><p>AI involvement unconfirmed · <a href="https://www.woolworthsgroup.com.au/au/en/our-newsroom/media-releases/latest-news/2026/woolworths-group-cyber-incident-update.html">Woolworths Group · checked 14 Dec</a></p></div>
+</details>
+<details class="case" data-region="Singapore" data-date="2026-12-13">
+  <summary><time datetime="2026-12-13">13 Dec 2026</time><span><strong>Sgcarmart and MyCarForum</strong><small>Automotive · Shared accounts</small></span><span>Member data was accessed without permission. The sites reset passwords across their shared membership.</span><span class="status">Members notified</span></summary>
+  <div class="facts"><p>Sgcarmart detected unauthorised access on 5 December. Contact details and vehicle registration numbers may have been exposed.</p><p><strong>Implications</strong> · Watch for scams that use vehicle details to impersonate dealers.</p><p>AI involvement unconfirmed · <a href="https://www.channelnewsasia.com/singapore/sgcarmart-mycarforum-cyber-breach-data-cybersecurity-6713281">CNA</a></p></div>
+</details>
+<details class="case" data-region="Global" data-date="2026-12-12">
+  <summary><time datetime="2026-12-12">12 Dec 2026</time><span><strong>APEXX Global</strong><small>Airlines · Payment provider</small></span><span>Ryanair reported 500,000 passengers affected and Jet2 reported 75,000 customers.</span><span class="status">Provider reported containment</span></summary>
+  <div class="facts"><p>Ryanair paused payments through APEXX. Jet2 reported that payment details were accessed for 23 customers.</p><p><strong>Implications</strong> · A shared provider can disrupt several airlines. Check alternative payment routes and the cost of switching.</p><p>AI involvement unconfirmed · <a href="https://apnews.com/article/f55b74dd4ef656c81f7b755b0c1205fd">Associated Press</a></p></div>
+</details>
+<details class="case" data-region="Singapore" data-date="2026-12-11">
+  <summary><time datetime="2026-12-11">11 Dec 2026</time><span><strong>James Cook University</strong><small>Education · Data access</small></span><span>Personal data held in Singapore was accessed. JCU found no evidence of a bulk download.</span><span class="status">Notifications issued</span></summary>
+  <div class="facts"><p>The university detected the activity on 24 November and notified those potentially affected on 10 December. Some identity numbers may have been exposed.</p><p><strong>Implications</strong> · Watch for impersonation attempts and follow-up costs for identity checks.</p><p>AI involvement unconfirmed · <a href="https://www.jcu.edu.sg/personal-data-breach-notice">James Cook University Singapore</a></p></div>
+</details>
+<details class="case" data-region="Global" data-date="2026-12-11">
+  <summary><time datetime="2026-12-11">11 Dec 2026</time><span><strong>Maryland, US</strong><small>Government</small></span><span>Unemployment insurance portal taken offline. The governor declared a state of emergency.</span><span class="status">Emergency declared</span></summary>
+  <div class="facts"><p>The state took the portal offline to protect claimant data while it investigated.</p><p><strong>Implications</strong> · Check benefit delays and the cost of restoring public services.</p><p>State officials described a wave of AI-driven incidents · <a href="https://governor.maryland.gov/news/press-releases/governor-moore-declares-state-emergency-protect-marylanders-against-recent-ai-driven-cyber-inc">Governor of Maryland</a></p></div>
+</details>
+<details class="case" data-region="Singapore" data-date="2026-12-10">
+  <summary><time datetime="2026-12-10">10 Dec 2026</time><span><strong>Changi Airport Group</strong><small>Aviation · Data theft</small></span><span>Attackers stole booking data, including passport information, for about 1.7 million passengers.</span><span class="status">Flights unaffected</span></summary>
+  <div class="facts"><p>Changi detected the breach on 6 December and isolated the affected systems. It reported no impact on critical airport systems or banking information.</p><p><strong>Implications</strong> · Watch for travel scams and spending on access controls for cloud systems.</p><p>AI involvement unconfirmed · <a href="https://www.changiairport.com/en/corporate/our-media-hub/newsroom/2026/cybersecurity-incident.html">Changi Airport Group</a> · <a href="https://apnews.com/article/39035cd5834fdc84438bf745aac1a262">AP</a></p></div>
+</details>
+<details class="case" data-region="Global" data-date="2026-12-10">
+  <summary><time datetime="2026-12-10">10 Dec 2026</time><span><strong>Greece</strong><small>Government</small></span><span>The government announced tighter safeguards for online services after a major cyberattack.</span><span class="status">Safeguards announced</span></summary>
+  <div class="facts"><p>The announcement followed an attack described as one of the country’s most serious.</p><p><strong>Implications</strong> · Monitor disruption to public services and changes to security requirements.</p><p>AP reported AI assistance · <a href="https://apnews.com/article/0e82fc4057e979e8eac8507888899074">Associated Press</a></p></div>
+</details>
+<details class="case" data-region="Singapore" data-date="2026-12-09">
+  <summary><time datetime="2026-12-09">9 Dec 2026</time><span><strong>Atlas Kitchen</strong><small>Restaurant software</small></span><span>Customer data compromised at four or more Singapore food businesses using the same platform.</span><span class="status">Customers notified</span></summary>
+  <div class="facts"><p>Attackers accessed or copied diner data on 27–28 November. Customers later received scam messages.</p><p><strong>Implications</strong> · Check how restaurants limit the data shared with ordering platforms.</p><p>AI involvement unconfirmed · <a href="https://www.channelnewsasia.com/singapore/atlas-kitchen-cyberattack-data-compromised-khao-jett-barbecue-epikebabs-6642301">CNA</a></p></div>
+</details>
+<details class="case" data-region="Global" data-date="2026-12-08">
+  <summary><time datetime="2026-12-08">8 Dec 2026</time><span><strong>UK Department for Work and Pensions</strong><small>Government</small></span><span>The department took some online services offline. Regular benefits and pensions continued.</span><span class="status">Most services restored</span></summary>
+  <div class="facts"><p>After the 26 November shutdown of some services, the department reported on 8 December that most public services were back online.</p><p><strong>Implications</strong> · Check how quickly agencies restore access and handle claims through other channels.</p><p>The department confirmed that attackers used AI tools · <a href="https://www.gov.uk/government/news/temporary-disruption-to-some-dwp-online-services">UK government</a></p></div>
+</details>
+<details class="case" data-region="Singapore" data-date="2026-12-06">
+  <summary><time datetime="2026-12-06">6 Dec 2026</time><span><strong>iChange · Intraco</strong><small>Payments · Service disruption</small></span><span>Cards, wallets and remittances were suspended on 4 December. Wallets and remittances resumed.</span><span class="status">Card service still down</span></summary>
+  <div class="facts"><p>Intraco confirmed unauthorised database access. Intraco had yet to establish whether customer information was accessed.</p><p><strong>Implications</strong> · Check the length of the card outage, potential fee losses and any remediation costs.</p><p>AI involvement unconfirmed · <a href="https://links.sgx.com/FileOpen/Intraco%20Cyber%20Incident%20SGX%20Announcement%2006122026%20.ashx?App=Announcement&amp;FileID=914568#page=1">Intraco</a></p></div>
+</details>
+<details class="case" data-region="Global" data-date="2026-12-04">
+  <summary><time datetime="2026-12-04">4 Dec 2026</time><span><strong>Woolworths Australia</strong><small>Retail</small></span><span>The affected loyalty database held about 14 million records. The number stolen was unclear.</span><span class="status">Access restricted</span></summary>
+  <div class="facts"><p>Woolworths restricted access to the Everyday Rewards app and website to protect customers and points balances.</p><p><strong>Implications</strong> · Watch for loss of rewards points and the cost of securing accounts.</p><p>AI involvement unconfirmed · <a href="https://www.woolworthsgroup.com.au/au/en/our-newsroom/media-releases/latest-news/2026/4-december-cyber-security-update.html">Woolworths Group</a></p></div>
+</details>
+<details class="case" data-region="Singapore" data-date="2026-12-03">
+  <summary><time datetime="2026-12-03">3 Dec 2026</time><span><strong>UOB Kay Hian</strong><small>Brokerage · Data theft</small></span><span>Customer data was stolen. The firm reported client assets were safe.</span><span class="status">Operations continued</span></summary>
+  <div class="facts"><p>MAS said the broker had taken containment measures and had identified no unauthorised transactions as of 3 December.</p><p><strong>Implications</strong> · Watch for client impersonation, account recovery controls and remediation costs.</p><p>AI involvement unconfirmed · <a href="https://www.mas.gov.sg/news/media-releases/2026/mas-statement-in-response-to-media-queries-regarding-cybersecurity-incidents-at-fis">Monetary Authority of Singapore</a></p></div>
+</details>
+<details class="case" data-region="Singapore" data-date="2026-12-03">
+  <summary><time datetime="2026-12-03">3 Dec 2026</time><span><strong>Azalea Investment Management</strong><small>Asset management · Data theft</small></span><span>Customer information was stolen. The firm reported no unauthorised transactions.</span><span class="status">Client assets reported safe</span></summary>
+  <div class="facts"><p>MAS said Azalea continued to operate normally and engaged forensic experts. This was a separate incident from UOB Kay Hian.</p><p><strong>Implications</strong> · Watch for fraudulent investor instructions and changes to how payment requests are verified.</p><p>AI involvement unconfirmed · <a href="https://www.mas.gov.sg/news/media-releases/2026/mas-statement-in-response-to-media-queries-regarding-cybersecurity-incidents-at-fis">Monetary Authority of Singapore</a></p></div>
+</details>
+<details class="case" data-region="Global" data-date="2026-11-30">
+  <summary><time datetime="2026-11-30">30 Nov 2026</time><span><strong>Global Affairs Canada</strong><small>Government</small></span><span>Canada reported a breach of its online export controls system.</span><span class="status">Services restored</span></summary>
+  <div class="facts"><p>Officials learned of the breach on 25 November and restored all services on 28 November.</p><p><strong>Implications</strong> · Check for any backlog of export permits and exposure of sensitive commercial information.</p><p>Canada suspects AI-enabled tools in the wider network activity · <a href="https://www.canada.ca/en/global-affairs/news/2026/11/statement-by-minister-of-foreign-affairs-on-cyber-security-breach.html">Global Affairs Canada</a></p></div>
+</details>
+
+<details class="case" data-region="Global" data-date="2026-11-23">
+  <summary><time datetime="2026-11-23">23 Nov 2026</time><span><strong>KEPCO, South Korea</strong><small>Electricity</small></span><span>Data on over 1.5 million people was exposed, including bank or card details for some customers.</span><span class="status">Affected services suspended</span></summary>
+  <div class="facts"><p>The breach involved customer billing and procurement systems.</p><p><strong>Implications</strong> · Watch for payment fraud and costs to protect affected customers.</p><p>KEPCO suggested AI may have played a role but provided no technical details · <a href="https://www.bleepingcomputer.com/news/security/south-koreas-power-giant-kepco-confirms-data-breach-impacting-15-million/">BleepingComputer</a></p></div>
+</details>
+<details class="case" data-region="Global" data-date="2026-11-20">
+  <summary><time datetime="2026-11-20">20 Nov 2026</time><span><strong>Bell Canada</strong><small>Telecommunications</small></span><span>Attackers stole enterprise customer information, including data used to order telecom circuits.</span><span class="status">Theft confirmed</span></summary>
+  <div class="facts"><p>Bell dated the breach to 17 November. The affected system supports business connections.</p><p><strong>Implications</strong> · Watch for fraudulent service changes and tighter checks on business orders.</p><p>Bell described the attacker as agentic. The extent of AI use is unclear · <a href="https://www.bleepingcomputer.com/news/security/bell-canada-says-agentic-hacker-stole-enterprise-customer-data/">BleepingComputer</a></p></div>
+</details>
+<details class="case" data-region="Singapore" data-date="2026-11-14">
+  <summary><time datetime="2026-11-14">14 Nov 2026</time><span><strong>Fullerton Health</strong><small>Healthcare</small></span><span>About 140,000 work pass holder records were compromised.</span><span class="status">Exposure confirmed</span></summary>
+  <div class="facts"><p>The affected records related to migrant workers in Singapore.</p><p><strong>Implications</strong> · Watch for impersonation and changes to access controls for health records.</p><p>AI involvement unconfirmed · <a href="https://www.channelnewsasia.com/singapore/fullerton-health-cybersecurity-data-incident-work-pass-holder-records-6551586">CNA</a></p></div>
+</details>
+<details class="case" data-region="Singapore" data-date="2026-11-06">
+  <summary><time datetime="2026-11-06">6 Nov 2026</time><span><strong>HSBC Life · Adept Health</strong><small>Insurance · Third-party breach</small></span><span>Personal data of some customers using Doctor Anywhere was compromised at an administrator.</span><span class="status">Fixes validated</span></summary>
+  <div class="facts"><p>HSBC Life said an external specialist had verified the fixes by 30 October. The information exposed varied by person.</p><p><strong>Implications</strong> · Check how insurers monitor access to sensitive records held by administrators.</p><p>AI involvement unconfirmed · <a href="https://www.insurance.hsbc.com.sg/content/dam/hsbc/insn/documents/adept-health-cyber-incident-website-notice.pdf#page=1">HSBC Life Singapore</a></p></div>
+</details>
+  <p id="no-cases" hidden>No tracked incidents match these filters.</p>
+  <button id="more" type="button" hidden>View all incidents</button>
+</section>
+<section id="watch" aria-labelledby="watch-title">
+  <h2 id="watch-title">Watch questions</h2>
+  <table class="questions" aria-labelledby="watch-title">
+    <thead><tr><th scope="col">Question</th><th scope="col">Current assessment</th><th scope="col">What would change our view</th></tr></thead>
+    <tbody><tr><td><strong>Can existing encryption be broken?</strong></td><td><strong>No practical break shown.</strong> The <a href="https://openai.com/index/joint-statement-recent-advances-cryptography/">labs</a> have not named the affected systems.</td><td>An independently verified break, an official disclosure naming affected systems or a revised threat assessment.</td></tr>
+<tr><td><strong>Who could use that capability?</strong></td><td><strong>Unknown.</strong> The <a href="https://www.whitehouse.gov/wp-content/uploads/2026/12/Encryption-Statement.pdf#page=1">US statement</a> identifies no one with that capability.</td><td>Credible attribution or documented use for espionage, coercion or fraud.</td></tr>
+<tr><td><strong>Are governments restricting access?</strong></td><td><strong>No binding rule identified here.</strong> <a href="https://claude.com/changelog/cyber-safeguards-cryptanalysis">Anthropic</a> set its own limits. <a href="https://oscca.gov.cn/sca/xwdt/2026-01/30/content_1061322.shtml">China</a> outlined research priorities.</td><td>Binding rules on model access or cryptography research and their effect on US–China competition.</td></tr>
+<tr><td><strong>Are customers paying for encryption upgrades?</strong></td><td><strong>Extra spending is unclear.</strong> <a href="https://blog.cloudflare.com/project-quantum-leap/">Cloudflare’s timeline</a> doesn’t establish willingness to pay.</td><td>Higher renewal prices or contract wins tied to migration deadlines or procurement rules. Check which upgrades vendors include by default.</td></tr>
+<tr><td><strong>Can defenders respond in time?</strong></td><td><strong>Attackers can move first.</strong> <a href="https://aws.amazon.com/blogs/security/amazon-threat-intelligence-identifies-php2shell-exploitation-prior-to-public-disclosure-in-madpot/">AWS</a> saw an attempt before a patch was available.</td><td>Time from detection to protection and patching, plus evidence that organisations can restrict and audit AI agents’ access.</td></tr>
+<tr><td><strong>What would protect Bitcoin holders?</strong></td><td><strong>Secure custody matters today.</strong> Wallet theft is separate from the <a href="https://arxiv.org/pdf/2612.13694v1#page=1">modelled future risk</a> to Bitcoin signatures.</td><td>Tested <a href="https://github.com/bitcoin/bips/blob/master/README.mediawiki">migration proposals</a>, support from custodians and exchanges, and plans for a disputed network upgrade.</td></tr></tbody>
+  </table>
+  <h3 class="spend-title">Cybersecurity spending</h3>
+  <div class="spend">
+    <div><strong>Product availability</strong><p><a href="https://www.zscaler.com/blogs/product-insights/new-innovations-securing-ai-agents-everywhere">Zscaler</a> added controls for AI agents. Its announcement gives no sales figures.</p></div>
+    <div><strong>Usage</strong><p><a href="https://blog.cloudflare.com/pq-is-still-safe/">Cloudflare</a> reported that 73% of human traffic reaching its network used post-quantum encryption. Traffic does not measure paid upgrades.</p></div>
+    <div><strong>Reported recurring revenue</strong><p><a href="https://www.sec.gov/Archives/edgar/data/2030781/000162828026077803/sailpointinc-20261031x991x.htm">SailPoint</a> reported over US$120m in AI-driven annual recurring revenue at 31 October. This measure of contracts across multiple products cannot isolate spending on agent security.</p></div>
+  </div>
+  <p class="next"><strong>Market watch</strong> · Look for separately priced protection, new contracts and renewals that increase customer spending.</p>
 </section>
 
 <section id="sources" class="source-library" aria-labelledby="sources-heading">
   <h2 id="sources-heading">Sources</h2>
+  <div class="controls search" hidden>
+    <input type="search" id="query" aria-label="Search sources" placeholder="Search sources">
+    <select id="topic" aria-label="Source topic"><option value="">All topics</option><option value="e">Encryption</option><option value="a">Software &amp; AI agents</option><option value="s">Cyber spending</option><option value="b">Bitcoin &amp; custody</option><option value="i">Incidents</option><option value="g">Singapore</option><option value="p">Policy</option></select>
+    <button id="reset" type="button">Clear</button><output id="matches" aria-live="polite"></output>
+  </div>
   <nav class="source-jumps" aria-label="Source library">
-    <a href="#online">Public sources</a>
-    <a href="#alpha">AlphaSense research</a>
-    <a href="#local">Saved reports</a>
+    <a href="#online">Public sources <span>59</span></a>
+    <a href="#alpha">AlphaSense research <span>17</span></a>
+    <a href="#local">Saved reports <span>18</span></a>
   </nav>
   <p class="source-access">AlphaSense and TIMR Vault links require the relevant account and document permissions.</p>
   <section id="online" aria-labelledby="online-heading">
@@ -177,167 +420,240 @@ li::marker { color: var(--teal); font-family: var(--mono); }
   <table aria-labelledby="online-heading">
     <thead><tr><th scope="col">Source</th><th scope="col">Findings</th></tr></thead>
     <tbody>
-      <tr data-published="2026-12-10">
+      <tr data-published="2026-12-14" data-topics="i">
+        <td><a href="https://wasithacked.com/map">Global incident map</a><small>14 Dec 2026 · Was It Hacked? · Accessed</small></td>
+        <td>The tracker mapped 595 of 667 disclosures. It rated 119 high or critical and could not locate 72 reports. Coverage expanded in late November, which can inflate apparent growth.</td>
+      </tr>
+      <tr data-published="2026-12-14" data-topics="i">
+        <td><a href="https://www.woolworthsgroup.com.au/au/en/our-newsroom/media-releases/latest-news/2026/woolworths-group-cyber-incident-update.html">Woolworths suspends online orders</a><small>14 Dec 2026 · Woolworths Group · Accessed</small></td>
+        <td>Woolworths reported delivery disruption from 8 December and cancelled orders after shutting down systems.</td>
+      </tr>
+      <tr data-published="2026-12-13" data-topics="i g">
+        <td><a href="https://www.channelnewsasia.com/singapore/sgcarmart-mycarforum-cyber-breach-data-cybersecurity-6713281">Sgcarmart and MyCarForum reset passwords</a><small>13 Dec 2026 · CNA</small></td>
+        <td>Members were notified on 13 December after unauthorised access was detected on 5 December. The platforms share a membership system.</td>
+      </tr>
+      <tr data-published="2026-12-12" data-topics="i">
+        <td><a href="https://apnews.com/article/f55b74dd4ef656c81f7b755b0c1205fd">Airlines report data exposure at APEXX Global</a><small>12 Dec 2026 · Associated Press</small></td>
+        <td>Ryanair and Jet2 identified the same payment provider. Ryanair reported 500,000 passengers affected and Jet2 reported 75,000 customers. Jet2 said payment details were accessed for 23 people.</td>
+      </tr>
+      <tr data-published="2026-12-11" data-topics="i g">
+        <td><a href="https://www.jcu.edu.sg/personal-data-breach-notice">University confirms access to personal data</a><small>11 Dec 2026 · James Cook University Singapore</small></td>
+        <td>JCU detected activity on 24 November. It confirmed unauthorised access to personal data, found no evidence of a bulk download and notified potentially affected people on 10 December.</td>
+      </tr>
+      <tr data-published="2026-12-11" data-topics="i">
+        <td><a href="https://governor.maryland.gov/news/press-releases/governor-moore-declares-state-emergency-protect-marylanders-against-recent-ai-driven-cyber-inc">Maryland, US · Emergency declared</a><small>11 Dec 2026 · Governor of Maryland</small></td>
+        <td>Unemployment insurance portal taken offline. The governor declared a state of emergency. The state took the portal offline to protect claimant data while it investigated.</td>
+      </tr>
+      <tr data-published="2026-12-10" data-topics="e p">
         <td><a href="https://homeland.house.gov/wp-content/uploads/2026/12/2026-12-10-CIP-HRG-Testimony.pdf#page=28">House hearing publishes testimony on AI and encryption risks</a><small>10 Dec 2026 · US House Homeland Security Committee · Written testimony · PDF p. 28</small></td>
         <td>Armadin policy chief Stacy O’Mara urged organizations to plan, fund and begin migration to quantum-resistant standards. She cited the existing US government assessment on near-term risk.</td>
       </tr>
-      <tr data-published="2026-12-10">
+      <tr data-published="2026-12-10" data-topics="e">
         <td><a href="https://securew2.com/press-releases/securew2-launches-the-first-commercial-post-quantum-ready-cloud-radius">SecureW2 tests post-quantum protection for enterprise Wi-Fi logins</a><small>10 Dec 2026 · SecureW2 · Product announcement</small></td>
         <td>SecureW2 says post-quantum key exchange between network equipment and its cloud service is in production. Protection for individual device logins is available to customers in a lab environment. The release gives no customer contract figures.</td>
       </tr>
-      <tr data-published="2026-12-09">
+      <tr data-published="2026-12-10" data-topics="i g">
+        <td><a href="https://www.changiairport.com/en/corporate/our-media-hub/newsroom/2026/cybersecurity-incident.html">Changi Airport reports theft of passenger data</a><small>10 Dec 2026 · Changi Airport Group</small></td>
+        <td>Changi reported unauthorised access to cloud systems and the theft of data on about 1.7 million passengers. Passport information was among the data taken. Flights continued normally. <a href="https://apnews.com/article/39035cd5834fdc84438bf745aac1a262">AP coverage</a></td>
+      </tr>
+      <tr data-published="2026-12-10" data-topics="i">
+        <td><a href="https://apnews.com/article/0e82fc4057e979e8eac8507888899074">Greece · Safeguards announced</a><small>10 Dec 2026 · Associated Press</small></td>
+        <td>The government announced tighter safeguards for online services after a major cyberattack. The announcement followed an attack described as one of the country’s most serious.</td>
+      </tr>
+      <tr data-published="2026-12-09" data-topics="a">
         <td><a href="https://www.zscaler.com/blogs/product-insights/new-innovations-securing-ai-agents-everywhere">Zscaler expands security controls for AI agents</a><small>9 Dec 2026 · Zscaler, Dhawal Sharma · Executive product commentary</small></td>
         <td>Zscaler’s AI security chief says Endpoint AI Security is generally available through the existing Zscaler client. The update also describes tools for replaying agent activity and tracing which data agents accessed. The post gives no customer spending or incremental revenue figures.</td>
       </tr>
-      <tr data-published="2026-12-09">
+      <tr data-published="2026-12-09" data-topics="e a s">
         <td><a href="https://newsroom.ibm.com/2026-12-09-ibm-and-aws-launch-new-transformation-group-to-help-enterprises-scale-certified-ai-agents-and-prepare-for-quantum-risks">IBM and AWS combine quantum-safe migration and AI-agent services</a><small>9 Dec 2026 · IBM and AWS · Joint announcement</small></td>
         <td>The new group will offer quantum-safe migration services and AI agents designed with controls and audit trails. The announcement describes the offering and gives no customer spending figures for it.</td>
       </tr>
-      <tr data-published="2026-12-08">
+      <tr data-published="2026-12-09" data-topics="i g">
+        <td><a href="https://www.channelnewsasia.com/singapore/atlas-kitchen-cyberattack-data-compromised-khao-jett-barbecue-epikebabs-6642301">Atlas Kitchen · Customers notified</a><small>9 Dec 2026 · CNA</small></td>
+        <td>Customer data compromised at four or more Singapore food businesses using the same platform. Attackers accessed or copied diner data on 27–28 November. Customers later received scam messages.</td>
+      </tr>
+      <tr data-published="2026-12-08" data-topics="a s">
         <td><a href="https://www.sec.gov/Archives/edgar/data/2030781/000162828026077803/sailpointinc-20261031x991x.htm">SailPoint reports over US$120 million in AI-driven ARR</a><small>8 Dec 2026 · SailPoint · Earnings release filed with the SEC</small></td>
         <td>SailPoint defines its AI-driven annual recurring revenue to include agentic suites, Agentic Fabric and add-on modules. The company reports a combined annualized contract metric and gives no standalone figure for any of the three components.</td>
       </tr>
-      <tr data-published="2026-12-08">
+      <tr data-published="2026-12-08" data-topics="e b">
         <td><a href="https://arxiv.org/pdf/2612.13694v1#page=1">Google Quantum AI and collaborators model cryptocurrency signature risk</a><small>8 Dec 2026 · Khattar et al. · arXiv v1 submission · PDF p. 1</small></td>
         <td>The authors estimate that a future network of sufficiently capable quantum computers could threaten some cryptocurrency transactions while they await confirmation. The preprint is dated 9 December and presents a theoretical estimate without a hardware demonstration.</td>
       </tr>
-      <tr data-published="2026-12-08">
+      <tr data-published="2026-12-08" data-topics="e">
         <td><a href="https://www.pega.com/about/news/press-releases/pega-infinity-26-adds-post-quantum-security">Pega adds quantum-resistant protection to enterprise workflows</a><small>8 Dec 2026 · Pega · Product announcement</small></td>
         <td>Pega says customers can enable protection for outbound connections in Infinity 26.1.2. The company plans to start rolling out default protection for inbound Pega Cloud connections by month-end.</td>
       </tr>
-      <tr data-published="2026-12-08">
+      <tr data-published="2026-12-08" data-topics="e p">
         <td><a href="https://claude.com/changelog/cyber-safeguards-cryptanalysis">Anthropic updates Claude’s cryptography safeguards</a><small>8 Dec 2026 · Anthropic · Usage policy update</small></td>
         <td>Anthropic updated Claude’s usage policy and expanded safeguards against developing new or improved ways to break widely used cryptography. The company says routine implementation of cryptography remains permitted.</td>
       </tr>
-      <tr data-published="2026-12-05">
+      <tr data-published="2026-12-08" data-topics="i">
+        <td><a href="https://www.gov.uk/government/news/temporary-disruption-to-some-dwp-online-services">UK Department for Work and Pensions · Most services restored</a><small>8 Dec 2026 · UK government</small></td>
+        <td>The department took some online services offline. Regular benefits and pensions continued. After the 26 November shutdown of some services, the department reported on 8 December that most public services were back online.</td>
+      </tr>
+      <tr data-published="2026-12-06" data-topics="i g">
+        <td><a href="https://links.sgx.com/FileOpen/Intraco%20Cyber%20Incident%20SGX%20Announcement%2006122026%20.ashx?App=Announcement&amp;FileID=914568#page=1">iChange suspends services after unauthorised access</a><small>6 Dec 2026 · Intraco · SGX filing · PDF p. 1</small></td>
+        <td>Intraco reported that wallet access and remittances had resumed. Card services were still being restored. Investigators were checking whether customer information had been accessed.</td>
+      </tr>
+      <tr data-published="2026-12-05" data-topics="e">
         <td><a href="https://openai.com/index/joint-statement-recent-advances-cryptography/">Anthropic and OpenAI confirm what prompted the US warning</a><small>5 Dec 2026 · OpenAI and Anthropic · Joint statement</small></td>
         <td>The labs say their separate findings prompted the 2 December US announcement, are unrelated to Anthropic’s published lattice research and leave NIST’s post-quantum standards unaffected. Both aim to migrate their own systems in the first half of 2027, with critical systems earlier. <a href="https://www.anthropic.com/news/joint-statement-cryptography">Anthropic copy</a></td>
       </tr>
-      <tr data-published="2026-12-04">
+      <tr data-published="2026-12-04" data-topics="e b">
         <td><a href="https://decrypt.co/384535/code-red-coinbase-ceo-orders-employees-accelerate-post-quantum">Coinbase accelerates post-quantum work</a><small>4 Dec 2026 · Decrypt · CEO commentary</small></td>
         <td>Coinbase CEO Brian Armstrong said the company would prioritise post-quantum work. The size of the budget and any third-party orders remain unknown. <a href="https://x.com/brian_armstrong/status/2128548577576104301">Armstrong on X</a></td>
       </tr>
-      <tr data-published="2026-12-04">
+      <tr data-published="2026-12-04" data-topics="e">
         <td><a href="https://cloud.google.com/blog/products/identity-security/moving-to-post-quantum-cryptography-how-enterprises-can-prepare-now">Google Cloud updates enterprise migration guidance</a><small>4 Dec 2026 · Google Cloud, Chris Betz</small></td>
         <td>Google Cloud describes existing customer tools for finding cryptographic dependencies and deploying post-quantum protection. It reiterates Google’s 2029 migration target and says it is evaluating where to move faster.</td>
       </tr>
-      <tr data-published="2026-12-04">
+      <tr data-published="2026-12-04" data-topics="e p">
         <td><a href="https://www.ncsc.govt.nz/news/preparing-for-post-quantum-cryptography/">New Zealand NCSC reiterates migration guidance</a><small>4 Dec 2026 · New Zealand NCSC</small></td>
         <td>New Zealand’s cyber agency advises organisations to continue preparing under existing guidance. It says it is neither responding to an immediate threat nor advising urgent action.</td>
       </tr>
-      <tr data-published="2026-12-04">
+      <tr data-published="2026-12-04" data-topics="a s">
         <td><a href="https://www.sec.gov/Archives/edgar/data/1048695/000104869526000080/ffiv-20261203.htm">F5 files agreement to acquire Zenity</a><small>4 Dec 2026 · F5 · SEC filing</small></td>
         <td>F5 agreed on 3 December to buy AI-agent security provider Zenity for about US$700 million, subject to adjustments and closing conditions. F5 expects the deal to close in its fiscal Q2 2027. This is vendor investment in agent security.</td>
       </tr>
-      <tr data-published="2026-12-04">
+      <tr data-published="2026-12-04" data-topics="e a s">
         <td><a href="https://www.crn.com/news/security/2026/netskope-ceo-ai-discoveries-show-we-need-quantum-resilient-encryption">Netskope CEO Sanjay Beri on encryption readiness</a><small>4 Dec 2026 · CRN · CEO interview</small></td>
         <td>Beri says customers can already enable quantum-resistant encryption across more than 120 data centres. Separately, he says Netskope’s Skylight AI security product was included in 20 of its top 100 deals last quarter. He gives no sales figures for encryption migration.</td>
       </tr>
-      <tr data-published="2026-12-04">
+      <tr data-published="2026-12-04" data-topics="e">
         <td><a href="https://www.zscaler.com/blogs/security-research/preparing-quantum-era-executive-roadmap-post-quantum-cryptography">Zscaler’s post-quantum roadmap and adoption data</a><small>4 Dec 2026 · Zscaler, Deepen Desai and Satish Madiraju</small></td>
         <td>Zscaler reports that more than half of observed transactions offered quantum-safe key exchange each month from January through November. The monthly volume of transactions secured this way nearly doubled from June through November. These are traffic measures.</td>
       </tr>
-      <tr data-published="2026-12-03">
+      <tr data-published="2026-12-04" data-topics="i">
+        <td><a href="https://www.woolworthsgroup.com.au/au/en/our-newsroom/media-releases/latest-news/2026/4-december-cyber-security-update.html">Woolworths Australia · Access restricted</a><small>4 Dec 2026 · Woolworths Group</small></td>
+        <td>The affected loyalty database held about 14 million records. The number stolen was unclear. Woolworths restricted access to the Everyday Rewards app and website to protect customers and points balances.</td>
+      </tr>
+      <tr data-published="2026-12-03" data-topics="e p">
         <td><a href="https://homeland.house.gov/2026/12/03/media-advisory-ogles-announces-hearing-to-assess-us-resilience-against-ai-threats-encryption-risks-and-major-it-failures/">US House schedules a hearing on AI and encryption risks</a><small>3 Dec 2026 · US House Homeland Security Committee · Hearing notice</small></td>
         <td>The committee scheduled a 10 December hearing on preparedness for threats involving frontier AI, encryption and major IT failures. Watch for new testimony on technical capabilities or migration policy.</td>
       </tr>
-      <tr data-published="2026-12-03">
+      <tr data-published="2026-12-03" data-topics="e p">
         <td><a href="https://www.linkedin.com/posts/rob-joyce-b43445116_people-are-reading-too-much-into-the-government-share-7534248929639444480-xmuw/">Rob Joyce on the government advisories</a><small>3 Dec 2026 · Rob Joyce (former NSA cybersecurity director) · LinkedIn</small></td>
         <td>Joyce says RSA and modern elliptic-curve cryptography remain sound and urges organisations to start migration now. He points to the UK’s 1 January 2031 priority deadline. The US joint statement leaves the affected systems unspecified.</td>
       </tr>
-      <tr data-published="2026-12-03">
+      <tr data-published="2026-12-03" data-topics="e">
         <td><a href="https://www.axios.com/2026/12/03/tech-giants-join-us-in-urgent-encryption-warning">Matthew Prince urges faster migration</a><small>3 Dec 2026 · Axios · CEO commentary</small></td>
         <td>Cloudflare’s CEO said the company had been briefed and urged quicker migration. The official US statement leaves the affected systems unspecified. <a href="https://x.com/eastdakota/status/2128329678633287903">Prince on X</a></td>
       </tr>
-      <tr data-published="2026-12-03">
+      <tr data-published="2026-12-03" data-topics="e">
         <td><a href="https://www.paloaltonetworks.com/blog/2026/12/mythos-moment-coming-for-cryptography/">Palo Alto Networks outlines migration tools</a><small>3 Dec 2026 · Palo Alto Networks · Updated product commentary</small></td>
         <td>Palo Alto Networks describes tools for identifying cryptographic exposure and providing hybrid protection during migration. It plans to add CryptoAnalyze to that offering. <a href="https://x.com/nikesharora/status/2128372961598226908">Arora on X</a></td>
       </tr>
-      <tr data-published="2026-12-03">
+      <tr data-published="2026-12-03" data-topics="e">
         <td><a href="https://www.bloomberg.com/news/articles/2026-12-03/anthropic-apple-join-call-for-encryption-overhaul-on-ai-threat">Anthropic, Apple Join Call for Encryption Overhaul on AI Threat</a><small>3 Dec 2026 · Bloomberg</small></td>
         <td>Industry call to accelerate migration. Headline only.</td>
       </tr>
-      <tr data-published="2026-12-03">
+      <tr data-published="2026-12-03" data-topics="e s">
         <td><a href="https://blog.cloudflare.com/project-quantum-leap/">Cloudflare brings forward full post-quantum rollout</a><small>3 Dec 2026 · Cloudflare · Product roadmap</small></td>
         <td>Cloudflare moves its target from 2029 to 2027, including quantum-resistant authentication. It aims to be ready to issue the new certificate format in Q1 2027 and says those upgrades will be free.</td>
       </tr>
-      <tr data-published="2026-12-03">
+      <tr data-published="2026-12-03" data-topics="e">
         <td><a href="https://blogs.cisco.com/security/ai-just-stress-tested-post-quantum-cryptography-dont-pause-accelerate">Cisco’s timetable for quantum-safe communications</a><small>3 Dec 2026 · Cisco, Jonathan Felten</small></td>
         <td>Cisco targets quantum-safe communications across most of its core portfolio by mid-2027 and plans to launch new platforms with quantum-safe protections built in.</td>
       </tr>
-      <tr data-published="2026-12-03">
+      <tr data-published="2026-12-03" data-topics="e s">
         <td><a href="https://www.crowdstrike.com/en-us/blog/preparing-for-post-quantum-cryptography/">CrowdStrike explains how Falcon for IT supports migration planning</a><small>3 Dec 2026 · CrowdStrike, Michael Devins</small></td>
         <td>CrowdStrike says Falcon for IT helps customers find where cryptography is used, identify exposure and prioritise upgrades. The product post describes capability and gives no paid adoption figures.</td>
       </tr>
-      <tr data-published="2026-12-02">
+      <tr data-published="2026-12-03" data-topics="i g">
+        <td><a href="https://www.mas.gov.sg/news/media-releases/2026/mas-statement-in-response-to-media-queries-regarding-cybersecurity-incidents-at-fis">MAS reports separate incidents at Azalea and UOB Kay Hian</a><small>3 Dec 2026 · Monetary Authority of Singapore</small></td>
+        <td>Both firms reported theft of personal information. They said client assets were safe and no unauthorised transactions had been identified by 3 December. MAS put the financial sector on heightened alert.</td>
+      </tr>
+      <tr data-published="2026-12-02" data-topics="e p">
         <td><a href="https://www.whitehouse.gov/wp-content/uploads/2026/12/Encryption-Statement.pdf">Joint statement on AI and cryptography</a><small>2 Dec 2026 · CISA, NSA and ONCD · Joint statement</small></td>
         <td>AI labs privately disclosed findings affecting some cryptography already in use. The agencies assess no immediate, widespread threat. They give no algorithm, key size, demonstration or attribution to a foreign actor.</td>
       </tr>
-      <tr data-published="2026-12-02">
+      <tr data-published="2026-12-02" data-topics="e p">
         <td><a href="https://www.ncsc.gov.uk/news/ncsc-advises-urgent-action-on-migration-to-post-quantum-cryptography">NCSC response to the separate US advisory</a><small>2 Dec 2026 · UK NCSC</small></td>
         <td>The NCSC urged operators of critical systems to prepare immediately under its existing migration timetable.</td>
       </tr>
-      <tr data-published="2026-12-02">
+      <tr data-published="2026-12-02" data-topics="e p">
         <td><a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/">Immediate transition for US National Security Systems</a><small>2 Dec 2026 · NSA</small></td>
         <td>NSA says adversaries already collect encrypted information for later decryption. Procurement, software-signing systems and difficult-to-update hardware create identifiable migration work. The operational direction is specifically addressed to National Security Systems.</td>
       </tr>
-      <tr data-published="2026-12-02">
+      <tr data-published="2026-12-02" data-topics="e p">
         <td><a href="https://www.anthropic.com/news/joint-statement-post-quantum-cryptography">Nine companies back accelerated adoption of NIST standards</a><small>2 Dec 2026 · Industry joint statement</small></td>
         <td>The published list comprises Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI and Oracle. The commitment supports migration and provides no public demonstration of decryption.</td>
       </tr>
-      <tr data-published="2026-12-02">
+      <tr data-published="2026-12-02" data-topics="e">
         <td><a href="https://www.akamai.com/blog/security/dont-panic-post-quantum-cryptography-pqc-edition">Practitioner response from another network operator</a><small>2 Dec 2026 · Akamai</small></td>
         <td>Akamai observed more customer requests for 4096-bit RSA certificates and considered a link to the rumors possible. Its hybrid post-quantum key exchange was already enabled by default.</td>
       </tr>
-      <tr data-published="2026-12-01">
+      <tr data-published="2026-12-01" data-topics="e p">
         <td><a href="https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research">NCSC on the published research</a><small>1 Dec 2026 · UK NCSC</small></td>
         <td>On 1 December the NCSC judged the published work impractical against deployed standards. The next day it emphasized urgent preparation for critical systems and retained its January 2031 priority milestone.</td>
       </tr>
-      <tr data-published="2026-12-01">
+      <tr data-published="2026-12-01" data-topics="e s">
         <td><a href="https://blog.cloudflare.com/pq-is-still-safe/">Post-quantum cryptography is still safe</a><small>1 Dec 2026 · Cloudflare</small></td>
         <td>Cloudflare reports that 73% of human traffic reaching its network used post-quantum encryption. This establishes deployment on that connection. Additional paid traffic, enterprise wins or faster renewals would be needed to establish a financial benefit.</td>
       </tr>
-      <tr data-published="2026-11-30">
+      <tr data-published="2026-11-30" data-topics="e">
         <td><a href="https://cirg.org/statements/1/">CIRG assessment of Anthropic’s published research</a><small>30 Nov 2026 · Cryptography Incident Review Group (CIRG) · Independent technical review</small></td>
         <td>The mathematical result concerns a hypothetical quantum attack. At settings used in today’s standards it would take more computation than earlier, already impractical approaches. The reviewers support continued migration. This assessment covers the published result only.</td>
       </tr>
-      <tr data-published="2026-11-23">
+      <tr data-published="2026-11-30" data-topics="i">
+        <td><a href="https://www.canada.ca/en/global-affairs/news/2026/11/statement-by-minister-of-foreign-affairs-on-cyber-security-breach.html">Global Affairs Canada · Services restored</a><small>30 Nov 2026 · Global Affairs Canada</small></td>
+        <td>Canada reported a breach of its online export controls system. Officials learned of the breach on 25 November and restored all services on 28 November.</td>
+      </tr>
+
+      <tr data-published="2026-11-23" data-topics="a s">
         <td><a href="https://www.sec.gov/Archives/edgar/data/1713683/000110465926130801/tm2630454d2_ex99-1.htm">Definitive agreement for CrowdStrike to acquire Zscaler</a><small>23 Nov 2026 · CrowdStrike and Zscaler · SEC filing</small></td>
         <td>The proposed acquisition would add Zscaler’s network security and zero-trust products to CrowdStrike if it closes.</td>
       </tr>
-      <tr data-published="2026-11-06">
+      <tr data-published="2026-11-23" data-topics="i">
+        <td><a href="https://www.bleepingcomputer.com/news/security/south-koreas-power-giant-kepco-confirms-data-breach-impacting-15-million/">KEPCO, South Korea · Affected services suspended</a><small>23 Nov 2026 · BleepingComputer</small></td>
+        <td>Data on over 1.5 million people was exposed, including bank or card details for some customers. The breach involved customer billing and procurement systems.</td>
+      </tr>
+      <tr data-published="2026-11-20" data-topics="i">
+        <td><a href="https://www.bleepingcomputer.com/news/security/bell-canada-says-agentic-hacker-stole-enterprise-customer-data/">Bell Canada · Theft confirmed</a><small>20 Nov 2026 · BleepingComputer</small></td>
+        <td>Attackers stole enterprise customer information, including data used to order telecom circuits. Bell dated the breach to 17 November. The affected system supports business connections.</td>
+      </tr>
+      <tr data-published="2026-11-14" data-topics="i g">
+        <td><a href="https://www.channelnewsasia.com/singapore/fullerton-health-cybersecurity-data-incident-work-pass-holder-records-6551586">Fullerton Health · Exposure confirmed</a><small>14 Nov 2026 · CNA</small></td>
+        <td>About 140,000 work pass holder records were compromised. The affected records related to migrant workers in Singapore.</td>
+      </tr>
+      <tr data-published="2026-11-06" data-topics="e p g">
         <td><a href="https://www.mas.gov.sg/-/media/mas-media-library/publications/consultations/trpd/2026/p019-2026-november-2026-consultation-paper-on-quantumsafe-migration-guidance-and-timelines-for-the-f.pdf#page=6">Proposed financial-sector migration milestones</a><small>6 Nov 2026 · MAS · Consultation paper · p. 6</small></td>
         <td>MAS proposes migration plans by end-2027, critical-system migration by end-2030 and completion by end-2034. Critical information infrastructure owners, domestic systemically important banks and NETS would submit plans by 30 June 2027. Critical information infrastructure owners would migrate their designated systems by end-2029.</td>
       </tr>
-      <tr data-published="2026-10-27">
+      <tr data-published="2026-11-06" data-topics="i g">
+        <td><a href="https://www.insurance.hsbc.com.sg/content/dam/hsbc/insn/documents/adept-health-cyber-incident-website-notice.pdf#page=1">Adept Health incident affects HSBC Life customers</a><small>6 Nov 2026 · HSBC Life Singapore · PDF p. 1</small></td>
+        <td>HSBC Life said its administrator, Adept Health, confirmed exposure of personal information. An external specialist validated the fixes on 30 October. The data involved varied by person.</td>
+      </tr>
+      <tr data-published="2026-10-27" data-topics="e p">
         <td><a href="https://www.nist.gov/news-events/news/2026/10/nist-report-provides-guidelines-transition-post-quantum-cryptography">Transition to post-quantum cryptography standards</a><small>27 Oct 2026 · NIST</small></td>
         <td>The 2030, 2031 and 2035 dates refer to different US federal migration milestones. The December guidance adds urgency to an existing transition.</td>
       </tr>
-      <tr data-published="2026-10-21">
+      <tr data-published="2026-10-21" data-topics="a i">
         <td><a href="https://openai.com/index/coordinated-disclosure-of-critical-vulnerabilities/">AI-assisted discovery and coordinated disclosure</a><small>21 Oct 2026 · OpenAI</small></td>
         <td>OpenAI reports AI-assisted discovery and coordinated work with PHP maintainers and security providers on the response.</td>
       </tr>
-      <tr data-published="2026-10-21">
+      <tr data-published="2026-10-21" data-topics="a i">
         <td><a href="https://aws.amazon.com/blogs/security/amazon-threat-intelligence-identifies-php2shell-exploitation-prior-to-public-disclosure-in-madpot/">PHP2Shell activity before public disclosure</a><small>21 Oct 2026 · AWS</small></td>
         <td>AWS observed an attempted exploit against its monitored infrastructure on 17 October. Its observations do not establish successful compromise of a production system.</td>
       </tr>
-      <tr data-published="2026-10-21">
+      <tr data-published="2026-10-21" data-topics="a i">
         <td><a href="https://www.php.net/archive/2026.php#2026-10-21-5">PHP releases security fixes</a><small>21 Oct 2026 · PHP project</small></td>
         <td>PHP released fixes for two critical vulnerabilities and urged users to update.</td>
       </tr>
-      <tr data-published="2026-10-21">
+      <tr data-published="2026-10-21" data-topics="a i">
         <td><a href="https://blog.cloudflare.com/php-vulnerabilities-waf-protection/">Cloudflare deploys PHP2Shell protections</a><small>21 Oct 2026 · Cloudflare</small></td>
         <td>Cloudflare reports automatic protection for free and paid web application firewall customers and recommends patching. Deployment alone does not establish incremental revenue.</td>
       </tr>
-      <tr data-published="2026-09-28">
+      <tr data-published="2026-09-28" data-topics="e">
         <td><a href="https://www.zscaler.com/blogs/product-insights/what-s-new-zscaler-sse">Post-quantum inventory and encrypted connections</a><small>28 Sep 2026 · Zscaler</small></td>
         <td>Zscaler says customers can already see which cryptography their traffic uses. The same update describes its IPsec post-quantum pre-shared-key feature as planned for early next year.</td>
       </tr>
-      <tr data-published="2026-07-21">
+      <tr data-published="2026-07-21" data-topics="e s">
         <td><a href="https://www.paloaltonetworks.com/resources/guides/using-quantum-safe-security-ent-data-deployment-guide">Quantum-Safe Security subscription and deployment guide</a><small>21 Jul 2026 · Palo Alto Networks</small></td>
         <td>Palo Alto Networks sells a subscription to help companies find and upgrade the encryption they use. The guide does not quantify subscription uptake or revenue.</td>
       </tr>
-      <tr data-published="2026-01-30">
+      <tr data-published="2026-01-30" data-topics="e p">
         <td><a href="https://oscca.gov.cn/sca/xwdt/2026-01/30/content_1061322.shtml">State Cryptography Science Fund, second project call (Chinese)</a><small>30 Jan 2026 · China State Cryptography Administration</small></td>
         <td>The research call includes AI-assisted and quantum security evaluation of encryption. It evidences Chinese research priorities. It establishes neither an operational decryption capability nor which country leads. No reviewed source establishes independent control by an AI system.</td>
       </tr>
@@ -347,49 +663,172 @@ li::marker { color: var(--teal); font-family: var(--mono); }
   <section id="alpha" aria-labelledby="alpha-heading">
     <h3 id="alpha-heading">AlphaSense research</h3>
     <ul class="report-links">
-      <li><a href="https://research.alpha-sense.com/search?search_id=tmp-kbh9m3fsafjmv82qwlwn4&amp;sort=DATE&amp;order=DESC&amp;docid=SSRFS-00-ab524df5c0166c83e2d057248a60f066">Software: Decrypting Encryption Risk Headlines - Takeaways From Conversation with Cryptographer Professor</a><small>10 Dec 2026 · Morgan Stanley, Meta A. Marshall et al. · Broker-hosted expert discussion · pp. 1–2</small></li>
-      <li><a href="https://research.alpha-sense.com/search?search_id=tmp-kbh9m3fsafjmv82qwlwn4&amp;sort=DATE&amp;order=DESC&amp;docid=ASR-JPMR-179ef70ce5ba0577136da5f8566e331a">Post-Quantum Cryptography: Key Takeaways from a 650 Group Discussion</a><small>7 Dec 2026 · J.P. Morgan, Joseph Cardoso · Broker-hosted expert discussion</small></li>
-      <li><a href="https://research.alpha-sense.com/search?search_id=tmp-s69hpp0btmbm0mxncf3hj&amp;sort=DATE&amp;order=DESC&amp;docid=SSRFS-00-3e731d4da43775a5e99988eef81f27bf">Greater China Semiconductors: Quantum Security: Potential Faster Adoption</a><small>7 Dec 2026 · Morgan Stanley, Daniel Yen</small></li>
-      <li><a href="https://research.alpha-sense.com/search?search_id=tmp-ezua0gkv7zdker3h5m2by9&amp;sort=DATE&amp;order=DESC&amp;docid=ASR-JPMR-2a7f9ef062bca785a3cad27d47d46bd7">Netskope: ICYMI: Post Earnings Call Recap With NTSK Management</a><small>7 Dec 2026 · J.P. Morgan, Brian Essex</small></li>
-      <li><a href="https://research.alpha-sense.com/search?search_id=tmp-s69hpp0btmbm0mxncf3hj&amp;sort=DATE&amp;order=DESC&amp;docid=SSRFS-00-015d792dcc405fe909dac98c9d13cf07">Technology — No Publicly Verified Break of RSA-2048</a><small>5 Dec 2026 · Huatai Research, Purdy Ho</small></li>
-      <li><a href="https://research.alpha-sense.com/search?search_id=tmp-5c6lv4dwuv4pbj4iizmkn&amp;sort=DATE&amp;order=DESC&amp;docid=EC-1000000-0342065">NRI SecureTechnologies expert on AI and demand for security consulting</a><small>5 Dec 2026 · AlphaSense · Expert interview (conducted 15 Oct 2026)</small></li>
-      <li><a href="https://research.alpha-sense.com/search?search_id=tmp-40rrin2gcsiio5bjbx9cwo&amp;sort=DATE&amp;order=DESC&amp;docid=ASR-GSR-306bf140e12d30ca07801bc5f2647b3a">Software: Post-Quantum Cryptography Moves Up the IT Priority List</a><small>4 Dec 2026 · Goldman Sachs, Gabriela Borges et al. · p. 3</small></li>
-      <li><a href="https://research.alpha-sense.com/search?search_id=tmp-kbh9m3fsafjmv82qwlwn4&amp;sort=DATE&amp;order=DESC&amp;docid=ASR-DKI-92e64f7264bec22cec73f45a761ffba3">Cryptography</a><small>3 Dec 2026 · Deep Knowledge Investing, Gary Brode · Independent investment research</small></li>
-      <li><a href="https://research.alpha-sense.com/search?search_id=tmp-kbh9m3fsafjmv82qwlwn4&amp;sort=DATE&amp;order=DESC&amp;docid=ASR-JPMR-67917a40097c2d56293a56924d559b20">Telco Chatter: Dec 3: VOD exec committee, FCC nominee blocked, ORA QuantumShield</a><small>3 Dec 2026 · J.P. Morgan, Akhil Dattani</small></li>
-      <li><a href="https://research.alpha-sense.com/search?search_id=tmp-kbh9m3fsafjmv82qwlwn4&amp;sort=DATE&amp;order=DESC&amp;docid=SSRFS-00-90984c30737efebbaf0707c8cc06f323">Mr. Put</a><small>2 Dec 2026 · RaboResearch, Bas van Geffen</small></li>
-      <li><a href="https://research.alpha-sense.com/search?search_id=tmp-syqsh3odgd8lkr3ozrzws&amp;sort=DATE&amp;order=DESC&amp;docid=ASR-JPMR-85328f1e51ba2b6e738786fe5ec345ff">Security Software: Could AI Crack Encryption Before Quantum?</a><small>1 Dec 2026 · J.P. Morgan, Brian Essex · Posted to AlphaSense 2 Dec 2026</small></li>
-      <li><a href="https://research.alpha-sense.com/search?search_id=tmp-syqsh3odgd8lkr3ozrzws&amp;sort=DATE&amp;order=DESC&amp;docid=SSRFS-00-06823a3f23c8e832a593aef95af6eb1f">Software: Network Security More Important as Encryption Technologies Evolve</a><small>1 Dec 2026 · Morgan Stanley, Meta Marshall et al.</small></li>
-      <li><a href="https://research.alpha-sense.com/search?search_id=tmp-syqsh3odgd8lkr3ozrzws&amp;sort=DATE&amp;order=DESC&amp;docid=ASR-HSBC-18bfff3b123e58f416de78f97c44edb0">AI and cryptography: don’t panic but watch your pace: Digital Assets Pulse</a><small>1 Dec 2026 · HSBC, Daragh Maher et al.</small></li>
-      <li><a href="https://research.alpha-sense.com/search?search_id=tmp-y1svk9yxbiasqoouj9s7a&amp;sort=DATE&amp;order=DESC&amp;docid=EC-1000000-273150">Verizon security executive on cybersecurity spending</a><small>1 Dec 2026 · AlphaSense · Expert interview (conducted 17 Nov 2026)</small></li>
-      <li><a href="https://research.alpha-sense.com/search?search_id=tmp-yk4kaa9gb88uiiqqe836eb&amp;sort=DATE&amp;order=DESC&amp;docid=EC-1000000-239844">QuSecure founder on post-quantum migration</a><small>7 Nov 2026 · AlphaSense · Expert interview (conducted 9 Aug 2026)</small></li>
-      <li><a href="https://research.alpha-sense.com/search?search_id=tmp-8kk5am949z2ix1m9tdjk1&amp;sort=DATE&amp;order=DESC&amp;docid=EC-1000000-268108">Mastech Digital security executive on network segmentation</a><small>4 Nov 2026 · AlphaSense · Expert interview (conducted 2 Nov 2026)</small></li>
-      <li><a href="https://research.alpha-sense.com/search?search_id=tmp-yk4kaa9gb88uiiqqe836eb&amp;sort=DATE&amp;order=DESC&amp;docid=EC-1000000-221284">State Bank of India executive on quantum security</a><small>9 Sep 2026 · AlphaSense · Expert interview (conducted 11 Jun 2026)</small></li>
+      <li data-published="2026-12-10" data-topics="e"><a href="https://research.alpha-sense.com/search?search_id=tmp-kbh9m3fsafjmv82qwlwn4&amp;sort=DATE&amp;order=DESC&amp;docid=SSRFS-00-ab524df5c0166c83e2d057248a60f066">Software: Decrypting Encryption Risk Headlines - Takeaways From Conversation with Cryptographer Professor</a><small>10 Dec 2026 · Morgan Stanley, Meta A. Marshall et al. · Broker-hosted expert discussion · pp. 1–2</small></li>
+      <li data-published="2026-12-07" data-topics="e s"><a href="https://research.alpha-sense.com/search?search_id=tmp-kbh9m3fsafjmv82qwlwn4&amp;sort=DATE&amp;order=DESC&amp;docid=ASR-JPMR-179ef70ce5ba0577136da5f8566e331a">Post-Quantum Cryptography: Key Takeaways from a 650 Group Discussion</a><small>7 Dec 2026 · J.P. Morgan, Joseph Cardoso · Broker-hosted expert discussion</small></li>
+      <li data-published="2026-12-07" data-topics="e s"><a href="https://research.alpha-sense.com/search?search_id=tmp-s69hpp0btmbm0mxncf3hj&amp;sort=DATE&amp;order=DESC&amp;docid=SSRFS-00-3e731d4da43775a5e99988eef81f27bf">Greater China Semiconductors: Quantum Security: Potential Faster Adoption</a><small>7 Dec 2026 · Morgan Stanley, Daniel Yen</small></li>
+      <li data-published="2026-12-07" data-topics="e s"><a href="https://research.alpha-sense.com/search?search_id=tmp-ezua0gkv7zdker3h5m2by9&amp;sort=DATE&amp;order=DESC&amp;docid=ASR-JPMR-2a7f9ef062bca785a3cad27d47d46bd7">Netskope: ICYMI: Post Earnings Call Recap With NTSK Management</a><small>7 Dec 2026 · J.P. Morgan, Brian Essex</small></li>
+      <li data-published="2026-12-05" data-topics="e"><a href="https://research.alpha-sense.com/search?search_id=tmp-s69hpp0btmbm0mxncf3hj&amp;sort=DATE&amp;order=DESC&amp;docid=SSRFS-00-015d792dcc405fe909dac98c9d13cf07">Technology — No Publicly Verified Break of RSA-2048</a><small>5 Dec 2026 · Huatai Research, Purdy Ho</small></li>
+      <li data-published="2026-12-05" data-topics="a s"><a href="https://research.alpha-sense.com/search?search_id=tmp-5c6lv4dwuv4pbj4iizmkn&amp;sort=DATE&amp;order=DESC&amp;docid=EC-1000000-0342065">NRI SecureTechnologies expert on AI and demand for security consulting</a><small>5 Dec 2026 · AlphaSense · Expert interview (conducted 15 Oct 2026)</small></li>
+      <li data-published="2026-12-04" data-topics="e s"><a href="https://research.alpha-sense.com/search?search_id=tmp-40rrin2gcsiio5bjbx9cwo&amp;sort=DATE&amp;order=DESC&amp;docid=ASR-GSR-306bf140e12d30ca07801bc5f2647b3a">Software: Post-Quantum Cryptography Moves Up the IT Priority List</a><small>4 Dec 2026 · Goldman Sachs, Gabriela Borges et al. · p. 3</small></li>
+      <li data-published="2026-12-03" data-topics="e b s"><a href="https://research.alpha-sense.com/search?search_id=tmp-kbh9m3fsafjmv82qwlwn4&amp;sort=DATE&amp;order=DESC&amp;docid=ASR-DKI-92e64f7264bec22cec73f45a761ffba3">Cryptography</a><small>3 Dec 2026 · Deep Knowledge Investing, Gary Brode · Independent investment research</small></li>
+      <li data-published="2026-12-03" data-topics="e"><a href="https://research.alpha-sense.com/search?search_id=tmp-kbh9m3fsafjmv82qwlwn4&amp;sort=DATE&amp;order=DESC&amp;docid=ASR-JPMR-67917a40097c2d56293a56924d559b20">Telco Chatter: Dec 3: VOD exec committee, FCC nominee blocked, ORA QuantumShield</a><small>3 Dec 2026 · J.P. Morgan, Akhil Dattani</small></li>
+      <li data-published="2026-12-02" data-topics="e"><a href="https://research.alpha-sense.com/search?search_id=tmp-kbh9m3fsafjmv82qwlwn4&amp;sort=DATE&amp;order=DESC&amp;docid=SSRFS-00-90984c30737efebbaf0707c8cc06f323">Mr. Put</a><small>2 Dec 2026 · RaboResearch, Bas van Geffen</small></li>
+      <li data-published="2026-12-01" data-topics="e"><a href="https://research.alpha-sense.com/search?search_id=tmp-syqsh3odgd8lkr3ozrzws&amp;sort=DATE&amp;order=DESC&amp;docid=ASR-JPMR-85328f1e51ba2b6e738786fe5ec345ff">Security Software: Could AI Crack Encryption Before Quantum?</a><small>1 Dec 2026 · J.P. Morgan, Brian Essex · Posted to AlphaSense 2 Dec 2026</small></li>
+      <li data-published="2026-12-01" data-topics="e s"><a href="https://research.alpha-sense.com/search?search_id=tmp-syqsh3odgd8lkr3ozrzws&amp;sort=DATE&amp;order=DESC&amp;docid=SSRFS-00-06823a3f23c8e832a593aef95af6eb1f">Software: Network Security More Important as Encryption Technologies Evolve</a><small>1 Dec 2026 · Morgan Stanley, Meta Marshall et al.</small></li>
+      <li data-published="2026-12-01" data-topics="e b"><a href="https://research.alpha-sense.com/search?search_id=tmp-syqsh3odgd8lkr3ozrzws&amp;sort=DATE&amp;order=DESC&amp;docid=ASR-HSBC-18bfff3b123e58f416de78f97c44edb0">AI and cryptography: don’t panic but watch your pace: Digital Assets Pulse</a><small>1 Dec 2026 · HSBC, Daragh Maher et al.</small></li>
+      <li data-published="2026-12-01" data-topics="a s"><a href="https://research.alpha-sense.com/search?search_id=tmp-y1svk9yxbiasqoouj9s7a&amp;sort=DATE&amp;order=DESC&amp;docid=EC-1000000-273150">Verizon security executive on cybersecurity spending</a><small>1 Dec 2026 · AlphaSense · Expert interview (conducted 17 Nov 2026)</small></li>
+      <li data-published="2026-11-07" data-topics="e s"><a href="https://research.alpha-sense.com/search?search_id=tmp-yk4kaa9gb88uiiqqe836eb&amp;sort=DATE&amp;order=DESC&amp;docid=EC-1000000-239844">QuSecure founder on post-quantum migration</a><small>7 Nov 2026 · AlphaSense · Expert interview (conducted 9 Aug 2026)</small></li>
+      <li data-published="2026-11-04" data-topics="a s"><a href="https://research.alpha-sense.com/search?search_id=tmp-8kk5am949z2ix1m9tdjk1&amp;sort=DATE&amp;order=DESC&amp;docid=EC-1000000-268108">Mastech Digital security executive on network segmentation</a><small>4 Nov 2026 · AlphaSense · Expert interview (conducted 2 Nov 2026)</small></li>
+      <li data-published="2026-09-09" data-topics="e"><a href="https://research.alpha-sense.com/search?search_id=tmp-yk4kaa9gb88uiiqqe836eb&amp;sort=DATE&amp;order=DESC&amp;docid=EC-1000000-221284">State Bank of India executive on quantum security</a><small>9 Sep 2026 · AlphaSense · Expert interview (conducted 11 Jun 2026)</small></li>
     </ul>
   </section>
   <section id="local" aria-labelledby="local-heading">
     <h3 id="local-heading">Saved reports</h3>
     <ul class="report-links">
-      <li><a href="https://stcsg-my.sharepoint.com/personal/bloomberg_tecity_com_sg/Documents/TIMR%20Vault/C4%20Watch/2026%2012%2004%20-%20GS%20-%20CrowdStrike%20-%20C-Suite%20Meeting%20Highlights%20Sustained%20Growth%20Drivers%2C%20New%20Detail%20on%20PQC%20Impacts.pdf#page=3">CrowdStrike: C-Suite Meeting Highlights Sustained Growth Drivers, New Detail on PQC Impacts</a><small>4 Dec 2026 · Goldman Sachs · pp. 3–4</small></li>
-      <li><a href="https://stcsg-my.sharepoint.com/personal/bloomberg_tecity_com_sg/Documents/TIMR%20Vault/C4%20Watch/2026%2012%2004%20-%20MS%20-%20Cybersecurity%20Technology%20-%20Post-Quantum%20Readiness%20Comes%20Into%20Focus.pdf#page=1">Post-Quantum Readiness Comes Into Focus</a><small>4 Dec 2026 · Morgan Stanley · pp. 1–2</small></li>
-      <li><a href="https://stcsg-my.sharepoint.com/personal/bloomberg_tecity_com_sg/Documents/TIMR%20Vault/C4%20Watch/2026%2012%2003%20-%20MS%20-%20Digital%20Assets%20-%20Trust%2C%20but%20Upgrade%20-%20What%20the%20NSA%20Warning%20Means%20for%20Bitcoin.pdf#page=4">Trust, but Upgrade: What the NSA Warning Means for Bitcoin</a><small>3 Dec 2026 · Morgan Stanley · pp. 1, 3–5</small></li>
-      <li><a href="https://stcsg-my.sharepoint.com/personal/bloomberg_tecity_com_sg/Documents/TIMR%20Vault/C4%20Watch/2026%2012%2002%20-%20MS%20-%20Software%20-%20US%20Enterprise%20AI%20Survey%2C%20Early%20Adoption%20Favors%20Infrastructure%20%26%20Cybersecurity.pdf#page=3">US Enterprise AI Survey: Early Adoption Favors Infrastructure &amp; Cybersecurity</a><small>2 Dec 2026 · Morgan Stanley · pp. 1, 3</small></li>
-      <li><a href="https://stcsg-my.sharepoint.com/personal/bloomberg_tecity_com_sg/_layouts/WopiFrame.aspx?sourcedoc=%7Bee021b8f-49eb-4cfb-9fca-1791f1a0aefb%7D&amp;action=interactivepreview#page=8">Dragos expert on operational technology security</a><small>30 Nov 2026 · AlphaSense · Expert interview · pp. 4, 8</small></li>
-      <li><a href="https://stcsg-my.sharepoint.com/personal/bloomberg_tecity_com_sg/Documents/TIMR%20Vault/C4%20Watch/2026%2011%2016%20-%20MS%20-%20Software%20-%20Slow%20Drip%20Cyber%20Attacks%2C%20Endpoint%20Agents%20and%20The%20US-China%20Model%20Gap.pdf#page=1">Slow Drip Cyber Attacks, Endpoint Agents and The US-China Model Gap</a><small>16 Nov 2026 · Morgan Stanley · pp. 1–5</small></li>
-      <li><a href="https://stcsg-my.sharepoint.com/personal/bloomberg_tecity_com_sg/_layouts/WopiFrame.aspx?sourcedoc=%7B2b7caf81-372b-4cb0-82a2-ce5f92e2fd06%7D&amp;action=interactivepreview#page=2">Zscaler executive on AI and cybersecurity</a><small>11 Nov 2026 · AlphaSense · Expert interview · pp. 2–4</small></li>
-      <li><a href="https://stcsg-my.sharepoint.com/shared?listurl=https%3A%2F%2Fstcsg%2Dmy%2Esharepoint%2Ecom%2Fpersonal%2Fbloomberg%5Ftecity%5Fcom%5Fsg%2FDocuments&amp;id=%2Fpersonal%2Fbloomberg%5Ftecity%5Fcom%5Fsg%2FDocuments%2FTIMR%20Vault%2FC4%20Watch%2F2026%2010%2023%20%2D%20AlphaSense%20%2D%20Security%20Incident%20Tracker%2Exlsx&amp;parent=%2Fpersonal%2Fbloomberg%5Ftecity%5Fcom%5Fsg%2FDocuments%2FTIMR%20Vault%2FC4%20Watch">Security Incident Tracker</a><small>23 Oct 2026 · AlphaSense · Excel</small></li>
-      <li><a href="https://stcsg-my.sharepoint.com/personal/bloomberg_tecity_com_sg/Documents/TIMR%20Vault/C4%20Watch/2026%2010%2022%20-%20MS%20-%20Cyber%20Thoughts%20on%20PHP2Shell%20Incident.pdf#page=1">Cyber Thoughts on PHP2Shell Incident</a><small>22 Oct 2026 · Morgan Stanley · pp. 1–2</small></li>
-      <li><a href="https://stcsg-my.sharepoint.com/personal/bloomberg_tecity_com_sg/Documents/TIMR%20Vault/C4%20Watch/2026%2010%2015%20-%20MS%20-%20Semiconductors%20-%20Quantum%20Pure%20Plays%2C%20Who%20Leads%20the%20Race.pdf#page=73">Semiconductors – Quantum Pure Plays, Who Leads the Race</a><small>15 Oct 2026 · Morgan Stanley · pp. 73, 77</small></li>
-      <li><a href="https://stcsg-my.sharepoint.com/personal/bloomberg_tecity_com_sg/Documents/TIMR%20Vault/C4%20Watch/2026%2010%2009%20-%20Jefferies%20-%20Cyber%20Download%2C%20Identity%20Leads%20AI%20Cyber%20Spend.pdf#page=1">Cyber Download: Identity Leads AI Cyber Spend</a><small>9 Oct 2026 · Jefferies · p. 1</small></li>
-      <li><a href="https://stcsg-my.sharepoint.com/personal/bloomberg_tecity_com_sg/Documents/TIMR%20Vault/C4%20Watch/2026%2009%2028%20-%20MS%20-%20The%20DC%20Download%2C%20Cybersecurity%20Implications%20From%20Our%20AI%20and%20National%20Security%20Conference.pdf#page=1">The DC Download, Cybersecurity Implications From Our AI and National Security Conference</a><small>28 Sep 2026 · Morgan Stanley · pp. 1–3</small></li>
-      <li><a href="https://stcsg-my.sharepoint.com/personal/bloomberg_tecity_com_sg/Documents/TIMR%20Vault/C4%20Watch/2026%2009%2020%20-%20MS%20-%20Palo%20Alto%20Networks%20-%20More%20Menlo%20or%20Atherton%2C%20What%27s%20Built%20Into%20the%20Price.pdf#page=8">Palo Alto Networks – More Menlo or Atherton, What’s Built Into the Price</a><small>20 Sep 2026 · Morgan Stanley · p. 8</small></li>
-      <li><a href="https://stcsg-my.sharepoint.com/personal/bloomberg_tecity_com_sg/Documents/TIMR%20Vault/C4%20Watch/2026%2009%2008%20-%20MS%20-%20Digital%20Assets%20-%20From%20Disruption%20to%20Convergence.pdf#page=32">Digital Assets – From Disruption to Convergence</a><small>8 Sep 2026 · Morgan Stanley · p. 32</small></li>
-      <li><a href="https://stcsg-my.sharepoint.com/personal/bloomberg_tecity_com_sg/Documents/TIMR%20Vault/C4%20Watch/2026%2007%2022%20-%20JPM%20-%20Patchmageddon.pdf#page=4">Patchmageddon</a><small>22 Jul 2026 · J.P. Morgan · p. 4</small></li>
-      <li><a href="https://stcsg-my.sharepoint.com/personal/bloomberg_tecity_com_sg/Documents/TIMR%20Vault/C4%20Watch/2025%2012%2018%20-%20JPM%20-%20Security%20%26%20DevSecOps%20-%202026%20Year%20Ahead%20Outlook.pdf#page=34">Security &amp; DevSecOps: 2026 Year Ahead Outlook</a><small>18 Dec 2025 · J.P. Morgan · pp. 34–35</small></li>
-      <li><a href="https://stcsg-my.sharepoint.com/personal/bloomberg_tecity_com_sg/Documents/TIMR%20Vault/C4%20Watch/2025%2011%2018%20-%20JPM%20-%20Digital%20Future%20Under%20Threat.pdf#page=18">Digital Future Under Threat: AI, Quantum and Geopolitical Cybersecurity Risks</a><small>18 Nov 2025 · J.P. Morgan Perspectives · pp. 3–4, 18–21</small></li>
-      <li><a href="https://stcsg-my.sharepoint.com/personal/bloomberg_tecity_com_sg/Documents/TIMR%20Vault/C4%20Watch/2025%2010%2030%20-%20Cloudflare%20-%203Q%202025%20Earnings%20Call%20Transcript.pdf#page=14">Cloudflare Q3 2025 earnings call transcript</a><small>30 Oct 2025 · Cloudflare · p. 14</small></li>
+      <li data-published="2026-12-04" data-topics="e s"><a href="https://stcsg-my.sharepoint.com/personal/bloomberg_tecity_com_sg/Documents/TIMR%20Vault/C4%20Watch/2026%2012%2004%20-%20GS%20-%20CrowdStrike%20-%20C-Suite%20Meeting%20Highlights%20Sustained%20Growth%20Drivers%2C%20New%20Detail%20on%20PQC%20Impacts.pdf#page=3">CrowdStrike: C-Suite Meeting Highlights Sustained Growth Drivers, New Detail on PQC Impacts</a><small>4 Dec 2026 · Goldman Sachs · pp. 3–4</small></li>
+      <li data-published="2026-12-04" data-topics="e s"><a href="https://stcsg-my.sharepoint.com/personal/bloomberg_tecity_com_sg/Documents/TIMR%20Vault/C4%20Watch/2026%2012%2004%20-%20MS%20-%20Cybersecurity%20Technology%20-%20Post-Quantum%20Readiness%20Comes%20Into%20Focus.pdf#page=1">Post-Quantum Readiness Comes Into Focus</a><small>4 Dec 2026 · Morgan Stanley · pp. 1–2</small></li>
+      <li data-published="2026-12-03" data-topics="e b"><a href="https://stcsg-my.sharepoint.com/personal/bloomberg_tecity_com_sg/Documents/TIMR%20Vault/C4%20Watch/2026%2012%2003%20-%20MS%20-%20Digital%20Assets%20-%20Trust%2C%20but%20Upgrade%20-%20What%20the%20NSA%20Warning%20Means%20for%20Bitcoin.pdf#page=4">Trust, but Upgrade: What the NSA Warning Means for Bitcoin</a><small>3 Dec 2026 · Morgan Stanley · pp. 1, 3–5</small></li>
+      <li data-published="2026-12-02" data-topics="a s"><a href="https://stcsg-my.sharepoint.com/personal/bloomberg_tecity_com_sg/Documents/TIMR%20Vault/C4%20Watch/2026%2012%2002%20-%20MS%20-%20Software%20-%20US%20Enterprise%20AI%20Survey%2C%20Early%20Adoption%20Favors%20Infrastructure%20%26%20Cybersecurity.pdf#page=3">US Enterprise AI Survey: Early Adoption Favors Infrastructure &amp; Cybersecurity</a><small>2 Dec 2026 · Morgan Stanley · pp. 1, 3</small></li>
+      <li data-published="2026-11-30" data-topics="a"><a href="https://stcsg-my.sharepoint.com/personal/bloomberg_tecity_com_sg/_layouts/WopiFrame.aspx?sourcedoc=%7Bee021b8f-49eb-4cfb-9fca-1791f1a0aefb%7D&amp;action=interactivepreview#page=8">Dragos expert on operational technology security</a><small>30 Nov 2026 · AlphaSense · Expert interview · pp. 4, 8</small></li>
+      <li data-published="2026-11-16" data-topics="a p"><a href="https://stcsg-my.sharepoint.com/personal/bloomberg_tecity_com_sg/Documents/TIMR%20Vault/C4%20Watch/2026%2011%2016%20-%20MS%20-%20Software%20-%20Slow%20Drip%20Cyber%20Attacks%2C%20Endpoint%20Agents%20and%20The%20US-China%20Model%20Gap.pdf#page=1">Slow Drip Cyber Attacks, Endpoint Agents and The US-China Model Gap</a><small>16 Nov 2026 · Morgan Stanley · pp. 1–5</small></li>
+      <li data-published="2026-11-11" data-topics="a s"><a href="https://stcsg-my.sharepoint.com/personal/bloomberg_tecity_com_sg/_layouts/WopiFrame.aspx?sourcedoc=%7B2b7caf81-372b-4cb0-82a2-ce5f92e2fd06%7D&amp;action=interactivepreview#page=2">Zscaler executive on AI and cybersecurity</a><small>11 Nov 2026 · AlphaSense · Expert interview · pp. 2–4</small></li>
+      <li data-published="2026-10-23" data-topics="i"><a href="https://stcsg-my.sharepoint.com/shared?listurl=https%3A%2F%2Fstcsg%2Dmy%2Esharepoint%2Ecom%2Fpersonal%2Fbloomberg%5Ftecity%5Fcom%5Fsg%2FDocuments&amp;id=%2Fpersonal%2Fbloomberg%5Ftecity%5Fcom%5Fsg%2FDocuments%2FTIMR%20Vault%2FC4%20Watch%2F2026%2010%2023%20%2D%20AlphaSense%20%2D%20Security%20Incident%20Tracker%2Exlsx&amp;parent=%2Fpersonal%2Fbloomberg%5Ftecity%5Fcom%5Fsg%2FDocuments%2FTIMR%20Vault%2FC4%20Watch">Security Incident Tracker</a><small>23 Oct 2026 · AlphaSense · Excel</small></li>
+      <li data-published="2026-10-22" data-topics="a i"><a href="https://stcsg-my.sharepoint.com/personal/bloomberg_tecity_com_sg/Documents/TIMR%20Vault/C4%20Watch/2026%2010%2022%20-%20MS%20-%20Cyber%20Thoughts%20on%20PHP2Shell%20Incident.pdf#page=1">Cyber Thoughts on PHP2Shell Incident</a><small>22 Oct 2026 · Morgan Stanley · pp. 1–2</small></li>
+      <li data-published="2026-10-15" data-topics="e"><a href="https://stcsg-my.sharepoint.com/personal/bloomberg_tecity_com_sg/Documents/TIMR%20Vault/C4%20Watch/2026%2010%2015%20-%20MS%20-%20Semiconductors%20-%20Quantum%20Pure%20Plays%2C%20Who%20Leads%20the%20Race.pdf#page=73">Semiconductors – Quantum Pure Plays, Who Leads the Race</a><small>15 Oct 2026 · Morgan Stanley · pp. 73, 77</small></li>
+      <li data-published="2026-10-09" data-topics="a s"><a href="https://stcsg-my.sharepoint.com/personal/bloomberg_tecity_com_sg/Documents/TIMR%20Vault/C4%20Watch/2026%2010%2009%20-%20Jefferies%20-%20Cyber%20Download%2C%20Identity%20Leads%20AI%20Cyber%20Spend.pdf#page=1">Cyber Download: Identity Leads AI Cyber Spend</a><small>9 Oct 2026 · Jefferies · p. 1</small></li>
+      <li data-published="2026-09-28" data-topics="a p"><a href="https://stcsg-my.sharepoint.com/personal/bloomberg_tecity_com_sg/Documents/TIMR%20Vault/C4%20Watch/2026%2009%2028%20-%20MS%20-%20The%20DC%20Download%2C%20Cybersecurity%20Implications%20From%20Our%20AI%20and%20National%20Security%20Conference.pdf#page=1">The DC Download, Cybersecurity Implications From Our AI and National Security Conference</a><small>28 Sep 2026 · Morgan Stanley · pp. 1–3</small></li>
+      <li data-published="2026-09-20" data-topics="s"><a href="https://stcsg-my.sharepoint.com/personal/bloomberg_tecity_com_sg/Documents/TIMR%20Vault/C4%20Watch/2026%2009%2020%20-%20MS%20-%20Palo%20Alto%20Networks%20-%20More%20Menlo%20or%20Atherton%2C%20What%27s%20Built%20Into%20the%20Price.pdf#page=8">Palo Alto Networks – More Menlo or Atherton, What’s Built Into the Price</a><small>20 Sep 2026 · Morgan Stanley · p. 8</small></li>
+      <li data-published="2026-09-08" data-topics="e b"><a href="https://stcsg-my.sharepoint.com/personal/bloomberg_tecity_com_sg/Documents/TIMR%20Vault/C4%20Watch/2026%2009%2008%20-%20MS%20-%20Digital%20Assets%20-%20From%20Disruption%20to%20Convergence.pdf#page=32">Digital Assets – From Disruption to Convergence</a><small>8 Sep 2026 · Morgan Stanley · p. 32</small></li>
+      <li data-published="2026-07-22" data-topics="a i"><a href="https://stcsg-my.sharepoint.com/personal/bloomberg_tecity_com_sg/Documents/TIMR%20Vault/C4%20Watch/2026%2007%2022%20-%20JPM%20-%20Patchmageddon.pdf#page=4">Patchmageddon</a><small>22 Jul 2026 · J.P. Morgan · p. 4</small></li>
+      <li data-published="2025-12-18" data-topics="a s"><a href="https://stcsg-my.sharepoint.com/personal/bloomberg_tecity_com_sg/Documents/TIMR%20Vault/C4%20Watch/2025%2012%2018%20-%20JPM%20-%20Security%20%26%20DevSecOps%20-%202026%20Year%20Ahead%20Outlook.pdf#page=34">Security &amp; DevSecOps: 2026 Year Ahead Outlook</a><small>18 Dec 2025 · J.P. Morgan · pp. 34–35</small></li>
+      <li data-published="2025-11-18" data-topics="e p b"><a href="https://stcsg-my.sharepoint.com/personal/bloomberg_tecity_com_sg/Documents/TIMR%20Vault/C4%20Watch/2025%2011%2018%20-%20JPM%20-%20Digital%20Future%20Under%20Threat.pdf#page=18">Digital Future Under Threat: AI, Quantum and Geopolitical Cybersecurity Risks</a><small>18 Nov 2025 · J.P. Morgan Perspectives · pp. 3–4, 18–21</small></li>
+      <li data-published="2025-10-30" data-topics="e s"><a href="https://stcsg-my.sharepoint.com/personal/bloomberg_tecity_com_sg/Documents/TIMR%20Vault/C4%20Watch/2025%2010%2030%20-%20Cloudflare%20-%203Q%202025%20Earnings%20Call%20Transcript.pdf#page=14">Cloudflare Q3 2025 earnings call transcript</a><small>30 Oct 2025 · Cloudflare · p. 14</small></li>
     </ul>
   </section>
 </section>
 </main>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const cases = [...document.querySelectorAll('#incidents .case')];
+  const buttons = [...document.querySelectorAll('.switch button')];
+  const cutoff = Date.parse($('incidents').dataset.asOf);
+  let expanded = false;
+  buttons.forEach(b => b.dataset.region = b.textContent);
+  function showIncidents() {
+    const area = buttons.find(b => b.getAttribute('aria-pressed') === 'true').dataset.region;
+    const period = Number($('period').value);
+    const counts = {Singapore:0,Global:0,All:0};
+    let total = 0;
+    for (const item of cases) {
+      const age = (cutoff - Date.parse(item.dataset.date)) / 86400000;
+      const inPeriod = age >= 0 && (!period || age < period);
+      if (inPeriod) {counts.All++; counts[item.dataset.region]++;}
+      const match = inPeriod && (area === 'All' || item.dataset.region === area);
+      if (match) total++;
+      item.hidden = !match || (!expanded && total > 5);
+      if (item.hidden) item.open = false;
+    }
+    buttons.forEach(b => b.textContent = b.dataset.region + ' (' + counts[b.dataset.region] + ')');
+    $('no-cases').hidden = total > 0;
+    $('more').hidden = total <= 5;
+    $('more').textContent = expanded ? 'Show first five' : 'View all ' + total + ' incidents';
+    $('more').setAttribute('aria-expanded',String(expanded));
+  }
+  for (const button of buttons) button.onclick = () => {
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+    expanded = false;
+    showIncidents();
+  };
+  $('period').onchange = () => {expanded = false; showIncidents()};
+  $('more').onclick = () => {expanded = !expanded; showIncidents()};
+  const groups = [...document.querySelectorAll('.source-jumps a')].map(a => {
+    const section = $(a.hash.slice(1));
+    const rows = [...section.querySelectorAll('[data-topics]')];
+    const more = document.createElement('button');
+    more.type = 'button';
+    more.className = 'library-more';
+    section.append(more);
+    const group = {a, section, rows, more, expanded:false};
+    more.onclick = () => {
+      group.expanded = !group.expanded;
+      search();
+      if (!group.expanded) { group.visible[0].querySelector('a').focus({preventScroll:true}); section.scrollIntoView(); }
+      else group.visible[8].querySelector('a').focus();
+    };
+    if (section.id === 'online') {
+      section.classList.add('compact');
+      rows.forEach((row,i) => {
+        const [title, finding] = row.cells;
+        const peek = document.createElement('button');
+        peek.className = 'peek';
+        peek.type = 'button';
+        peek.setAttribute('aria-label','Findings for ' + title.querySelector('a').textContent);
+        finding.id = 'finding-'+i;
+        peek.setAttribute('aria-controls',finding.id);
+        title.append(peek);
+        function disclose(open) {
+          finding.hidden = !open;
+          peek.textContent = open ? '−' : '+';
+          peek.setAttribute('aria-expanded',String(open));
+        }
+        disclose(false);
+        peek.onclick = () => disclose(finding.hidden);
+      });
+    }
+    return group;
+  });
+  const normal = s => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  function search() {
+    const words = normal($('query').value).split(' ');
+    const topic = $('topic').value;
+    let total = 0;
+    for (const group of groups) {
+      const {a, section, rows, more} = group;
+      group.visible = rows.filter(row => {
+        if (topic && !row.dataset.topics.split(' ').includes(topic)) return false;
+        const text = normal([...row.querySelectorAll('a,small,td')].map(x => x.textContent).join(' '));
+        return words.every(word => text.includes(word));
+      });
+      const n = group.visible.length;
+      const shown = new Set(group.expanded ? group.visible : group.visible.slice(0,8));
+      rows.forEach(row => row.hidden = !shown.has(row));
+      more.hidden = n <= 8;
+      more.textContent = group.expanded ? 'Show first 8' : 'View all ' + n;
+      more.setAttribute('aria-expanded',String(group.expanded));
+      section.hidden = !n;
+      if (n) a.href = '#' + section.id;
+      else a.removeAttribute('href');
+      a.setAttribute('aria-disabled',String(!n));
+      a.querySelector('span').textContent = n;
+      total += n;
+    }
+    $('matches').textContent = total ? total + (total === 1 ? ' result' : ' results') : 'No matches. Clear the search or change topic.';
+  }
+  function filterSources() {
+    groups.forEach(g => g.expanded = false);
+    search();
+  }
+  $('query').oninput = $('topic').onchange = filterSources;
+  $('reset').onclick = () => { $('query').value = $('topic').value = ''; filterSources(); $('query').focus(); };
+  const nav = [...document.querySelectorAll('.masthead nav a')];
+  function highlight() {
+    const top = Math.max(0,document.querySelector('.masthead').getBoundingClientRect().bottom) + 32;
+    const active = nav.filter(a => $(a.hash.slice(1)).getBoundingClientRect().top <= top).pop() || nav[0];
+    nav.forEach(a => {
+      if (a === active) a.setAttribute('aria-current','location');
+      else a.removeAttribute('aria-current');
+      a.toggleAttribute('data-inactive',a !== active);
+    });
+  }
+  window.addEventListener('scroll',highlight,{passive:true});
+  window.addEventListener('resize',highlight);
+  window.addEventListener('load',highlight);
+  highlight();
+  showIncidents();
+  search();
+  document.querySelectorAll('.controls').forEach(c => c.hidden = false);
+})();
+</script>
 </body>
 </html>
