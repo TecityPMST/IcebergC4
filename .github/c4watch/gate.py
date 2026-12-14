@@ -115,10 +115,18 @@ def content_checks(data, sha):
             raise GateError(f"navigation target #{anchor} does not open")
 
     hrefs = [html.unescape(h) for h in re.findall(r'<a\s[^>]*href="([^"]+)"', doc)]
+    # Count rows and list items whatever attributes they carry (the page adds
+    # data-published / data-topics for search and filtering).
+    def rows(sid):
+        return len(re.findall(r"<tr\b[^>]*\bdata-published\b", section(doc, sid)))
+
+    def items(sid):
+        return len(re.findall(r"<li\b", section(doc, sid)))
+
     counts = {
-        "public_sources": section(doc, "online").count("<tr data-published"),
-        "alphasense": section(doc, "alpha").count("<li>"),
-        "saved_reports": section(doc, "local").count("<li>"),
+        "public_sources": rows("online"),
+        "alphasense": items("alpha"),
+        "saved_reports": items("local"),
         "x_links": len({h for h in hrefs if re.match(r"https://(www\.)?(x|twitter)\.com/", h)}),
         "gated_links": len([h for h in hrefs if "WopiFrame.aspx" in h and "sourcedoc=" in h]),
     }
