@@ -35,7 +35,7 @@ nav { display: flex; flex-wrap: wrap; gap: 4px; margin-inline-start: auto; }
 nav a { display: inline-flex; align-items: center; min-height: 36px; padding: 6px 12px; border-radius: 6px; color: #525252; font-size: 13px; font-weight: 500; text-decoration: none; }
 nav a:hover, nav a:focus-visible { background: #f5f5f5; color: var(--ink); }
 body:has(#assessments:target, #assessment:target, #cyber:target) nav a[href="#assessments"],
-body:has(#watch:target) nav a[href="#watch"],
+body:has(#watch:target,#spending:target) nav a[href="#watch"],
 body:has(#sources:target, #online:target, #alpha:target, #local:target) nav a[href="#sources"] { background: #f5f5f5; color: var(--ink); }
 a:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
 main { padding-bottom: 48px; }
@@ -111,9 +111,9 @@ body:not(:has(:target)) nav a[href="#assessments"]{background:var(--tint);color:
 .row{justify-content:space-between}
 .brief{background:#f3f9f7;border-color:var(--edge);padding-block:16px}
 .brief h2,.brief time,.brief li::marker{color:var(--teal)}
-.brief ul{margin:9px 0 0;padding-left:18px;font-size:14px}
+.brief ul{margin:0;padding:0;font-size:14px}
 .brief li+li{margin-top:5px}
-.brief a,.spend a,.facts a{color:var(--teal);text-underline-offset:3px}
+.brief a,.facts a{color:var(--teal);text-underline-offset:3px}
 button,select,input{color:var(--ink);font:500 14px/1.3 "Instrument Sans",system-ui,sans-serif;border:1px solid #c9d3cf;background:white;border-radius:6px;padding:8px 12px;min-height:38px;max-width:100%}
 button,select,summary{cursor:pointer}
 button:hover,button:focus-visible{background:var(--tint)}
@@ -136,12 +136,12 @@ summary small{display:block;margin-top:2px;font:13px/1.4 system-ui,sans-serif}
 .facts p:last-child{font-size:13px;color:var(--muted)}
 #more{margin-top:12px;color:var(--teal)}
 .questions th:first-child{width:24%}
-.spend-title{font-size:15px;margin:20px 0 10px}
-.spend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-.spend>div{border-top:2px solid var(--edge);padding-top:10px;font-size:14px}
-.spend strong{color:var(--teal)}
-.spend p{margin:3px 0}
-.next{background:var(--tint);padding:10px 14px;font-size:14px;border-radius:6px;margin:12px 0 0}
+.spend-title{font-size:18px;letter-spacing:-.015em;margin:24px 0 0;padding-top:16px;border-top:1px solid var(--rule)}
+.spend th:first-child{width:19%}
+.spend td:first-child a{font-weight:600}
+.spend td strong{font-weight:600;white-space:nowrap}
+.spend td{font-size:15px;line-height:1.48}
+.spend td:last-child{color:#3b514b}
 #sources{padding-top:6px}
 .search{margin:12px 0 4px}
 #query{flex:0 1 24rem;min-width:0}
@@ -151,11 +151,11 @@ output{font-size:13px;color:var(--muted)}
 .source-jumps a[aria-disabled=true]{color:var(--muted);cursor:default}
 @media(min-width:1001px){
 .masthead{position:sticky;top:0;z-index:2}
-section,.assessment-pair{scroll-margin-top:86px}
+section,.assessment-pair,#spending{scroll-margin-top:86px}
 }
 @media(max-width:1000px){
 .bar{gap:6px}.masthead nav{justify-content:flex-start}
-.case-head,summary{grid-template-columns:1.2fr 2.6fr 4fr 2fr 14px;gap:9px;padding-inline:6px}
+.case-head,summary{grid-template-columns:minmax(84px,1.35fr) 2.55fr 4fr 2fr 14px;gap:9px;padding-inline:6px}
 }
 @media(max-width:780px){
 .case-head{display:none}
@@ -165,9 +165,9 @@ summary time{grid-column:1;grid-row:1}
 summary span{grid-column:1 / -1}
 summary::after{grid-column:2;grid-row:1}
 summary small{display:block;margin-top:1px}
-.status::before{content:"At report date · ";font-weight:400}
+.status::before{content:"As reported · ";font-weight:400;color:var(--muted)}
 .facts{margin-left:3px}
-.spend{grid-template-columns:1fr;gap:10px}
+.spend-title{margin-top:16px}
 .controls{gap:6px}
 }
 @media(max-width:640px){
@@ -189,26 +189,27 @@ button,.switch button,select,input{min-height:42px}
 .search output{flex-basis:100%}
 }
 @media(max-width:355px){.masthead nav a{font-size:11px;padding-inline:2px}}
-@media print{.masthead{position:static}.controls,#more{display:none}.case,.spend>div{break-inside:avoid}}
+@media print{.masthead{position:static}.controls,#more{display:none}.case,.spend tr{break-inside:avoid}}
 
-h1{font-size:21px}
+h1{font-size:21px;text-wrap:balance}
 h2,.source-library h3{font-size:18px;text-transform:none;letter-spacing:-.015em}
 .watch-dates,.watch-dates time,time{font-size:12px;letter-spacing:.025em}
 .masthead nav a{font-size:14px}
 body .masthead nav a[href][aria-current]{background:var(--tint);color:var(--teal)}
 body .masthead nav a[href][data-inactive]:not(:hover){background:transparent;color:#454c4b}
 .brief h2,.assessment h2{font-size:14px;color:var(--teal);letter-spacing:.05em;text-transform:uppercase}
-.brief .lead{font-size:22px;line-height:1.3;letter-spacing:-.02em;font-weight:600;margin:6px 0 14px;text-wrap:balance}
-.brief ul{list-style:none;padding:0}
-.brief li{display:grid;grid-template-columns:130px 1fr}
-.assessment p,.brief ul,.questions td,.spend>div,.next,.case{font-size:15px;line-height:1.48}
+.brief .lead{font-size:22px;line-height:1.3;letter-spacing:-.02em;font-weight:600;margin:6px 0 12px;text-wrap:balance}
+.brief ul{list-style:none}
+.brief li{display:grid;grid-template-columns:132px 1fr;column-gap:4px}
+.assessment p,.brief ul,.questions td,.case{font-size:15px;line-height:1.48}
 .assessment .verdict{font-size:19px;font-weight:600;line-height:1.3;margin:0;letter-spacing:-.015em;text-wrap:balance}
 .assessment h3{font-size:15px}
 .assessment p{margin-top:2px}
+.assessment a[href="#spending"]{display:inline-block;max-width:100%}
 .maplink{color:var(--teal);font-size:14px;text-underline-offset:3px}
-.global-stats{display:flex;align-items:center;gap:6%;padding:14px 0 18px;border-bottom:1px solid var(--rule);margin-bottom:16px;font-size:14px}
-.global-stats strong{display:block;font-size:28px;color:var(--teal);line-height:1.25;font-weight:600}
-.global-stats time{margin-left:auto;text-transform:none}
+.global-stats{margin:4px 0 14px;padding-bottom:13px;border-bottom:1px solid var(--rule);color:var(--muted);font-size:14px;line-height:1.5}
+.global-stats strong{color:var(--text);font-weight:600}
+.global-stats time{font:inherit;letter-spacing:0;text-transform:none;color:inherit;white-space:nowrap}
 #incidents h3{margin:0;font-size:16px}
 .questions td:nth-child(2) strong{color:var(--teal)}
 .library-more{margin-top:10px;color:var(--teal)}
@@ -222,8 +223,7 @@ body .masthead nav a[href][data-inactive]:not(:hover){background:transparent;col
 #online.compact .peek:hover{background:var(--tint)}
 #online.compact td+td{margin:5px 0;max-width:90ch}
 @media(max-width:1000px){
-.global-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-items:start}
-.global-stats time{grid-column:1/-1;margin:0}
+summary time{font-size:11px}
 h1{font-size:18px}
 }
 @media(max-width:780px){
@@ -236,13 +236,13 @@ h1{font-size:18px}
 h1{font-size:16px}
 .masthead nav a{font-size:12px}
 .watch-dates,.watch-dates time{font-size:11px}
-.global-stats{font-size:13px;line-height:1.3}
-.global-stats strong{font-size:24px}
-.global-stats time{font-size:11px}
+.global-stats{font-size:13px;line-height:1.45}
+.spend td:first-child a{font-size:16px}
+.spend td:last-child{margin-top:4px}
 .switch{width:100%;flex-basis:100%}
 .switch button{padding-inline:3px;font-size:12px}
 #incidents .controls{width:100%}
-.status::before{content:""}
+.case summary .status{font-size:13px}
 #query,select{font-size:16px}
 }
 @media(max-width:355px){.masthead nav a{font-size:11px}}
@@ -254,7 +254,7 @@ h1{font-size:16px}
   <div class="bar">
     <div class="bar-title">
       <h1>C4 Watch | AI, Cybersecurity and Encryption Risk</h1>
-      <div class="watch-dates"><time datetime="2026-12-25" aria-label="Reviewed 25 December 2026">25 Dec 2026</time></div>
+      <div class="watch-dates"><time datetime="2026-12-28" aria-label="Reviewed 28 December 2026">28 Dec 2026</time></div>
     </div>
     <nav aria-label="Sections">
       <a href="#assessments">Assessments</a>
@@ -266,66 +266,81 @@ h1{font-size:16px}
 </header>
 <main>
 <section id="assessments" class="brief" aria-labelledby="highlights">
-  <div class="row"><h2 id="highlights">This week</h2><time datetime="2026-12-25">19–25 Dec 2026</time></div>
-  <p class="lead">NHG Health is investigating a possible link between its data breach and a vendor’s application. Meta began a messaging upgrade and BitGo set custody milestones. The investment views on upgrade costs and paid security demand still hold.</p>
+  <div class="row"><h2 id="highlights">Since Friday</h2><time datetime="2026-12-28">26–28 Dec 2026</time></div>
+  <p class="lead">Maybank Singapore’s S$50,000 daily transfer cap could delay corporate payments.</p>
   <ul>
-    <li><strong>Singapore</strong><span><a href="https://www.nhghealth.com.sg/news/CybersecurityIncidentInvolvingCustomerRelationshipManagementSystem">NHG Health</a> said on 24 December that someone accessed personal information for about 1.1 million people through its customer management system.</span></li>
-    <li><strong>Messaging</strong><span><a href="https://engineering.fb.com/2026/12/21/security/accelerating-metas-migration-to-post-quantum-cryptography/">Meta</a> began adding post-quantum protection to WhatsApp’s one-to-one messages on mobile and web.</span></li>
-    <li><strong>Custody</strong><span><a href="https://www.bitgo.com/press/bitgo-publishes-post-quantum-security-roadmap-and-sets-2027-milestones/">BitGo</a> published a 2027 roadmap and is targeting production readiness for its new signing tools in the second quarter.</span></li>
+    <li><strong>Payment timing</strong><span>The <a href="https://www.maybank2u.com.sg/en/personal/about_us/important-notices/2026/corporates-limit-adjustments.page">temporary limit</a> applies to Business Internet Banking. Larger transfers for settlements or capital calls may require branch assistance.</span></li>
+    <li><strong>AI involvement</strong><span><a href="https://www.maybank2u.com.sg/en/personal/about_us/important-notices/2026/update-temporary-unavailability-maybank2u-online-banking.page">Maybank</a> has not linked the unauthorised transfers to AI. <a href="https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-021/">Singapore Police and the Cyber Security Agency</a> reported AI use in recent breaches without naming the cases.</span></li>
   </ul>
 </section>
 <div class="assessment-pair">
   <section id="assessment" class="assessment" aria-labelledby="assessment-heading">
     <h2 id="assessment-heading">Encryption risk</h2>
-    <p class="verdict">Payment firms may have to absorb the cost of encryption upgrades if they cannot raise fees.</p>
-    <div><h3>Evidence</h3><p><a href="https://openai.com/index/joint-statement-recent-advances-cryptography/">Anthropic and OpenAI</a> said the undisclosed weaknesses leave US post-quantum standards unaffected. <a href="https://www.whitehouse.gov/wp-content/uploads/2026/12/Encryption-Statement.pdf#page=1">US agencies</a> saw no immediate, widespread threat. <a href="https://cryptography-letter.ai/">Cryptographers</a> have asked for broader model access to test for weaknesses.</p></div>
-    <div><h3>Risk</h3><p>A practical break could give the US or China an intelligence advantage or enable fraud. We found no public evidence of such a capability. Autonomous AI control remains hypothetical.</p></div>
-    <div><h3>Market implications</h3><p><a href="https://engineering.fb.com/2026/12/21/security/accelerating-metas-migration-to-post-quantum-cryptography/">Meta</a> began rolling out protection in WhatsApp. <a href="https://blog.cloudflare.com/project-quantum-leap/">Cloudflare</a> includes it at no extra cost. Watch for paid migration work and whether payment firms recover their own costs.</p></div>
+    <p class="verdict">Payment firms risk lower margins if they absorb the cost of quantum-resistant encryption.</p>
+    <div><h3>Evidence</h3><p><a href="https://corporate.visa.com/en/sites/visa-perspectives/security-trust/post-quantum-cryptography-payment-security.html">Visa</a> has worked on the transition for over five years. <a href="https://www.fiserv.com/en/insights/articles-and-blogs/cybersecurity-in-a-changing-world-building-trust-and-resilience.html">Fiserv</a> says a software update will suffice for newer Clover payment terminals.</p></div>
+    <div><h3>Risk</h3><p><a href="https://www.whitehouse.gov/wp-content/uploads/2026/12/Encryption-Statement.pdf#page=1">US agencies</a> saw no immediate, widespread threat. A practical break could expose payments and private communications. We found no public evidence of such a break.</p></div>
+    <div><h3>Market implications</h3><p><a href="https://www.sec.gov/Archives/edgar/data/1859690/000110465926138108/tm2632083d1_ex99-1.htm">Arqit</a> has won migration planning contracts. <a href="https://blog.cloudflare.com/project-quantum-leap/">Cloudflare</a> includes protection at no extra charge. Watch whether payment firms can recover extra costs through fees.</p></div>
   </section>
   <section id="cyber" class="assessment" aria-labelledby="cyber-heading">
     <h2 id="cyber-heading">Software &amp; AI-agent security</h2>
-    <p class="verdict">Security vendors could win business at the expense of other IT projects, even if total budgets stay flat.</p>
-    <div><h3>Evidence</h3><p><a href="https://www.nhghealth.com.sg/news/CybersecurityIncidentInvolvingCustomerRelationshipManagementSystem">NHG Health</a> found unauthorised access months after it occurred. It preliminarily linked the incident to a vendor application weakness. Researchers used AI to find <a href="https://openai.com/index/coordinated-disclosure-of-critical-vulnerabilities/">PHP2Shell</a> flaws. <a href="https://aws.amazon.com/blogs/security/amazon-threat-intelligence-identifies-php2shell-exploitation-prior-to-public-disclosure-in-madpot/">AWS</a> separately saw an attempt on a decoy before fixes were available. The attacker’s use of AI is unknown.</p></div>
-    <div><h3>Risk</h3><p>An agent with account access could send a payment the user only wanted to prepare. <a href="https://www.straitstimes.com/tech/ocbc-blocks-ai-agents-like-muse-from-transacting-on-users-behalf-other-banks-discourage-use">OCBC</a> restricts third-party agents such as Muse.</p></div>
-    <div><h3>Market implications</h3><p><a href="https://www.okta.com/en-se/newsroom/press-releases/okta-brings-first-class-identity-to-ai-agents-with-agent-sso/">Okta</a> includes agent sign-in in core plans. Watch whether customers buy its separate agent security subscription and spend more at renewal.</p></div>
+    <p class="verdict">Customers are paying for AI-agent security, and renewals will test how much of that spending is new.</p>
+    <div><h3>Evidence</h3><p><a href="https://ir.crowdstrike.com/static-files/ffc75777-3c66-419a-82ae-75e650c8a72a#page=3">CrowdStrike</a> said Falcon Guardian passed US$100m in annual recurring revenue after its October quarter. <a href="https://s205.q4cdn.com/566291348/files/content_files/Okta-Q3-FY27-Earnings-Call_Transcript.pdf#page=15">Okta</a> reported twice as many customers for its agent security product.</p></div>
+    <div><h3>Risk</h3><p>The <a href="https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/">Ivanti incident</a> exposed emails at some customers. Separately, an AI agent with account access could act beyond an investor’s instructions.</p></div>
+    <div><h3>Market implications</h3><p>Vendors can win business by replacing other tools. Look for <a href="#spending">higher spending at renewal</a> after allowing for discounts, additional users and displaced products.</p></div>
   </section>
 </div>
 
-<section id="incidents" aria-labelledby="incident-head" data-as-of="2026-12-25">
+<section id="incidents" aria-labelledby="incident-head" data-as-of="2026-12-28">
   <div class="row"><h2 id="incident-head">Cybersecurity incidents</h2><a class="maplink" href="https://wasithacked.com/map?window=30d">Was It Hacked? · Global map ↗</a></div>
-  <div class="global-stats">
-    <span><strong>979</strong>Mapped incidents</span><span><strong>181</strong>High or critical reports in country listings</span><span><strong>58</strong>Countries</span>
-    <time datetime="2026-12-25">Global · 30 days to 25 Dec 2026</time>
-  </div>
+  <p class="global-stats"><span><strong>936 mapped reports</strong> across 57 countries in the 30 days to <time datetime="2026-12-28">28 Dec 2026</time>. Coverage varies and reports can overlap.</span></p>
   <div class="row"><h3>Selected incidents</h3>
   <div class="controls" hidden>
-    <div class="switch" role="group" aria-label="Incident coverage"><button type="button" aria-pressed="true">Singapore</button><button type="button" aria-pressed="false">Global</button><button type="button" aria-pressed="false">All</button></div>
+    <div class="switch" role="group" aria-label="Incident coverage"><button type="button" aria-pressed="true" data-region="Singapore">Singapore</button><button type="button" aria-pressed="false" data-region="Global">Elsewhere</button><button type="button" aria-pressed="false" data-region="All">All</button></div>
     <select id="period" aria-label="Incident period"><option value="30">Last 30 days</option><option value="90">Last 90 days</option><option value="0">All dates</option></select>
   </div></div>
   <div class="case-head" aria-hidden="true"><span>Report date</span><span>Organisation</span><span>Reported impact</span><span>Status at report date</span></div>
-  <details class="case" data-region="Singapore" data-date="2026-12-24"><summary><time datetime="2026-12-24">24 Dec 2026</time><span><strong>NHG Health</strong><small>Healthcare · Customer data</small></span><span>Personal information for about 1.1 million people accessed.</span><span class="status">Investigation underway</span></summary>
-  <div class="facts"><p>NHG Health detected the access on 22 December. Preliminary findings point to three occasions in August and September and an application weakness linked to a survey vendor. Patient medical records, credit card and banking details were held separately and were not accessed.</p><p><strong>Implications</strong> · Supplier access can expose sensitive administrative data even where clinical systems are separate.</p><p>AI involvement unconfirmed · <a href="https://www.nhghealth.com.sg/news/CybersecurityIncidentInvolvingCustomerRelationshipManagementSystem">NHG Health statement</a></p></div></details>
-
-  <details class="case" data-region="Global" data-date="2026-12-22"><summary><time datetime="2026-12-22">22 Dec 2026</time><span><strong>Ivanti Cloud ITSM</strong><small>Enterprise software · Service disruption</small></span><span>Customer integration credentials were accessed. Ivanti suspended its cloud IT service management platform.</span><span class="status">Service suspended</span></summary>
-  <div class="facts"><p>The 22 December report says the service remained suspended after Ivanti detected a security incident on 20 December. The credentials could affect connected systems. The number of customers affected was not established.</p><p><strong>Implications</strong> · A provider outage can interrupt internal support while customers check for downstream compromise.</p><p>Ivanti reports AI-assisted activity · <a href="https://www.techtarget.com/news/ivanti-cloud-itsm-outage-continues-following-security-incident/886593/">Computer Weekly</a></p></div></details>
-  <details class="case" data-region="Global" data-date="2026-12-21"><summary><time datetime="2026-12-21">21 Dec 2026</time><span><strong>Fnac Darty</strong><small>France · Retail · Customer data</small></span><span>Customer contact information may have been compromised.</span><span class="status">Servers secured</span></summary>
+  <details class="case" data-region="Singapore" data-date="2026-12-28">
+  <summary><time datetime="2026-12-28">28 Dec 2026</time><span><strong>Maybank Singapore</strong><small>Banking · Unauthorised transfers</small></span><span>About 1,160 customers were affected. Of these, 138 had unauthorised transfers totalling S$227,000.</span><span class="status">Reimbursement pledged</span></summary>
+  <div class="facts"><p>Maybank detected unusual activity in individual accounts on 24 December. It restricted Maybank2u SG web banking from 25 December. Mobile banking, cards and ATMs remained available. The bank announced a temporary S$50,000 daily limit for corporate transfers through Business Internet Banking on 26 December. On 27 December it promised to reimburse customers for unauthorised transfers. MAS said on 28 December that it was following the investigation and customer assistance.</p><p><strong>Implications</strong> · Larger corporate payments could miss deadlines. The reported transfers do not measure the bank’s total cost.</p><p>AI involvement unconfirmed · <a href="https://www.maybank2u.com.sg/en/personal/about_us/important-notices/2026/corporates-limit-adjustments.page">Corporate notice</a> · <a href="https://www.maybank2u.com.sg/en/personal/about_us/important-notices/2026/update-temporary-unavailability-maybank2u-online-banking.page">Bank disclosure</a> · <a href="https://www.straitstimes.com/singapore/maybank-singapore-hit-by-cyberattack-unauthorised-fund-transfers-total-227000">MAS response via The Straits Times</a></p></div>
+</details>
+<details class="case" data-region="Singapore" data-date="2026-12-24">
+  <summary><time datetime="2026-12-24">24 Dec 2026</time><span><strong>NHG Health</strong><small>Healthcare · Personal data</small></span><span>Records for about 1.1 million people were accessed, including national ID numbers and administrative codes for chronic diseases.</span><span class="status">Investigation underway</span></summary>
+  <div class="facts"><p>NHG detected the access on 22 December. Preliminary findings point to three occasions in August and September and a possible link to a survey vendor’s application. NHG said the separate systems holding medical records, card and banking details were unaffected.</p><p><strong>Implications</strong> · Administrative records alone can reveal sensitive health information and make impersonation more convincing.</p><p>AI involvement unconfirmed · <a href="https://www.nhghealth.com.sg/news/CybersecurityIncidentInvolvingCustomerRelationshipManagementSystem">NHG Health</a></p></div>
+</details>
+<details class="case" data-region="Singapore" data-date="2026-12-23">
+  <summary><time datetime="2026-12-23">23 Dec 2026</time><span><strong>CapitaStar</strong><small>Retail rewards · Voucher redemptions</small></span><span>Some members’ contact details were accessed. CapitaStar also reported unauthorised voucher redemptions.</span><span class="status">App restored</span></summary>
+  <div class="facts"><p>CapitaStar identified the incident on 20 December and took the app offline on 21 December. By 23 December the app was back online and CapitaStar was restoring affected balances. It found no indication that card details or account credentials had been compromised.</p><p><strong>Implications</strong> · Restoring voucher balances can create a direct cost even when payment card details remain secure.</p><p>AI involvement unconfirmed · <a href="https://www.capitaland.com/en/about-capitaland/newsroom/news-releases/international/2026/december/notice-regarding-unauthorised-access-involving-capitastar-platform.html">CapitaLand</a></p></div>
+</details>
+<details class="case" data-region="Global" data-date="2026-12-23"><summary><time datetime="2026-12-23">23 Dec 2026</time><span><strong>Fidelity International</strong><small>UK · Investment platform</small></span><span>Personal information from some UK investing customers was obtained through an email platform.</span><span class="status">Customer notifications underway</span></summary>
+  <div class="facts"><p>Fidelity said it removed unauthorised access to the email platform and was contacting affected customers. It said the email platform was separate from its investment-management systems and customer money and investments remained secure. It gave no affected-customer count in its notice.</p><p><strong>Implications</strong> · The case highlights exposure in customer communications and the risk of targeted impersonation.</p><p>AI involvement unconfirmed · <a href="https://www.fidelity.co.uk/customer-communication/">Fidelity notice</a> · <a href="https://therecord.media/fidelity-uk-investment-platform-data-breach">The Record · 23 Dec</a></p></div></details>
+<details class="case" data-region="Singapore" data-date="2026-12-22">
+  <summary><time datetime="2026-12-22">22 Dec 2026</time><span><strong>UOB Kay Hian</strong><small>Brokerage · Customer data</small></span><span>The broker raised its estimate of people potentially affected from about 85,000 to 95,000.</span><span class="status">No evidence of unauthorised trades</span></summary>
+  <div class="facts"><p>After the 3 December disclosure, the broker identified additional clients through its account opening service. Its preliminary investigation found no evidence of unauthorised trades or movements of client assets.</p><p><strong>Implications</strong> · Exposure of investor information can make fraudulent account instructions more convincing even when assets remain in place.</p><p>AI involvement unconfirmed · <a href="https://links.sgx.com/FileOpen/General%20Announcement%20-%20Update%20on%20Cybersecurity%20Incident.ashx?App=Announcement&amp;FileID=916885#page=1">SGX filing · p. 1</a> · <a href="https://www.mas.gov.sg/news/media-releases/2026/mas-statement-in-response-to-media-queries-regarding-cybersecurity-incidents-at-fis">Monetary Authority of Singapore</a></p></div>
+</details>
+<details class="case" data-region="Global" data-date="2026-12-22">
+  <summary><time datetime="2026-12-22">22 Dec 2026</time><span><strong>Ivanti Cloud ITSM</strong><small>Enterprise software · Service disruption</small></span><span>Ivanti suspended its cloud service. Microsoft observed attackers retrieving selected emails from some customers’ mailboxes.</span><span class="status">Service suspended</span></summary>
+  <div class="facts"><p>Ivanti suspended the service after attackers accessed a database containing credentials for connections to customer systems. On 22 December, Microsoft reported that attackers had retrieved selected emails from some customers’ mailboxes. The number of customers affected remained unclear.</p><p><strong>Implications</strong> · A single supplier incident can expose correspondence at multiple firms, increasing the risk of fraudulent payment requests.</p><p>Microsoft assessed that the attackers used AI to automate activity · <a href="https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/">Microsoft</a> · <a href="https://www.techtarget.com/news/ivanti-cloud-itsm-outage-continues-following-security-incident/886593/">TechTarget Cybersecurity</a></p></div>
+</details>
+<details class="case" data-region="Global" data-date="2026-12-21"><summary><time datetime="2026-12-21">21 Dec 2026</time><span><strong>Fnac Darty</strong><small>France · Retail · Customer data</small></span><span>Customer contact information may have been compromised.</span><span class="status">Servers secured</span></summary>
   <div class="facts"><p>Fnac Darty disclosed the incident on 21 December. The report was published on 22 December. The company said an attacker extracted data and that it isolated and secured servers. The number affected and the date of access were not disclosed in the report.</p><p><strong>Implications</strong> · Watch for the scope of customer notifications and any operational or financial impact.</p><p>AI involvement unconfirmed · <a href="https://www.straitstimes.com/world/europe/cyberattack-targets-frances-top-electronics-retailer">AFP via The Straits Times</a></p></div></details>
-
-  <details class="case" data-region="Singapore" data-date="2026-12-20">
+<details class="case" data-region="Singapore" data-date="2026-12-20">
   <summary><time datetime="2026-12-20">20 Dec 2026</time><span><strong>Yotpo · Singapore retailers and Kmart Australia</strong><small>Retail · Shared provider</small></span><span>Customer information was downloaded for some retailers. The details involved vary by merchant.</span><span class="status">Reported contained</span></summary>
   <div class="facts"><p>Yotpo alerted Robinsons on 11 December. The breach was confirmed on 13 December. On 20 December, <a href="https://www.channelnewsasia.com/singapore/ikea-singapore-customer-data-exposed-data-breach-yotpo-6727826">IKEA Singapore</a> said it was notified on 14 December and saw no indication that payment details or passwords were affected. <a href="https://www.beyondthevines.com/pages/security-notice">Beyond The Vines</a> confirmed that its Singapore customers were affected in an 18 December update. <a href="https://www.reuters.com/legal/litigation/australian-retailer-kmart-apologises-after-customers-hit-cyberattack-2026-12-19/">Kmart Australia</a> reported on 19 December that names, email addresses and order details were accessed. <a href="https://www.yotpo.com/blog/notice-of-security-incident/">Yotpo</a> said on 14 December that the identified access had been contained. A <a href="https://www.channelnewsasia.com/singapore/pdpc-step-up-enforcement-protect-personal-data-6733296">23 December CNA report</a> covered the Singapore disclosures.</p><p><strong>Implications</strong> · Order details could make fraudulent refund requests more convincing.</p><p>AI involvement unconfirmed · <a href="https://www.channelnewsasia.com/singapore/robinsons-data-breach-loyalty-programme-yotpo-6722576">CNA on Robinsons</a></p></div>
 </details>
-  <details class="case" data-region="Global" data-date="2026-12-19"><summary><time datetime="2026-12-19">19 Dec 2026</time><span><strong>Vimo · GetInsured</strong><small>US · Health insurance · Shared provider</small></span><span>Illinois reported 63,126 customers affected. Nevada reported about 41,000.</span><span class="status">Provider says issue fixed</span></summary>
+<details class="case" data-region="Singapore" data-date="2026-12-19">
+  <summary><time datetime="2026-12-19">19 Dec 2026</time><span><strong>Seedly</strong><small>Personal finance · Financial data</small></span><span>Data accessed for some users of a former expense tracker included account balances and transaction records.</span><span class="status">Access contained</span></summary>
+  <div class="facts"><p>Seedly detected the incident on 15 December and issued a statement on 18 December. It disabled the tracker’s connections to banks and insurers and found no evidence that Seedly passwords had been compromised. CNA reported the incident on 19 December.</p><p><strong>Implications</strong> · Past transactions could help someone impersonate a bank or request a convincing but fraudulent payment.</p><p>AI involvement unconfirmed · <a href="https://seedly.sg/posts/statement-from-seedly-on-a-cybersecurity-incident/">Seedly</a> · <a href="https://www.channelnewsasia.com/singapore/seedly-data-breach-cyberattack-banking-finance-6726886">CNA</a></p></div>
+</details>
+<details class="case" data-region="Global" data-date="2026-12-19"><summary><time datetime="2026-12-19">19 Dec 2026</time><span><strong>Vimo · GetInsured</strong><small>US · Health insurance · Shared provider</small></span><span>Illinois reported 63,126 customers affected. Nevada reported about 41,000.</span><span class="status">Provider says issue fixed</span></summary>
   <div class="facts"><p>The access occurred on 10 December. AP’s report, updated 19 December Singapore time, said Vimo found that a limited subset of consumer data was exposed in both marketplaces. The states did not disclose the kinds of information involved.</p><p><strong>Implications</strong> · One technology provider can expose data across multiple public insurance marketplaces.</p><p>AI involvement unconfirmed · <a href="https://apnews.com/article/f433c78b582c13abe3d9099df4444e68">Associated Press</a></p></div></details>
-  <details class="case" data-region="Global" data-date="2026-12-19"><summary><time datetime="2026-12-19">19 Dec 2026</time><span><strong>Eurostar</strong><small>UK and Europe · Rail · Shared provider</small></span><span>A supplier app was involved in a data security incident.</span><span class="status">Investigation underway</span></summary>
+<details class="case" data-region="Global" data-date="2026-12-19"><summary><time datetime="2026-12-19">19 Dec 2026</time><span><strong>Eurostar</strong><small>UK and Europe · Rail · Shared provider</small></span><span>A supplier app was involved in a data security incident.</span><span class="status">Investigation underway</span></summary>
   <div class="facts"><p>Eurostar’s 19 December statement put the incident on 17 December and said payment details, passwords and passport information were not compromised.</p><p><strong>Implications</strong> · Watch for the final exposure count and any interruption to bookings.</p><p>AI involvement unconfirmed · <a href="https://press.eurostar.com/information-on-data-security-incident/?country=UK&amp;lang=eng">Eurostar notice</a></p></div></details>
 <details class="case" data-region="Singapore" data-date="2026-12-17">
   <summary><time datetime="2026-12-17">17 Dec 2026</time><span><strong>Drinkies.sg</strong><small>Retail · Cloud storage</small></span><span>Data was downloaded. Around 38,000 people may be affected.</span><span class="status">Scope under review</span></summary>
   <div class="facts"><p>Asia Pacific Breweries detected the incident on 4 December. It could not confirm whether the download included personal data.</p><p><strong>Implications</strong> · Watch for scams using order details or partial identity numbers.</p><p>AI involvement unconfirmed · <a href="https://www.channelnewsasia.com/singapore/drinkies-sg-data-breach-asia-pacific-breweries-6722421">CNA</a></p></div>
 </details>
-
 <details class="case" data-region="Global" data-date="2026-12-17">
-  <summary><time datetime="2026-12-17">17 Dec 2026</time><span><strong>Woolworths Group</strong><small>Australia · Retail disruption</small></span><span>Online services will remain offline through Christmas. Supply shortages have reached stores.</span><span class="status">Staged return in 2027</span></summary>
+  <summary><time datetime="2026-12-17">17 Dec 2026</time><span><strong>Woolworths Group</strong><small>Australia · Retail disruption</small></span><span>The group expected online services to stay offline through Christmas and reported supply shortages in stores.</span><span class="status">Staged return in 2027</span></summary>
   <div class="facts"><p>The 8 December attack followed a separate loyalty data breach. On 14 December the group estimated <a href="https://announcements.asx.com.au/asxpdf/20261214/pdf/077t1md67r9rgq.pdf#page=2">about A$180m in lost sales</a> for 8–13 December. This estimate excludes the rest of the holiday period. Disrupted orders and deliveries also prompted <a href="https://announcements.asx.com.au/asxpdf/20261215/pdf/077vcyp89z1rc9.pdf#page=1">Inghams</a> to withdraw its FY2027 guidance.</p><p><strong>Implications</strong> · Watch the timing of recovery, additional lost sales and the effect on margins.</p><p>AI involvement unconfirmed · <a href="https://www.woolworthsgroup.com.au/au/en/our-newsroom/media-releases/latest-news/2026/17-December-Update-on-Woolworths-Services-Australia.html">Woolworths Group</a></p></div>
 </details>
 <details class="case" data-region="Singapore" data-date="2026-12-16">
@@ -344,15 +359,14 @@ h1{font-size:16px}
   <summary><time datetime="2026-12-15">15 Dec 2026</time><span><strong>Koufu</strong><small>Food services · Vendor archive</small></span><span>A former vendor held historical customer records from the discontinued Eat app.</span><span class="status">Contained</span></summary>
   <div class="facts"><p>Koufu confirmed in December that the breach occurred in May. The archive included contact details and encrypted passwords.</p><p><strong>Implications</strong> · Check how long suppliers retain customer records after a service closes.</p><p>AI involvement unconfirmed · <a href="https://www.straitstimes.com/singapore/koufu-confirms-may-data-breach-exposing-customer-records-says-incident-fully-contained">The Straits Times</a></p></div>
 </details>
-<details class="case" data-region="Global" data-date="2026-12-15">
-  <summary><time datetime="2026-12-15">15 Dec 2026</time><span><strong>Allstate</strong><small>US · Insurance</small></span><span>Taking systems offline temporarily interrupted customer service, agent support and new business sales.</span><span class="status">Impact under review</span></summary>
-  <div class="facts"><p>Allstate detected suspicious activity from 18 November. On 15 December it said a material financial impact was unlikely based on available information.</p><p><strong>Implications</strong> · Watch sales recovery, remediation costs and any change to management’s assessment.</p><p>Allstate suspects AI involvement · <a href="https://www.sec.gov/Archives/edgar/data/899051/000089905126000166/all-20261215.htm">Allstate filing</a></p></div>
-</details>
 <details class="case" data-region="Singapore" data-date="2026-12-15">
   <summary><time datetime="2026-12-15">15 Dec 2026</time><span><strong>Changi Airport Group</strong><small>Aviation · Update on 10 Dec disclosure</small></span><span>Attackers stole booking data, including passport information, for about 1.7 million passengers.</span><span class="status">Flights unaffected</span></summary>
   <div class="facts"><p>On 15 December, <a href="https://www.channelnewsasia.com/singapore/changi-airport-group-data-breach-stolen-data-aug-1-6716391">Changi clarified</a> that the stolen data concerned some flights completed before 1 August 2026 and included no image files. The breach was announced on 10 December. Changi detected the breach on 6 December and isolated the affected systems. It reported no impact on critical airport systems or banking information.</p><p><strong>Implications</strong> · Watch for travel scams and spending on access controls for cloud systems.</p><p>AI involvement unconfirmed · <a href="https://www.changiairport.com/en/corporate/our-media-hub/newsroom/2026/cybersecurity-incident.html">Changi Airport Group</a> · <a href="https://apnews.com/article/39035cd5834fdc84438bf745aac1a262">AP</a></p></div>
 </details>
-
+<details class="case" data-region="Global" data-date="2026-12-15">
+  <summary><time datetime="2026-12-15">15 Dec 2026</time><span><strong>Allstate</strong><small>US · Insurance</small></span><span>Taking systems offline temporarily interrupted customer service, agent support and new business sales.</span><span class="status">Impact under review</span></summary>
+  <div class="facts"><p>Allstate detected suspicious activity from 18 November. On 15 December it said a material financial impact was unlikely based on available information.</p><p><strong>Implications</strong> · Watch sales recovery, remediation costs and any change to management’s assessment.</p><p>Allstate suspects AI involvement · <a href="https://www.sec.gov/Archives/edgar/data/899051/000089905126000166/all-20261215.htm">Allstate filing</a></p></div>
+</details>
 <details class="case" data-region="Global" data-date="2026-12-14">
   <summary><time datetime="2026-12-14">14 Dec 2026</time><span><strong>Athene</strong><small>US · Insurance</small></span><span>Athene suspected access to personal information. Policyholder payments continued largely as usual.</span><span class="status">Investigation ongoing</span></summary>
   <div class="facts"><p>Athene detected unauthorised activity on 9 December and took some systems offline. It reported no material impact as of 14 December.</p><p><strong>Implications</strong> · Monitor customer notifications and remediation costs separately from payment continuity.</p><p>AI involvement unconfirmed · <a href="https://www.sec.gov/Archives/edgar/data/1527469/000152746926000095/ahl-20261214.htm">Athene filing</a></p></div>
@@ -389,6 +403,10 @@ h1{font-size:16px}
   <summary><time datetime="2026-12-08">8 Dec 2026</time><span><strong>UK Department for Work and Pensions</strong><small>Government</small></span><span>The department took some online services offline. Regular benefits and pensions continued.</span><span class="status">Most services restored</span></summary>
   <div class="facts"><p>After the 26 November shutdown of some services, the department reported on 8 December that most public services were back online.</p><p><strong>Implications</strong> · Check how quickly agencies restore access and handle claims through other channels.</p><p>The department confirmed that attackers used AI tools · <a href="https://www.gov.uk/government/news/temporary-disruption-to-some-dwp-online-services">UK government</a></p></div>
 </details>
+<details class="case" data-region="Singapore" data-date="2026-12-07">
+  <summary><time datetime="2026-12-07">7 Dec 2026</time><span><strong>Azalea Investment Management</strong><small>Asset management · Data theft</small></span><span>Azalea began notifying affected Astrea retail bondholders about the exposure of personal information.</span><span class="status">Notifications underway</span></summary>
+  <div class="facts"><p>Azalea first disclosed the incident on 1 December. MAS reported on 3 December that operations continued. On 7 December Azalea said it expected to contact other affected investors by the end of the month.</p><p><strong>Implications</strong> · Watch whether notifications finish on schedule and whether anyone uses the data to impersonate investors.</p><p>AI involvement unconfirmed · <a href="https://www.azalea.com.sg/incidentupdate">Azalea</a> · <a href="https://www.mas.gov.sg/news/media-releases/2026/mas-statement-in-response-to-media-queries-regarding-cybersecurity-incidents-at-fis">Monetary Authority of Singapore</a></p></div>
+</details>
 <details class="case" data-region="Singapore" data-date="2026-12-06">
   <summary><time datetime="2026-12-06">6 Dec 2026</time><span><strong>iChange · Intraco</strong><small>Payments · Service disruption</small></span><span>Cards, wallets and remittances were suspended on 4 December. Wallets and remittances resumed.</span><span class="status">Card service still down</span></summary>
   <div class="facts"><p>Intraco confirmed unauthorised database access. Intraco had yet to establish whether customer information was accessed.</p><p><strong>Implications</strong> · Check the length of the card outage, potential fee losses and any remediation costs.</p><p>AI involvement unconfirmed · <a href="https://links.sgx.com/FileOpen/Intraco%20Cyber%20Incident%20SGX%20Announcement%2006122026%20.ashx?App=Announcement&amp;FileID=914568#page=1">Intraco</a></p></div>
@@ -400,14 +418,6 @@ h1{font-size:16px}
 <details class="case" data-region="Singapore" data-date="2026-12-03">
   <summary><time datetime="2026-12-03">3 Dec 2026</time><span><strong>Zero1</strong><small>Telecoms · Customer data</small></span><span>The mobile provider reported exposure of customer identity and contact details.</span><span class="status">Regulator investigating</span></summary>
   <div class="facts"><p>Zero1 detected the incident on 25 November and notified customers on 3 December. Affected information included NRIC numbers.</p><p><strong>Implications</strong> · Watch for identity fraud and costs associated with customer support.</p><p>AI involvement unconfirmed · <a href="https://www.straitstimes.com/singapore/mobile-service-operator-zero1-reports-data-breach-personal-information-affected">The Straits Times</a></p></div>
-</details>
-<details class="case" data-region="Singapore" data-date="2026-12-03">
-  <summary><time datetime="2026-12-03">3 Dec 2026</time><span><strong>UOB Kay Hian</strong><small>Brokerage · Data theft</small></span><span>Customer data was stolen. The firm reported client assets were safe.</span><span class="status">Operations continued</span></summary>
-  <div class="facts"><p>MAS said the broker had taken containment measures and had identified no unauthorised transactions as of 3 December.</p><p><strong>Implications</strong> · Watch for client impersonation, account recovery controls and remediation costs.</p><p>AI involvement unconfirmed · <a href="https://www.mas.gov.sg/news/media-releases/2026/mas-statement-in-response-to-media-queries-regarding-cybersecurity-incidents-at-fis">Monetary Authority of Singapore</a></p></div>
-</details>
-<details class="case" data-region="Singapore" data-date="2026-12-03">
-  <summary><time datetime="2026-12-03">3 Dec 2026</time><span><strong>Azalea Investment Management</strong><small>Asset management · Data theft</small></span><span>Customer information was stolen. The firm reported no unauthorised transactions.</span><span class="status">Client assets reported safe</span></summary>
-  <div class="facts"><p>MAS said Azalea continued to operate normally and engaged forensic experts. This was a separate incident from UOB Kay Hian.</p><p><strong>Implications</strong> · Watch for fraudulent investor instructions and changes to how payment requests are verified.</p><p>AI involvement unconfirmed · <a href="https://www.mas.gov.sg/news/media-releases/2026/mas-statement-in-response-to-media-queries-regarding-cybersecurity-incidents-at-fis">Monetary Authority of Singapore</a></p></div>
 </details>
 <details class="case" data-region="Global" data-date="2026-11-30">
   <summary><time datetime="2026-11-30">30 Nov 2026</time><span><strong>Global Affairs Canada</strong><small>Government</small></span><span>Canada reported a breach of its online export controls system.</span><span class="status">Services restored</span></summary>
@@ -436,21 +446,28 @@ h1{font-size:16px}
   <h2 id="watch-title">Watch questions</h2>
   <table class="questions" aria-labelledby="watch-title">
     <thead><tr><th scope="col">Question</th><th scope="col">Current assessment</th><th scope="col">What would change our view</th></tr></thead>
-    <tbody><tr><td><strong>Can existing encryption be broken?</strong></td><td><strong>No practical AI break shown for widely used encryption.</strong> The <a href="https://openai.com/index/joint-statement-recent-advances-cryptography/">labs</a> have not named the affected systems. <a href="https://engineering.fb.com/2026/12/21/security/accelerating-metas-migration-to-post-quantum-cryptography/">Meta’s rollout</a> documents work to upgrade its own services.</td><td>An independently verified break, an official disclosure naming affected systems or a revised threat assessment.</td></tr>
-<tr><td><strong>Who could use that capability?</strong></td><td><strong>Unknown.</strong> The <a href="https://www.whitehouse.gov/wp-content/uploads/2026/12/Encryption-Statement.pdf#page=1">US statement</a> identifies no one with that capability.</td><td>Credible attribution or documented use for espionage, coercion or fraud.</td></tr>
-<tr><td><strong>Are governments restricting access?</strong></td><td><strong>The sources reviewed show company limits on model access.</strong> <a href="https://claude.com/changelog/cyber-safeguards-cryptanalysis">Anthropic</a> set its own limits. <a href="https://cryptography-letter.ai/">Researchers</a> want narrower restrictions. <a href="https://oscca.gov.cn/sca/xwdt/2026-01/30/content_1061322.shtml">China</a> outlined research priorities.</td><td>Binding rules on model access or cryptography research and their effect on US–China competition.</td></tr>
-<tr><td><strong>Are customers paying for encryption upgrades?</strong></td><td><strong>Paid products exist. Uptake is unclear.</strong> <a href="https://www.paloaltonetworks.com/resources/guides/using-quantum-safe-security-ent-data-deployment-guide">Palo Alto Networks</a> sells a subscription. <a href="https://blog.cloudflare.com/project-quantum-leap/">Cloudflare</a> includes protection at no extra charge.</td><td>Paid migration contracts, higher renewal values or equipment orders brought forward specifically for encryption upgrades.</td></tr>
-<tr><td><strong>Can companies patch software in time?</strong></td><td><strong>Attackers can move first.</strong> <a href="https://aws.amazon.com/blogs/security/amazon-threat-intelligence-identifies-php2shell-exploitation-prior-to-public-disclosure-in-madpot/">AWS</a> saw an attempt before a patch was available. <a href="https://www.csa.gov.sg/news-events/press-releases/open-letter-from-the-commissioner-of-cybersecurity-to-leaders-of-organisations-in-singapore-on-the-cyber-threat/">Singapore’s CSA</a> raised the national alert level on 23 December and urged faster remediation.</td><td>Time from disclosure to protection and patching, and losses while systems remain exposed.</td></tr>
-<tr><td><strong>Can companies control what AI agents do?</strong></td><td><strong>Checks vary by task.</strong> <a href="https://openai.com/index/meet-skydive/">OpenAI</a> says Skydive pauses before certain actions. In one <a href="https://tech.yahoo.com/ai/chatgpt/articles/tried-openai-stunning-skydive-agent-175140873.html">editorial test</a>, it published an edit without asking for approval. <a href="https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/">Google</a> says it is rolling out allow-or-deny review for some sensitive agent actions.</td><td>Confirmed unauthorised actions, stricter rules for sensitive transactions or customers paying separately for approval and audit controls.</td></tr>
-<tr><td><strong>What would protect Bitcoin holders?</strong></td><td><strong>Moving reserves can limit public key exposure.</strong> <a href="https://www.bitgo.com/press/bitgos-quantum-risk-tools-power-wbtc-reserves-by-bit-global/">BitGo</a> said custodian BiT Global moved over 115,000 BTC backing Wrapped Bitcoin to addresses with undisclosed public keys. Its <a href="https://www.bitgo.com/press/bitgo-publishes-post-quantum-security-roadmap-and-sets-2027-milestones/">21 December roadmap</a> targets production readiness for signing tools in Q2 2027. Bitcoin’s signature rules are unchanged.</td><td>Watch for wallet support, an agreed <a href="https://github.com/bitcoin/bips/blob/master/README.mediawiki">network upgrade</a> and a plan for holders who cannot move their coins.</td></tr></tbody>
+    <tbody>
+      <tr><td><strong>Can AI break widely used encryption?</strong></td><td><strong>No practical break has been publicly demonstrated.</strong> <a href="https://openai.com/index/joint-statement-recent-advances-cryptography/">Anthropic and OpenAI</a> said their findings leave US post-quantum standards unaffected. <a href="https://engineering.fb.com/2026/12/21/security/accelerating-metas-migration-to-post-quantum-cryptography/">Meta</a> has begun upgrading WhatsApp.</td><td>Independent confirmation, disclosure of affected systems or a revised threat assessment.</td></tr>
+      <tr><td><strong>Who could use that capability?</strong></td><td><strong>Unknown.</strong> The <a href="https://www.whitehouse.gov/wp-content/uploads/2026/12/Encryption-Statement.pdf#page=1">US statement</a> names no one. A practical break could give the US or China an intelligence advantage or enable fraud. Autonomous AI control remains hypothetical.</td><td>Credible attribution or documented use for espionage, coercion or fraud.</td></tr>
+      <tr><td><strong>Are governments limiting model access?</strong></td><td><strong>The limits we found came from companies.</strong> <a href="https://claude.com/changelog/cyber-safeguards-cryptanalysis">Anthropic</a> set its own rules. <a href="https://cryptography-letter.ai/">Researchers</a> want wider access. <a href="https://oscca.gov.cn/sca/xwdt/2026-01/30/content_1061322.shtml">China</a> outlined research priorities.</td><td>Binding government limits on access or research that change the balance between the US and China.</td></tr>
+      <tr><td><strong>Are customers paying for encryption upgrades?</strong></td><td><strong>Some are paying for preparation.</strong> <a href="https://www.sec.gov/Archives/edgar/data/1859690/000110465926138108/tm2632083d1_ex99-1.htm">Arqit</a> signed three contracts in FY2026 to identify where customers use encryption. It recognised revenue on one. <a href="https://www.paloaltonetworks.com/resources/guides/using-quantum-safe-security-ent-data-deployment-guide">Palo Alto Networks</a> offers a subscription.</td><td>Repeat orders, disclosed contract values and evidence that planning leads to paid upgrades.</td></tr>
+      <tr><td><strong>Can companies patch software in time?</strong></td><td><strong>Attackers can move first.</strong> <a href="https://aws.amazon.com/blogs/security/amazon-threat-intelligence-identifies-php2shell-exploitation-prior-to-public-disclosure-in-madpot/">AWS</a> saw a PHP2Shell attempt before a fix was available. Singapore raised its alert on <a href="https://www.straitstimes.com/singapore/csa-tells-singapore-leaders-to-shore-up-cyberdefences-now-as-it-raises-alert-threat-level">21 Dec</a>. <a href="https://www.csa.gov.sg/news-events/press-releases/open-letter-from-the-commissioner-of-cybersecurity-to-leaders-of-organisations-in-singapore-on-the-cyber-threat/">CSA’s 23 Dec letter</a> urged faster patching.</td><td>Shorter delays between disclosure and protection, and fewer losses while fixes are pending.</td></tr>
+      <tr><td><strong>Can companies control what AI agents do?</strong></td><td><strong>Checks vary by task.</strong> <a href="https://openai.com/index/meet-skydive/">OpenAI</a> says Skydive pauses before certain actions. In <a href="https://tech.yahoo.com/ai/chatgpt/articles/tried-openai-stunning-skydive-agent-175140873.html">one test</a>, it published an edit without approval. <a href="https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/">Google</a> is introducing checks on sensitive actions.</td><td>Confirmed losses, tighter approval rules for payments or wider adoption of paid audit controls.</td></tr>
+      <tr><td><strong>What would protect Bitcoin holders?</strong></td><td><strong>Custody measures have limits.</strong> <a href="https://www.bitgo.com/press/bitgos-quantum-risk-tools-power-wbtc-reserves-by-bit-global/">BitGo</a> said BiT Global moved over 115,000 BTC backing Wrapped Bitcoin to reduce public key exposure. Bitcoin’s signature rules are unchanged.</td><td><a href="https://www.bitgo.com/press/bitgo-publishes-post-quantum-security-roadmap-and-sets-2027-milestones/">BitGo’s Q2 2027 signing target</a>, wallet support, an agreed <a href="https://github.com/bitcoin/bips/blob/master/README.mediawiki">network upgrade</a> and a plan for holders unable to move coins.</td></tr>
+    </tbody>
   </table>
-  <h3 class="spend-title">Cybersecurity spending</h3>
-  <div class="spend">
-    <div><strong>Product availability</strong><p><a href="https://www.zscaler.com/blogs/product-insights/new-innovations-securing-ai-agents-everywhere">Zscaler</a> added controls for AI agents. Its announcement gives no sales figures. <a href="https://www.okta.com/en-se/newsroom/press-releases/okta-brings-first-class-identity-to-ai-agents-with-agent-sso/">Okta</a> includes Agent SSO at no extra charge in core single sign-on plans.</p></div>
-    <div><strong>Usage</strong><p><a href="https://blog.cloudflare.com/pq-is-still-safe/">Cloudflare</a> reported that 73% of human traffic reaching its network used post-quantum encryption. Traffic does not measure paid upgrades.</p></div>
-    <div><strong>Reported ARR</strong><p><a href="https://www.sec.gov/Archives/edgar/data/2030781/000162828026077803/sailpointinc-20261031x991x.htm">SailPoint</a> reported over US$120m in AI-driven annual recurring revenue at 31 October. This measure of contracts across multiple products cannot isolate spending on agent security.</p></div>
-  </div>
-  <p class="next"><strong>Services</strong> · <a href="https://investor.accenture.com/~/media/Files/A/accenture-v4/investors/earnings-reports/2027/accentures-first-quarter-fiscal-2027-earnings-presentation.pdf#page=6">Accenture</a> put its FY2026 cybersecurity services business at over US$12bn. On its <a href="https://investor.accenture.com/~/media/Files/A/accenture-v4/investors/earnings-reports/2027/accenture-first-quarter-fiscal-2027-conference-call-transcript.pdf#page=14">December call</a>, management said it was too early to tell how much work would come from new budgets. Watch for larger contracts at renewal. <a href="https://www.pdpc.gov.sg/media-events/statement-on-stronger-enforcement-against-organisations-for-non-compliance-with-the-pdpa">Singapore’s PDPC</a> said on 23 December that it would step up enforcement of data protection obligations. <a href="https://arcticwolf.com/resources/press-releases/arctic-wolf-announces-intent-to-acquire-rad-security-to-help-organizations-secure-agentic-ai/">Arctic Wolf</a> agreed to acquire agent security vendor RAD Security. The deal shows vendor investment in the product category. Customer contract values were not disclosed.</p>
+  <h3 id="spending" class="spend-title">Cybersecurity spending</h3>
+  <table class="spend" aria-labelledby="spending">
+    <thead><tr><th scope="col">Company</th><th scope="col">What the company reported</th><th scope="col">What it means</th></tr></thead>
+    <tbody>
+      <tr><td><a href="https://ir.crowdstrike.com/static-files/ffc75777-3c66-419a-82ae-75e650c8a72a#page=3">CrowdStrike</a></td><td>Falcon Guardian passed <strong>US$100m</strong> in annual recurring revenue (ARR) after the October 2026 quarter.</td><td>Customers are buying agent protection. ARR alone cannot tell us how much of that spending is new.</td></tr>
+      <tr><td><a href="https://s205.q4cdn.com/566291348/files/content_files/Okta-Q3-FY27-Earnings-Call_Transcript.pdf#page=15">Okta</a></td><td>Its AI-agent customer base <strong>doubled</strong> in Q3 FY2027. <a href="https://s205.q4cdn.com/566291348/files/content_files/Okta-Q3-FY27-Earnings-Call_Transcript.pdf#page=4">One contract</a> grew about 60% with more users and products.</td><td>Okta <a href="https://www.okta.com/en-se/newsroom/press-releases/okta-brings-first-class-identity-to-ai-agents-with-agent-sso/">bundles agent sign-in</a>. Only part of a larger contract may relate to agent security.</td></tr>
+      <tr><td><a href="https://investors.paloaltonetworks.com/static-files/633a3ac1-9b2a-4ab6-b12e-ae2ad9e74006#page=12">Palo Alto Networks</a></td><td>Prisma AIRS ARR reached <strong>about US$170m</strong> in Q1 FY2027, up about 45% from the prior quarter.</td><td>Customers can redirect the firewall credits allocated to AIRS at booking to other products.</td></tr>
+      <tr><td><a href="https://www.sec.gov/Archives/edgar/data/2030781/000162828026077803/sailpointinc-20261031x991x.htm">SailPoint</a></td><td>AI-driven ARR exceeded <strong>US$120m</strong> at 31 October 2026.</td><td>The figure combines several products. It cannot isolate spending on agent security.</td></tr>
+      <tr><td><a href="https://blog.cloudflare.com/pq-is-still-safe/">Cloudflare</a></td><td>On 1 December, <strong>73%</strong> of human traffic reaching its network used post-quantum encryption.</td><td>Protection comes at <a href="https://blog.cloudflare.com/project-quantum-leap/">no extra charge</a>. Look for enterprise wins or larger renewals tied to readiness.</td></tr>
+      <tr><td><a href="https://investor.accenture.com/~/media/Files/A/accenture-v4/investors/earnings-reports/2027/accentures-first-quarter-fiscal-2027-earnings-presentation.pdf#page=6">Accenture</a></td><td>Cybersecurity services exceeded <strong>US$12bn</strong> in FY2026.</td><td><a href="https://investor.accenture.com/~/media/Files/A/accenture-v4/investors/earnings-reports/2027/accenture-first-quarter-fiscal-2027-conference-call-transcript.pdf#page=14">Management</a> expects a mix of new budgets and reallocated spending. The split remains unclear.</td></tr>
+    </tbody>
+  </table>
 </section>
 
 <section id="sources" class="source-library" aria-labelledby="sources-heading">
@@ -461,7 +478,7 @@ h1{font-size:16px}
     <button id="reset" type="button">Clear</button><output id="matches" aria-live="polite"></output>
   </div>
   <nav class="source-jumps" aria-label="Source library">
-    <a href="#online">Public sources <span>108</span></a>
+    <a href="#online">Public sources <span>131</span></a>
     <a href="#alpha">AlphaSense &amp; Third Bridge <span>29</span></a>
     <a href="#local">Saved reports <span>19</span></a>
   </nav>
@@ -471,15 +488,56 @@ h1{font-size:16px}
   <table aria-labelledby="online-heading">
     <thead><tr><th scope="col">Source</th><th scope="col">Findings</th></tr></thead>
     <tbody>
+      <tr data-published="2026-12-28" data-topics="i"><td><a href="https://wasithacked.com/map?window=30d">Global incident map</a><small>28 Dec 2026 · Was It Hacked? · Accessed</small></td><td>At 15:04 SGT the tracker mapped 936 of 1,018 reports across 57 countries. It could not place 82. Country listings included 166 high or critical reports. Listings can overlap and include unconfirmed reports.</td></tr>
+      <tr data-published="2026-12-28" data-topics="g i p"><td><a href="https://www.straitstimes.com/singapore/maybank-singapore-hit-by-cyberattack-unauthorised-fund-transfers-total-227000">MAS follows up on Maybank’s investigation</a><small>28 Dec 2026 · The Straits Times · Updated</small></td><td>MAS said it was following the investigation, steps to contain and remediate the incident, and assistance for customers.</td></tr>
+      <tr data-published="2026-12-28" data-topics="i g">
+        <td><a href="https://wasithacked.com/map?window=30d&amp;country=SG#incidents">Singapore reports on the global map</a><small>28 Dec 2026 · Was It Hacked? · Accessed</small></td>
+        <td>The map listed National Healthcare Group and NHG Health separately on 24 December, each with 1.1 million records. The 15:04 SGT snapshot did not list Maybank. C4 counts one NHG case and uses direct disclosures for Maybank.</td>
+      </tr>
+      <tr data-published="2026-12-28" data-topics="i">
+        <td><a href="https://www.fidelity.co.uk/customer-communication/">Fidelity describes the scope of the UK data exposure</a><small>28 Dec 2026 · Fidelity International · Accessed</small></td>
+        <td>Fidelity said it removed unauthorised access to an email platform and that money and investments remained secure. The notice is undated. The incident was reported on 23 December.</td>
+      </tr>
+      <tr data-published="2026-12-27" data-topics="g i"><td><a href="https://www.maybank2u.com.sg/en/personal/about_us/important-notices/2026/update-temporary-unavailability-maybank2u-online-banking.page">Maybank Singapore discloses unauthorised transfers</a><small>27 Dec 2026 · Maybank Singapore</small></td><td>About 1,160 customers experienced unauthorised activity, including 138 with transfers totalling S$227,000. The bank pledged reimbursement for the unauthorised transfers.</td></tr>
+      <tr data-published="2026-12-27" data-topics="g i a p"><td><a href="https://www.channelnewsasia.com/singapore/data-breaches-singapore-involved-ai-enabled-tools-including-aofs-spf-csa-6738081">Which breaches involved AI remains undisclosed</a><small>27 Dec 2026 · CNA</small></td><td>Authorities said AI-enabled tools were used in recent breaches. They did not name the cases that involved the tools.</td></tr>
+      <tr data-published="2026-12-27" data-topics="g a i p">
+        <td><a href="https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-021/">Joint advisory confirms AI use in recent Singapore breaches</a><small>27 Dec 2026 · Singapore Police Force and Cyber Security Agency of Singapore</small></td>
+        <td>The <a href="https://www.police.gov.sg/media-hub/news/2026/12/20261227_joint_advisory_by_the_singapore_police_force_spf_and_the_cyber_security_agency_of_singapore_csa_on_investigations_into_the_cyberattacks_in_singapore_including_the_use_of_agentic_offensive_frameworks_such_as_artex">police statement</a> reports the use of AI-enabled tools. It does not identify the affected organisations or link the activity to Maybank.</td>
+      </tr>
+      <tr data-published="2026-12-26" data-topics="i g">
+        <td><a href="https://www.maybank2u.com.sg/en/personal/about_us/important-notices/2026/corporates-limit-adjustments.page">Maybank sets a temporary daily limit for corporate transfers</a><small>26 Dec 2026 · Maybank Singapore</small></td>
+        <td>The S$50,000 daily online limit applies to corporate customers using Business Internet Banking. Branch assistance for larger transfers depends on opening hours and services at each branch.</td>
+      </tr>
       <tr data-published="2026-12-25" data-topics="i"><td><a href="https://wasithacked.com/map?window=30d">Global incident map</a><small>25 Dec 2026 · Was It Hacked? · Accessed</small></td><td>The 30-day view updated at 09:59 SGT showed 979 mapped incidents across 58 countries, 181 high or critical reports across country listings and 83 reports without a location out of 1,062 worldwide reports. The site’s coverage varies and country listings can overlap.</td></tr>
-      <tr data-published="2026-12-24" data-topics="i g a"><td><a href="https://www.nhghealth.com.sg/news/CybersecurityIncidentInvolvingCustomerRelationshipManagementSystem">NHG Health reports unauthorised access to its customer management system</a><small>24 Dec 2026 · NHG Health</small></td><td>Detected on 22 December. Personal information for about 1.1 million people was accessed. A link to a vendor application weakness is preliminary. Medical records and financial details were held separately and were not accessed.</td></tr>
+      <tr data-published="2026-12-24" data-topics="i g a"><td><a href="https://www.nhghealth.com.sg/news/CybersecurityIncidentInvolvingCustomerRelationshipManagementSystem">NHG Health reports unauthorised access to its customer management system</a><small>24 Dec 2026 · NHG Health</small></td><td>NHG detected access on 22 December involving about 1.1 million people. Information included national ID numbers and administrative codes for chronic diseases. Separate medical records and financial details were unaffected.</td></tr>
       <tr data-published="2026-12-23" data-topics="g a p"><td><a href="https://www.csa.gov.sg/news-events/press-releases/open-letter-from-the-commissioner-of-cybersecurity-to-leaders-of-organisations-in-singapore-on-the-cyber-threat/">National Cyber Threat Alert Level rises to heightened</a><small>23 Dec 2026 · Cyber Security Agency of Singapore</small></td><td>The Commissioner urged faster patching and continuous oversight by boards and CEOs. CSA’s sector-wide assessment does not attribute individual incidents to AI.</td></tr>
       <tr data-published="2026-12-23" data-topics="g p"><td><a href="https://www.pdpc.gov.sg/media-events/statement-on-stronger-enforcement-against-organisations-for-non-compliance-with-the-pdpa">PDPC announces stronger data protection enforcement</a><small>23 Dec 2026 · Personal Data Protection Commission</small></td><td>After a surge in incidents, PDPC said it would step up enforcement against organisations that fail to meet obligations under the Personal Data Protection Act.</td></tr>
-      <tr data-published="2026-12-22" data-topics="i a"><td><a href="https://www.techtarget.com/news/ivanti-cloud-itsm-outage-continues-following-security-incident/886593/">Ivanti Cloud ITSM remains suspended after security incident</a><small>22 Dec 2026 · Computer Weekly</small></td><td>The report says a database containing customer integration credentials was accessed. Ivanti suspended the cloud platform.</td></tr>
+      <tr data-published="2026-12-23" data-topics="i"><td><a href="https://therecord.media/fidelity-uk-investment-platform-data-breach">Fidelity International discloses UK customer data exposure</a><small>23 Dec 2026 · The Record</small></td><td>Fidelity said information was obtained through its customer email platform, which was separate from investment systems. The notice did not give an affected-customer count.</td></tr>
+      <tr data-published="2026-12-23" data-topics="g i">
+        <td><a href="https://www.capitaland.com/en/about-capitaland/newsroom/news-releases/international/2026/december/notice-regarding-unauthorised-access-involving-capitastar-platform.html">CapitaStar restores its app after unauthorised access</a><small>23 Dec 2026 · CapitaLand</small></td>
+        <td>Some contact details were accessed. Unauthorised voucher redemptions also occurred. CapitaStar said it was restoring balances and had found no indication of compromised payment cards or account credentials.</td>
+      </tr>
+      <tr data-published="2026-12-23" data-topics="a g p">
+        <td><a href="https://www.straitstimes.com/singapore/csa-tells-singapore-leaders-to-shore-up-cyberdefences-now-as-it-raises-alert-threat-level">CSA clarifies when Singapore raised its cyber threat alert</a><small>23 Dec 2026 · The Straits Times</small></td>
+        <td>CSA told the newspaper that it raised the alert on 21 December. The Commissioner’s public letter followed on 23 December.</td>
+      </tr>
+      <tr data-published="2026-12-23" data-topics="g i p">
+        <td><a href="https://www.channelnewsasia.com/singapore/pdpc-step-up-enforcement-protect-personal-data-6733296">Singapore steps up enforcement after a series of breaches</a><small>23 Dec 2026 · CNA</small></td>
+        <td>Reporting on the Singapore data breaches and enforcement response includes the impact on retailers using a shared service provider.</td>
+      </tr>
+      <tr data-published="2026-12-22" data-topics="i a"><td><a href="https://www.techtarget.com/news/ivanti-cloud-itsm-outage-continues-following-security-incident/886593/">Ivanti Cloud ITSM remains suspended after security incident</a><small>22 Dec 2026 · TechTarget Cybersecurity</small></td><td>The report says a database containing customer integration credentials was accessed. Ivanti suspended the cloud platform.</td></tr>
       <tr data-published="2026-12-22" data-topics="i"><td><a href="https://www.straitstimes.com/world/europe/cyberattack-targets-frances-top-electronics-retailer">Fnac Darty discloses a cyberattack affecting its customer database</a><small>22 Dec 2026 · AFP via The Straits Times</small></td><td>The retailer disclosed the attack on 21 December. Contact details may have been compromised. It did not give a count of people potentially affected.</td></tr>
       <tr data-published="2026-12-22" data-topics="a">
         <td><a href="https://deploymentsafety.openai.com/gpt-6-1-terra/introducing-skydive">How OpenAI tested responses to messages from other agents</a><small>22 Dec 2026 · OpenAI · GPT-6.1 Terra system card §7.5.1 · Accessed</small></td>
         <td>In a controlled evaluation, the model carried out the specified unauthorised action in 11 of 80 trials. This test does not measure how often Skydive users experience an incident.</td>
+      </tr>
+      <tr data-published="2026-12-22" data-topics="g i">
+        <td><a href="https://links.sgx.com/FileOpen/General%20Announcement%20-%20Update%20on%20Cybersecurity%20Incident.ashx?App=Announcement&amp;FileID=916885#page=1">UOB Kay Hian revises the number of people potentially affected</a><small>22 Dec 2026 · UOB Kay Hian · SGX filing · p. 1</small></td>
+        <td>The broker increased the estimate from approximately 85,000 to 95,000. Its preliminary investigation found no evidence of unauthorised trading or movement of client assets.</td>
+      </tr>
+      <tr data-published="2026-12-22" data-topics="a i">
+        <td><a href="https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/">Microsoft observes access to customer email in the Ivanti incident</a><small>22 Dec 2026 · Microsoft Threat Intelligence</small></td>
+        <td>Microsoft saw selected messages retrieved from some customers’ mailboxes. It assesses that the attackers used an AI framework to automate activity.</td>
       </tr>
       <tr data-published="2026-12-21" data-topics="e"><td><a href="https://engineering.fb.com/2026/12/21/security/accelerating-metas-migration-to-post-quantum-cryptography/">Meta accelerates migration and begins WhatsApp rollout</a><small>21 Dec 2026 · Meta Engineering</small></td><td>Meta says it has begun adding hybrid post-quantum protection to one-to-one messages on mobile and web. More surfaces and platforms are planned for the first half of 2027.</td></tr>
       <tr data-published="2026-12-21" data-topics="e b"><td><a href="https://www.bitgo.com/press/bitgo-publishes-post-quantum-security-roadmap-and-sets-2027-milestones/">BitGo publishes 2027 custody security milestones</a><small>21 Dec 2026 · BitGo</small></td><td>BitGo targets Q2 2027 production readiness for its new signing tools. Wallet support depends on adoption by individual networks.</td></tr>
@@ -496,6 +554,10 @@ h1{font-size:16px}
         <td><a href="https://www.axios.com/2026/12/19/openai-skydive-security-nightmare">Skydive’s safeguards vary across banking and shopping tasks</a><small>19 Dec 2026 · Axios</small></td>
         <td>In one test, the user had to log in and submit the transfer. A colleague was able to send money with the agent. The tests do not establish a failure rate.</td>
       </tr>
+      <tr data-published="2026-12-19" data-topics="i g">
+        <td><a href="https://www.channelnewsasia.com/singapore/seedly-data-breach-cyberattack-banking-finance-6726886">Seedly reports exposure of financial information</a><small>19 Dec 2026 · CNA</small></td>
+        <td>CNA dates the company’s statement to 18 December and reports that the exposure varied across users of a former expense tracker.</td>
+      </tr>
       <tr data-published="2026-12-18" data-topics="i g"><td><a href="https://www.beyondthevines.com/pages/security-notice">Beyond The Vines confirms Yotpo breach affected Singapore customers</a><small>18 Dec 2026 · Beyond The Vines · Updated</small></td><td>The retailer notified the PDPC and began contacting affected customers. Other market storefronts had no identified affected customers as of this notice.</td></tr>
       <tr data-published="2026-12-18" data-topics="i">
         <td><a href="https://wasithacked.com/map?window=30d">Global incident map</a><small>18 Dec 2026 · Was It Hacked? · Accessed</small></td>
@@ -508,6 +570,10 @@ h1{font-size:16px}
       <tr data-published="2026-12-18" data-topics="a">
         <td><a href="https://openai.com/index/meet-skydive/">Skydive brings computer use to the ChatGPT desktop app</a><small>18 Dec 2026 · OpenAI · Updated</small></td>
         <td>First announced on 14 December and extended to Windows on 18 December. OpenAI says users can interrupt the agent and that it pauses for review before certain actions.</td>
+      </tr>
+      <tr data-published="2026-12-18" data-topics="i g">
+        <td><a href="https://seedly.sg/posts/statement-from-seedly-on-a-cybersecurity-incident/">Seedly discloses access to linked financial data</a><small>18 Dec 2026 · Seedly</small></td>
+        <td>Some former users of its expense tracker had account details and transaction records exposed. Seedly says it disabled the connections to financial institutions and contained the incident.</td>
       </tr>
       <tr data-published="2026-12-17" data-topics="s">
         <td><a href="https://investor.accenture.com/~/media/Files/A/accenture-v4/investors/earnings-reports/2027/accenture-first-quarter-fiscal-2027-conference-call-transcript.pdf#page=14">Accenture discusses how clients fund cybersecurity work</a><small>17 Dec 2026 · Accenture · Q1 FY2027 earnings call · p. 14</small></td>
@@ -528,6 +594,10 @@ h1{font-size:16px}
       <tr data-published="2026-12-17" data-topics="i g">
         <td><a href="https://www.channelnewsasia.com/singapore/robinsons-data-breach-loyalty-programme-yotpo-6722576">Robinsons reports a breach at loyalty provider Yotpo</a><small>17 Dec 2026 · CNA</small></td>
         <td>Names, contact details and order information may have been exposed. Robinsons said financial data was unaffected.</td>
+      </tr>
+      <tr data-published="2026-12-17" data-topics="e s">
+        <td><a href="https://www.sec.gov/Archives/edgar/data/1859690/000110465926138108/tm2632083d1_ex99-1.htm">Arqit signs three contracts for encryption inventories</a><small>17 Dec 2026 · Arqit · FY2026 results filed with the SEC</small></td>
+        <td>Arqit signed three Encryption Intelligence contracts in the second half of FY2026 and recognised revenue on one. Its US$990,000 of total FY2026 revenue covers all products. The company did not disclose the value of these contracts separately.</td>
       </tr>
       <tr data-published="2026-12-16" data-topics="e b">
         <td><a href="https://www.bitgo.com/press/bitgos-quantum-risk-tools-power-wbtc-reserves-by-bit-global/">BiT Global moves reserves backing Wrapped Bitcoin</a><small>16 Dec 2026 · BitGo</small></td>
@@ -618,6 +688,10 @@ h1{font-size:16px}
         <td><a href="https://blog.cloudflare.com/pq-your-domain/">Cloudflare outlines an interim certificate upgrade</a><small>11 Dec 2026 · Cloudflare</small></td>
         <td>Cloudflare plans to replace over 100 million certificates by 15 January 2027. The interim P-384 certificates still use classical cryptography. Customers managing their own certificates may have separate work.</td>
       </tr>
+      <tr data-published="2026-12-11" data-topics="e s">
+        <td><a href="https://www.fiserv.com/en/insights/articles-and-blogs/cybersecurity-in-a-changing-world-building-trust-and-resilience.html">Fiserv outlines upgrade options for Clover payment terminals</a><small>11 Dec 2026 · Fiserv</small></td>
+        <td>Fiserv says it can update newer terminals through software and prioritise security within its technology budget. Its broader investment covers several programmes. It gives no separate cost for post-quantum migration.</td>
+      </tr>
       <tr data-published="2026-12-10" data-topics="e p">
         <td><a href="https://homeland.house.gov/wp-content/uploads/2026/12/2026-12-10-CIP-HRG-Testimony.pdf#page=28">House hearing publishes testimony on AI and encryption risks</a><small>10 Dec 2026 · US House Homeland Security Committee · Written testimony · PDF p. 28</small></td>
         <td>Armadin policy chief Stacy O’Mara urged organizations to plan, fund and begin migration to quantum-resistant standards. She cited the existing US government assessment on near-term risk.</td>
@@ -670,6 +744,10 @@ h1{font-size:16px}
         <td><a href="https://www.gov.uk/government/news/temporary-disruption-to-some-dwp-online-services">UK Department for Work and Pensions · Most services restored</a><small>8 Dec 2026 · UK government</small></td>
         <td>The department took some online services offline. Regular benefits and pensions continued. After the 26 November shutdown of some services, the department reported on 8 December that most public services were back online.</td>
       </tr>
+      <tr data-published="2026-12-07" data-topics="i g">
+        <td><a href="https://www.azalea.com.sg/incidentupdate">Azalea begins notifying affected Astrea retail bondholders</a><small>7 Dec 2026 · Azalea Investment Management</small></td>
+        <td>Azalea began contacting affected retail bondholders on 7 December. It expected to contact other affected investors by the end of December.</td>
+      </tr>
       <tr data-published="2026-12-06" data-topics="i g">
         <td><a href="https://links.sgx.com/FileOpen/Intraco%20Cyber%20Incident%20SGX%20Announcement%2006122026%20.ashx?App=Announcement&amp;FileID=914568#page=1">iChange suspends services after unauthorised access</a><small>6 Dec 2026 · Intraco · SGX filing · PDF p. 1</small></td>
         <td>Intraco reported that wallet access and remittances had resumed. Card services were still being restored. Investigators were checking whether customer information had been accessed.</td>
@@ -709,6 +787,10 @@ h1{font-size:16px}
       <tr data-published="2026-12-04" data-topics="i">
         <td><a href="https://www.woolworthsgroup.com.au/au/en/our-newsroom/media-releases/latest-news/2026/4-december-cyber-security-update.html">Woolworths Australia · Access restricted</a><small>4 Dec 2026 · Woolworths Group</small></td>
         <td>The affected loyalty database held about 14 million records. The number stolen was unclear. Woolworths restricted access to the Everyday Rewards app and website to protect customers and points balances.</td>
+      </tr>
+      <tr data-published="2026-12-04" data-topics="e s">
+        <td><a href="https://corporate.visa.com/en/sites/visa-perspectives/security-trust/post-quantum-cryptography-payment-security.html">Visa outlines its work on quantum-resistant payment security</a><small>4 Dec 2026 · Visa</small></td>
+        <td>Visa says a dedicated team has worked on its migration for more than five years. The programme predates the latest public warning. No separate margin estimate was given.</td>
       </tr>
       <tr data-published="2026-12-03" data-topics="e p">
         <td><a href="https://homeland.house.gov/2026/12/03/media-advisory-ogles-announces-hearing-to-assess-us-resilience-against-ai-threats-encryption-risks-and-major-it-failures/">US House schedules a hearing on AI and encryption risks</a><small>3 Dec 2026 · US House Homeland Security Committee · Hearing notice</small></td>
@@ -778,6 +860,10 @@ h1{font-size:16px}
         <td><a href="https://blog.cloudflare.com/pq-is-still-safe/">Post-quantum cryptography is still safe</a><small>1 Dec 2026 · Cloudflare</small></td>
         <td>Cloudflare reports that 73% of human traffic reaching its network used post-quantum encryption. This establishes deployment on that connection. Additional paid traffic, enterprise wins or faster renewals would be needed to establish a financial benefit.</td>
       </tr>
+      <tr data-published="2026-12-01" data-topics="a s">
+        <td><a href="https://s205.q4cdn.com/566291348/files/content_files/Okta-Q3-FY27-Earnings-Call_Transcript.pdf#page=15">Okta reports a doubling of customers for AI-agent deals</a><small>1 Dec 2026 · Okta · Q3 FY2027 earnings call · pp. 4, 15</small></td>
+        <td>Management said the customer base for agent deals doubled. A roughly 60% increase in one annual contract also included more users and several products. The increase cannot be attributed entirely to agent security.</td>
+      </tr>
       <tr data-published="2026-11-30" data-topics="e">
         <td><a href="https://cirg.org/statements/1/">CIRG assessment of Anthropic’s published research</a><small>30 Nov 2026 · Cryptography Incident Review Group (CIRG) · Independent technical review</small></td>
         <td>The mathematical result concerns a hypothetical quantum attack. At settings used in today’s standards it would take more computation than earlier, already impractical approaches. The reviewers support continued migration. This assessment covers the published result only.</td>
@@ -786,7 +872,6 @@ h1{font-size:16px}
         <td><a href="https://www.canada.ca/en/global-affairs/news/2026/11/statement-by-minister-of-foreign-affairs-on-cyber-security-breach.html">Global Affairs Canada · Services restored</a><small>30 Nov 2026 · Global Affairs Canada</small></td>
         <td>Canada reported a breach of its online export controls system. Officials learned of the breach on 25 November and restored all services on 28 November.</td>
       </tr>
-
       <tr data-published="2026-11-23" data-topics="a s">
         <td><a href="https://www.sec.gov/Archives/edgar/data/1713683/000110465926130801/tm2630454d2_ex99-1.htm">Definitive agreement for CrowdStrike to acquire Zscaler</a><small>23 Nov 2026 · CrowdStrike and Zscaler · SEC filing</small></td>
         <td>The proposed acquisition would add Zscaler’s network security and zero-trust products to CrowdStrike if it closes.</td>
@@ -799,9 +884,17 @@ h1{font-size:16px}
         <td><a href="https://www.justice.gov/usao-dc/pr/united-states-files-action-recover-more-1-billion-cryptocurrency-assets-related-north">US seeks forfeiture of assets linked to the Binance theft</a><small>23 Nov 2026 · US Department of Justice</small></td>
         <td>The department announced proceedings over more than US$1.1bn linked to the October theft. Filing for forfeiture does not establish that customers have recovered their funds.</td>
       </tr>
+      <tr data-published="2026-11-23" data-topics="a s">
+        <td><a href="https://ir.crowdstrike.com/static-files/ffc75777-3c66-419a-82ae-75e650c8a72a#page=3">Falcon Guardian passes US$100m in annual recurring revenue</a><small>23 Nov 2026 · CrowdStrike · Q3 FY2027 earnings call · Form 425 · p. 3</small></td>
+        <td>CrowdStrike said Guardian crossed the threshold after the October quarter ended. Annual recurring revenue measures ongoing contracts and differs from revenue recognised in the quarter.</td>
+      </tr>
       <tr data-published="2026-11-20" data-topics="i">
         <td><a href="https://www.bleepingcomputer.com/news/security/bell-canada-says-agentic-hacker-stole-enterprise-customer-data/">Bell Canada · Theft confirmed</a><small>20 Nov 2026 · BleepingComputer</small></td>
         <td>Attackers stole enterprise customer information, including data used to order telecom circuits. Bell dated the breach to 17 November. The affected system supports business connections.</td>
+      </tr>
+      <tr data-published="2026-11-18" data-topics="a s">
+        <td><a href="https://investors.paloaltonetworks.com/static-files/633a3ac1-9b2a-4ab6-b12e-ae2ad9e74006#page=12">Palo Alto Networks reports about US$170m of Prisma AIRS recurring revenue</a><small>18 Nov 2026 · Palo Alto Networks · Q1 FY2027 results · slide 12</small></td>
+        <td>The company reported about 45% quarterly growth. The measure reflects the allocation of purchased firewall credits at booking. Customers may use those credits across several products.</td>
       </tr>
       <tr data-published="2026-11-14" data-topics="i g">
         <td><a href="https://www.channelnewsasia.com/singapore/fullerton-health-cybersecurity-data-incident-work-pass-holder-records-6551586">Fullerton Health · Exposure confirmed</a><small>14 Nov 2026 · CNA</small></td>
@@ -929,7 +1022,7 @@ h1{font-size:16px}
   const buttons = [...document.querySelectorAll('.switch button')];
   const cutoff = Date.parse($('incidents').dataset.asOf);
   let expanded = false;
-  buttons.forEach(b => b.dataset.region = b.textContent);
+  const regionNames = buttons.map(b => b.textContent);
   function showIncidents() {
     const area = buttons.find(b => b.getAttribute('aria-pressed') === 'true').dataset.region;
     const period = Number($('period').value);
@@ -944,7 +1037,7 @@ h1{font-size:16px}
       item.hidden = !match || (!expanded && total > 5);
       if (item.hidden) item.open = false;
     }
-    buttons.forEach(b => b.textContent = b.dataset.region + ' (' + counts[b.dataset.region] + ')');
+    buttons.forEach((b, i) => b.textContent = regionNames[i] + ' (' + counts[b.dataset.region] + ')');
     $('no-cases').hidden = total > 0;
     $('more').hidden = total <= 5;
     $('more').textContent = expanded ? 'Show first five' : 'View all ' + total + ' incidents';
